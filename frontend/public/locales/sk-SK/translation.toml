@@ -1806,7 +1806,11 @@ title = "Inteligentné premenovanie"
 [automate]
 copyToSaved = "Skopírovať do Uložených"
 desc = "Vytvárajte viacstupňové pracovné postupy spájaním akcií s PDF. Ideálne pre opakujúce sa úlohy."
+export = "Export"
 exportForFolderScanning = "Exportovať pre skenovanie priečinka"
+import = "Import"
+importPartialSuccess = "Imported with {{count}} unmapped operation(s): {{ops}}"
+importSuccess = "Imported automation: {{name}}"
 invalidStep = "Neplatný krok"
 reviewTitle = "Výsledky automatizácie"
 title = "Automatizácia"
@@ -1822,6 +1826,7 @@ title = "Nakonfigurujte {{toolName}}"
 [automate.creation]
 createTitle = "Vytvoriť automatizáciu"
 editTitle = "Upraviť automatizáciu"
+export = "Export"
 exportForFolderScanning = "Exportovať pre skenovanie priečinka"
 intro = "Automatizácie spúšťajú nástroje postupne. Začnite pridaním nástrojov v poradí, v akom ich chcete spúšťať."
 save = "Uložiť automatizáciu"
@@ -1852,8 +1857,27 @@ confirm = "Vrátiť sa späť"
 message = "Máte neuložené zmeny. Naozaj sa chcete vrátiť? Všetky zmeny sa stratia."
 title = "Neuložené zmeny"
 
+[automate.entryMenu]
+label = "Open menu for {{title}}"
+
 [automate.files]
 placeholder = "Vyberte súbory na spracovanie touto automatizáciou"
+
+[automate.importModal]
+cancel = "Cancel"
+confirm = "Import"
+detectedAutomation = "Automate JSON"
+detectedFolderScan = "Folder Scanning JSON"
+dropHint = "Drop JSON here or click to choose a file"
+dropSubhint = "Both Automate and Folder Scanning configs are accepted"
+dropzoneAriaLabel = "Drop an automation JSON file here"
+intro = "Drop a JSON file or paste its contents below. The format (Automate or Folder Scanning) is detected automatically."
+opCount = "{{count}} operation(s)"
+parseError = "Could not parse: {{message}}"
+pasteLabel = "Or paste JSON"
+pastePlaceholder = "Paste your automation JSON here…"
+title = "Import automation"
+unresolved = "Unmapped: {{ops}}"
 
 [automate.run]
 title = "Spustiť automatizáciu"
@@ -2670,6 +2694,10 @@ executing_tool_step = "Spúšťam {{tool}} (krok {{step}} z {{total}})..."
 extracting_content = "Extrahujem obsah z vašich dokumentov..."
 processing = "Spracovávam extrahovaný obsah..."
 thinking = "Premýšľanie..."
+whole_doc_compression_round = "Consolidating notes..."
+whole_doc_read_done = "Finished reading the document..."
+whole_doc_read_started = "Reading the document..."
+whole_doc_slice_done = "Reading the document... ({{percent}}% complete)"
 
 [chat.toolsUsed]
 summary = "Spustených {{count}} nástrojov"
@@ -2712,6 +2740,7 @@ used = "použité"
 [compare]
 addFilesHint = "Pridajte PDF v kroku Súbory, aby ste povolili výber."
 clearSelected = "Vymazať výber"
+clearSlot = "Remove file"
 cta = "Porovnať"
 header = "Porovnať PDF"
 loading = "Porovnávanie..."
@@ -2764,6 +2793,7 @@ title = "Tieto PDF vyzerajú veľmi odlišne"
 [compare.edited]
 label = "Upravené PDF"
 placeholder = "Select the edited PDF"
+selectBaseFirst = "Select original PDF first"
 
 [compare.error]
 filesMissing = "Nepodarilo sa nájsť vybrané súbory. Vyberte ich znova."
@@ -2846,6 +2876,7 @@ pageLabel = "Strana"
 confirm = "Vymeniť a spustiť znova"
 confirmBody = "Týmto sa nástroj spustí znova. Naozaj chcete vymeniť poradie pôvodného a upraveného?"
 confirmTitle = "Spustiť porovnanie znova?"
+label = "Swap"
 
 [compare.toasts]
 unlinkedBody = "Tip: Šípky Hore/Dole rolujú oba panely; posúvanie presúva len aktívny panel."
@@ -3476,6 +3507,8 @@ unlockAll = "Použiť pre všetky ({{count}})"
 unlockAllPartialFail = "Nesprávne heslo pre: {{names}}"
 unlockAllSuccess = "Odomknutých {{count}} súborov."
 unlockPrompt = "Odomknite PDF na pokračovanie"
+viewerLocked = "This PDF is password-protected"
+viewerUnlock = "Unlock"
 
 [encryptedPdfUnlock.password]
 label = "Heslo PDF"
@@ -3583,6 +3616,9 @@ or = "alebo"
 
 [fileEditor]
 addFiles = "Pridať súbory"
+pageCount = "{{count}} pages"
+pageCount_one = "{{count}} page"
+pageCount_other = "{{count}} pages"
 
 [fileManager]
 active = "Aktívne"
@@ -3591,6 +3627,7 @@ changesNotUploaded = "Zmeny neboli nahrané"
 clearAll = "Vymazať všetko"
 clearSelection = "Zrušiť výber"
 clickToUpload = "Kliknite pre nahratie súborov"
+closeAllFiles = "Close all files"
 closeFile = "Zatvoriť súbor"
 cloudFile = "Cloudový súbor"
 copyCreated = "Kópia uložená do tohto zariadenia."
@@ -3665,6 +3702,7 @@ selectAll = "Vybrať všetko"
 selectedCount = "{{count}} vybraných"
 selectedFiles = "Vybrané súbory"
 share = "Zdieľať"
+shared = "Shared"
 sharedByYou = "Zdieľané vami"
 sharedEditNoticeBody = "Nemáte práva na úpravu serverovej verzie tohto súboru. Všetky úpravy sa uložia ako lokálna kópia."
 sharedEditNoticeConfirm = "Rozumiem"
@@ -3704,6 +3742,41 @@ size = "Veľkosť súboru"
 title = "Súbory"
 upload = "Nahrať"
 uploadFiles = "Nahrať súbory"
+
+[fileSelectorPicker]
+empty = "No files available"
+placeholder = "Select file"
+search = "Filter files…"
+tabListLabel = "Saved files, workbench, upload"
+upload = "Upload from computer"
+
+[fileSelectorPicker.sort]
+dateAsc = "Oldest first"
+dateDesc = "Newest first"
+dateLabel = "Latest"
+nameAsc = "A to Z"
+nameDesc = "Z to A"
+nameLabel = "A–Z"
+
+[fileSelectorPicker.tabs]
+saved = "Saved files"
+upload = "Upload"
+workbench = "Workbench"
+
+[fileSidebar]
+addFiles = "Add files"
+collapse = "Collapse sidebar"
+dropHint = "Open files to get started"
+expand = "Expand sidebar"
+files = "Files"
+googleDrive = "Google Drive"
+googleDriveDisabled = "Google Drive is not configured"
+noFiles = "No files yet"
+openFileManager = "Open file manager"
+openFromComputer = "Open from computer"
+openSettings = "Open settings"
+search = "Search"
+searchPlaceholder = "Search files..."
 
 [fileToPDF]
 credit = "Táto služba používa LibreOffice a Unoconv pre konverziu súborov."
@@ -4202,6 +4275,11 @@ title = "Prekrývanie PDF"
 desc = "Zlúčte viacero stránok PDF dokumentu do jednej stránky"
 tags = "rozloženie,usporiadať,skombinovať"
 title = "Viacstranové usporiadanie"
+
+[home.pdfCommentAgent]
+desc = "Ask AI to annotate a PDF with sticky-note comments based on your prompt"
+tags = "AI,agent,comment,annotate,sticky note,review,feedback,notes"
+title = "Add AI comments"
 
 [home.pdfOrganiser]
 desc = "Odstráňte/preusporiadajte stránky v ľubovoľnom poradí"
@@ -4903,7 +4981,6 @@ fileUpload = "Použite tlačidlo <strong>Súbory</strong> na nahratie alebo výb
 leftPanel = "Ľavý panel <strong>Nástroje</strong> obsahuje všetko, čo môžete robiť. Prezrite si kategórie alebo hľadajte nástroj rýchlo."
 pageEditorView = "Prepnite do Editora strán na zmenu poradia, otáčanie alebo odstránenie strán."
 quickAccess = "Začnite na lište <strong>Rýchly prístup</strong> a prepnite sa medzi Prehliadačom, Automatizáciou, vašimi súbormi a všetkými prehliadkami."
-rightRail = "<strong>Pravý panel</strong> obsahuje rýchle akcie na výber súborov, zmenu témy alebo jazyka a stiahnutie výsledkov."
 topBar = "Horná lišta umožňuje prepínať medzi <strong>Prehliadač</strong>, <strong>Editor strán</strong> a <strong>Aktívne súbory</strong>."
 wrapUp = "To je všetko nové vo V2. Otvorte menu <strong>Prehliadky</strong> kedykoľvek a prehrajte si znova toto, prehliadku Nástrojov alebo Administrátorskú prehliadku."
 
@@ -5278,6 +5355,24 @@ selectMonthly = "Vybrať mesačne"
 selectYearly = "Vybrať ročne"
 title = "Vyberte fakturačné obdobie"
 totalForSeats = "Spolu ({{count}} miest)"
+
+[pdfCommentAgent]
+submit = "Generate comments"
+
+[pdfCommentAgent.error]
+emptyPrompt = "Please describe what the AI should comment on"
+failed = "Failed to generate comments"
+tooLong = "Prompt is too long (maximum {{max}} characters)"
+
+[pdfCommentAgent.prompt]
+label = "What should the AI comment on?"
+placeholder = "e.g. Flag any ambiguous dates and suggest clarifications"
+
+[pdfCommentAgent.results]
+title = "Commented PDF"
+
+[pdfCommentAgent.settings]
+title = "Comment instructions"
 
 [pdfOrganiser]
 header = "Organizátor stránok PDF"
@@ -6486,46 +6581,6 @@ title = "Vysoký kontrast"
 text = "Úplne invertuje všetky farby v PDF a vytvorí efekt podobný negatívu. Užitočné na vytváranie verzií dokumentov v tmavom režime alebo na zníženie namáhania očí pri slabom osvetlení."
 title = "Invertovať všetky farby"
 
-[rightRail]
-annotations = "Anotácie"
-applyRedactionsFirst = "Najprv použite začiernenia"
-closePdf = "Zavrieť PDF"
-closeSelected = "Zavrieť vybrané súbory"
-deleteSelected = "Odstrániť vybrané strany"
-deselectAll = "Zrušiť výber"
-downloadAll = "Stiahnuť všetko"
-downloadSelected = "Stiahnuť vybrané súbory"
-draw = "Kresliť"
-exitRedaction = "Ukončiť režim začiernenia"
-exportAll = "Exportovať PDF"
-exportSelected = "Exportovať vybrané strany"
-formFill = "Vyplniť formulár"
-language = "Jazyk"
-panMode = "Režim posunu"
-print = "Vytlačiť PDF"
-readAloud = "Čítanie nahlas"
-readAloudLanguage = "Jazyk"
-readAloudSpeed = "Rýchlosť"
-redact = "Začierniť"
-rotateLeft = "Otočiť doľava"
-rotateRight = "Otočiť doprava"
-ruler = "Pravítko / meranie"
-save = "Uložiť"
-saveAll = "Uložiť všetko"
-saveAs = "Uložiť ako"
-saveChanges = "Uložiť zmeny"
-search = "Hľadať v PDF"
-selectAll = "Vybrať všetko"
-selectByNumber = "Vybrať podľa čísel strán"
-selectLanguage = "Vyberte jazyk"
-toggleAnnotations = "Prepnúť zobrazenie anotácií"
-toggleAttachments = "Zobraziť/skryť prílohy"
-toggleBookmarks = "Prepnúť záložky"
-toggleComments = "Komentáre"
-toggleLayers = "Prepnúť vrstvy"
-toggleSidebar = "Prepnúť bočný panel"
-toggleTheme = "Prepnúť tému"
-
 [rotate]
 rotateLeft = "Otočiť proti smeru hodinových ručičiek"
 rotateRight = "Otočiť v smere hodinových ručičiek"
@@ -6766,8 +6821,14 @@ hideUnavailableConversions = "Skryť nedostupné konverzie"
 hideUnavailableConversionsDescription = "Odstrániť zakázané možnosti konverzie v nástroji Konvertovať namiesto ich sivého zobrazenia."
 hideUnavailableTools = "Skryť nedostupné nástroje"
 hideUnavailableToolsDescription = "Odstrániť nástroje zakázané vaším serverom namiesto ich sivého zobrazenia."
+language = "Language"
+languageDescription = "Choose the display language"
 logout = "Odhlásiť sa"
 setAsDefault = "Nastaviť ako predvolené"
+theme = "Theme"
+themeDark = "Dark"
+themeDescription = "Switch between light and dark mode"
+themeLight = "Light"
 title = "Všeobecné"
 user = "Používateľ"
 
@@ -6810,6 +6871,20 @@ title = "Informácie o verzii"
 auto = "Automaticky"
 fitPage = "Prispôsobiť stránke"
 fitWidth = "Prispôsobiť šírke"
+
+[settings.help]
+label = "Tours"
+title = "Help"
+
+[settings.help.adminTour]
+description = "Explore team management, system settings, and enterprise features."
+start = "Start"
+title = "Admin Tour"
+
+[settings.help.toolsTour]
+description = "Walk through uploading files, picking a tool, and reviewing results."
+start = "Start"
+title = "Tools Tour"
 
 [settings.hotkeys]
 capturing = "Stlačte klávesy… (Esc zruší)"
@@ -7780,6 +7855,8 @@ settings = "Nastavenia"
 [tool]
 endpointUnavailable = "Tento nástroj nie je na vašom serveri dostupný."
 endpointUnavailableClickable = "V tomto režime nie je k dispozícii. Kliknite pre prihlásenie."
+filesLoading = "Files are still loading, please wait."
+filesLoadingProgress = "{{loaded}} / {{total}} files loading..."
 invalidParams = "Vyplňte povinné nastavenia."
 noFiles = "Pridajte súbor a začnite."
 scopeFiles = "súbory"
@@ -7789,10 +7866,15 @@ singleFileScope = "Použije sa len na: {{fileName}}"
 viewerMode = "Ak chcete vybrať viac súborov, prepnite do editora súborov."
 
 [toolPanel]
+allTools = "All tools"
 alpha = "Alfa"
+backToTools = "Back to tools"
+collapse = "Collapse panel"
 comingSoon = "Už čoskoro:"
+expand = "Expand panel"
 placeholder = "Vyberte nástroj, aby ste začali"
 premiumFeature = "Prémiová funkcia:"
+search = "Search tools"
 
 [toolPanel.fullscreen]
 comingSoon = "Už čoskoro:"
@@ -8342,6 +8424,51 @@ bullet2 = "Pre najlepší výsledok sa odporúča priehľadné pozadie"
 bullet3 = "Obrázok bude zmenený, aby sa prispôsobil oblasti podpisu"
 description = "Nahrajte vopred vytvorený obrázok podpisu. Ideálne, ak máte naskenovaný podpis alebo logo spoločnosti."
 title = "Nahrať obrázok podpisu"
+
+[workbenchBar]
+activeFiles = "Active Files"
+annotations = "Annotations"
+applyRedactionsFirst = "Apply redactions first"
+closeAll = "Close All Files"
+closePdf = "Close PDF"
+closeSelected = "Close Selected Files"
+deleteSelected = "Delete Selected Pages"
+deselectAll = "Deselect All"
+downloadAll = "Download All"
+downloadSelected = "Download Selected Files"
+draw = "Draw"
+exitRedaction = "Exit Redaction Mode"
+exportAll = "Export PDF"
+exportSelected = "Export Selected Pages"
+formFill = "Fill Form"
+language = "Language"
+multiTool = "Multi-Tool"
+panMode = "Pan Mode"
+print = "Print PDF"
+readAloud = "Read Aloud"
+readAloudLanguage = "Language"
+readAloudSpeed = "Speed"
+redact = "Redact"
+rotateLeft = "Rotate Left"
+rotateRight = "Rotate Right"
+ruler = "Ruler / Measure"
+save = "Save"
+saveAll = "Save All"
+saveAs = "Save As"
+saveChanges = "Save Changes"
+search = "Search PDF"
+selectAll = "Select All"
+selectByNumber = "Select by Page Numbers"
+selectLanguage = "Select language"
+share = "Share"
+toggleAnnotations = "Toggle Annotations Visibility"
+toggleAttachments = "Toggle Attachments"
+toggleBookmarks = "Toggle Bookmarks"
+toggleComments = "Comments"
+toggleLayers = "Toggle Layers"
+toggleSidebar = "Toggle Sidebar"
+toggleTheme = "Toggle Theme"
+viewer = "Viewer"
 
 [workspace]
 title = "Pracovný priestor"

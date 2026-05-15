@@ -1806,7 +1806,11 @@ title = "Berriz-izendatze adimenduna"
 [automate]
 copyToSaved = "Gordetakoetara kopiatu"
 desc = "Eraiki hainbat pausoko lan-fluxuak PDF ekintzak kateatuz. Egokia zeregin errepikakorretarako."
+export = "Export"
 exportForFolderScanning = "Karpeta-eskaneatzerako esportatu"
+import = "Import"
+importPartialSuccess = "Imported with {{count}} unmapped operation(s): {{ops}}"
+importSuccess = "Imported automation: {{name}}"
 invalidStep = "Urrats baliogabea"
 reviewTitle = "Automatizazioaren emaitzak"
 title = "Automatizatu"
@@ -1822,6 +1826,7 @@ title = "Konfiguratu {{toolName}}"
 [automate.creation]
 createTitle = "Automatizazioa sortu"
 editTitle = "Automatizazioa editatu"
+export = "Export"
 exportForFolderScanning = "Karpeta-eskaneatzerako esportatu"
 intro = "Automatizazioek tresnak sekuentzialki exekutatzen dituzte. Hasteko, gehitu tresnak exekutatu nahi dituzun ordenan."
 save = "Automatizazioa gorde"
@@ -1852,8 +1857,27 @@ confirm = "Itzuli atzera"
 message = "Aldaketak gorde gabe dituzu. Ziur atzera nahi duzula? Aldaketa guztiak galduko dira."
 title = "Gorde gabeko aldaketak"
 
+[automate.entryMenu]
+label = "Open menu for {{title}}"
+
 [automate.files]
 placeholder = "Hautatu automatizazio honekin prozesatuko diren fitxategiak"
+
+[automate.importModal]
+cancel = "Cancel"
+confirm = "Import"
+detectedAutomation = "Automate JSON"
+detectedFolderScan = "Folder Scanning JSON"
+dropHint = "Drop JSON here or click to choose a file"
+dropSubhint = "Both Automate and Folder Scanning configs are accepted"
+dropzoneAriaLabel = "Drop an automation JSON file here"
+intro = "Drop a JSON file or paste its contents below. The format (Automate or Folder Scanning) is detected automatically."
+opCount = "{{count}} operation(s)"
+parseError = "Could not parse: {{message}}"
+pasteLabel = "Or paste JSON"
+pastePlaceholder = "Paste your automation JSON here…"
+title = "Import automation"
+unresolved = "Unmapped: {{ops}}"
 
 [automate.run]
 title = "Automatizazioa exekutatu"
@@ -2670,6 +2694,10 @@ executing_tool_step = "{{tool}} exekutatzen ({{total}}etik {{step}}. urratsa)...
 extracting_content = "Zure dokumentuetatik edukia erauzten..."
 processing = "Erauzi den edukia prozesatzen..."
 thinking = "Pentsatzen..."
+whole_doc_compression_round = "Consolidating notes..."
+whole_doc_read_done = "Finished reading the document..."
+whole_doc_read_started = "Reading the document..."
+whole_doc_slice_done = "Reading the document... ({{percent}}% complete)"
 
 [chat.toolsUsed]
 summary = "{{count}} tresna exekutatu dira"
@@ -2712,6 +2740,7 @@ used = "erabilita"
 [compare]
 addFilesHint = "Gehitu PDFak Fitxategiak urratsean hautapena gaitzeko."
 clearSelected = "Garbitu hautatutakoa"
+clearSlot = "Remove file"
 cta = "Konparatu"
 header = "Konparatu PDF fitxategiak"
 loading = "Konparatzen..."
@@ -2764,6 +2793,7 @@ title = "PDF hauek oso desberdinak dirudite"
 [compare.edited]
 label = "Editatutako PDFa"
 placeholder = "Select the edited PDF"
+selectBaseFirst = "Select original PDF first"
 
 [compare.error]
 filesMissing = "Ezin izan dira hautatutako fitxategiak aurkitu. Mesedez, hautatu berriro."
@@ -2846,6 +2876,7 @@ pageLabel = "Orria"
 confirm = "Trukatu eta berriro exekutatu"
 confirmBody = "Honek tresna berriro exekutatuko du. Ziur zaude Jatorrizkoa eta Editatutakoa ordenaz trukatu nahi dituzula?"
 confirmTitle = "Berriro exekutatu konparazioa?"
+label = "Swap"
 
 [compare.toasts]
 unlinkedBody = "Iradokizuna: Goian/Behean gezia sakatuta bi paneletan korritzen da; panoramikak panel aktiboa bakarrik mugitzen du."
@@ -3476,6 +3507,8 @@ unlockAll = "Erabili guztientzat ({{count}})"
 unlockAllPartialFail = "Pasahitz okerra honentzat: {{names}}"
 unlockAllSuccess = "{{count}} fitxategi desblokeatu dira."
 unlockPrompt = "Desblokeatu PDFa jarraitzeko"
+viewerLocked = "This PDF is password-protected"
+viewerUnlock = "Unlock"
 
 [encryptedPdfUnlock.password]
 label = "PDF pasahitza"
@@ -3583,6 +3616,9 @@ or = "edo"
 
 [fileEditor]
 addFiles = "Fitxategiak gehitu"
+pageCount = "{{count}} pages"
+pageCount_one = "{{count}} page"
+pageCount_other = "{{count}} pages"
 
 [fileManager]
 active = "Aktibo"
@@ -3591,6 +3627,7 @@ changesNotUploaded = "Aldaketak ez dira igo"
 clearAll = "Denak garbitu"
 clearSelection = "Hautapena garbitu"
 clickToUpload = "Egin klik fitxategiak igotzeko"
+closeAllFiles = "Close all files"
 closeFile = "Itxi fitxategia"
 cloudFile = "Hodeiko fitxategia"
 copyCreated = "Kopia gailu honetan gorde da."
@@ -3665,6 +3702,7 @@ selectAll = "Hautatu dena"
 selectedCount = "{{count}} hautatuta"
 selectedFiles = "Hautatutako fitxategiak"
 share = "Partekatu"
+shared = "Shared"
 sharedByYou = "Zuk partekatua"
 sharedEditNoticeBody = "Ez duzu zerbitzariko bertsio hau editatzeko baimenik. Egiten dituzun edizioak kopia lokal gisa gordeko dira."
 sharedEditNoticeConfirm = "Ulertuta"
@@ -3704,6 +3742,41 @@ size = "Fitxategi-tamaina"
 title = "Fitxategiak"
 upload = "Igo"
 uploadFiles = "Igo fitxategiak"
+
+[fileSelectorPicker]
+empty = "No files available"
+placeholder = "Select file"
+search = "Filter files…"
+tabListLabel = "Saved files, workbench, upload"
+upload = "Upload from computer"
+
+[fileSelectorPicker.sort]
+dateAsc = "Oldest first"
+dateDesc = "Newest first"
+dateLabel = "Latest"
+nameAsc = "A to Z"
+nameDesc = "Z to A"
+nameLabel = "A–Z"
+
+[fileSelectorPicker.tabs]
+saved = "Saved files"
+upload = "Upload"
+workbench = "Workbench"
+
+[fileSidebar]
+addFiles = "Add files"
+collapse = "Collapse sidebar"
+dropHint = "Open files to get started"
+expand = "Expand sidebar"
+files = "Files"
+googleDrive = "Google Drive"
+googleDriveDisabled = "Google Drive is not configured"
+noFiles = "No files yet"
+openFileManager = "Open file manager"
+openFromComputer = "Open from computer"
+openSettings = "Open settings"
+search = "Search"
+searchPlaceholder = "Search files..."
 
 [fileToPDF]
 credit = "Zerbitzu honek LibreOffice eta Unoconv erabiltzen ditu fitxategiak bihurtzeko"
@@ -4202,6 +4275,11 @@ title = "Gainjarri PDFak"
 desc = "Elkartu orri bakar batean PDF dokumentu baten zenbait orrialde"
 tags = "diseinua,antolatu,kombinatu"
 title = "Zenbait orrialderen diseinua"
+
+[home.pdfCommentAgent]
+desc = "Ask AI to annotate a PDF with sticky-note comments based on your prompt"
+tags = "AI,agent,comment,annotate,sticky note,review,feedback,notes"
+title = "Add AI comments"
 
 [home.pdfOrganiser]
 desc = "Ezabatu/Berrantolatu orrialdeak edozein ordenatan"
@@ -4903,7 +4981,6 @@ fileUpload = "Erabili <strong>Fitxategiak</strong> botoia PDF bat kargatzeko edo
 leftPanel = "Ezkerreko <strong>Tresnak</strong> panelean egin ditzakezun guztiak zerrendatzen dira. Arakatu kategoriak edo bilatu tresna bat azkar aurkitzeko."
 pageEditorView = "Aldatu Orrialde-editorera orriak berrantolatzeko, biratzeko edo ezabatzeko."
 quickAccess = "Hasi <strong>Sarbide azkarraren</strong> errailean Irakurlearen, Automatizazioaren, zure fitxategien eta ibilbide guztien artean jauzi egiteko."
-rightRail = "<strong>Eskuineko errailak</strong> fitxategiak hautatzeko, gaia edo hizkuntza aldatzeko eta emaitzak deskargatzeko ekintza azkarrak ditu."
 topBar = "Goiko barrak <strong>Ikustaile</strong>, <strong>Orrialde-editorea</strong> eta <strong>Fitxategi aktiboak</strong> artean aldatzeko aukera ematen du."
 wrapUp = "Hori da V2ko berritasuna. Ireki <strong>Ibilbideak</strong> menua edozein unetan hau, Tresnen ibilbidea edo Administratzailearen ibilbidea berriro ikusteko."
 
@@ -5278,6 +5355,24 @@ selectMonthly = "Aukeratu hilero"
 selectYearly = "Aukeratu urtero"
 title = "Aukeratu fakturazio epea"
 totalForSeats = "Guztira ({{count}} eserleku)"
+
+[pdfCommentAgent]
+submit = "Generate comments"
+
+[pdfCommentAgent.error]
+emptyPrompt = "Please describe what the AI should comment on"
+failed = "Failed to generate comments"
+tooLong = "Prompt is too long (maximum {{max}} characters)"
+
+[pdfCommentAgent.prompt]
+label = "What should the AI comment on?"
+placeholder = "e.g. Flag any ambiguous dates and suggest clarifications"
+
+[pdfCommentAgent.results]
+title = "Commented PDF"
+
+[pdfCommentAgent.settings]
+title = "Comment instructions"
 
 [pdfOrganiser]
 header = "PDF orrialdeen antolatzailea"
@@ -6486,46 +6581,6 @@ title = "Kontraste handia"
 text = "PDFko kolore guztiak erabat alderantzikatu, negatibo moduko efektua sortuz. Erabilgarria da dokumentuen gaueko bertsioak sortzeko edo argi gutxiko inguruneetan nekea murrizteko."
 title = "Kolore guztiak alderantzikatu"
 
-[rightRail]
-annotations = "Oharpenak"
-applyRedactionsFirst = "Lehenik aplikatu zentsurak"
-closePdf = "Itxi PDFa"
-closeSelected = "Itxi hautatutako fitxategiak"
-deleteSelected = "Ezabatu hautatutako orriak"
-deselectAll = "Deshautatu dena"
-downloadAll = "Deskargatu dena"
-downloadSelected = "Deskargatu hautatutako fitxategiak"
-draw = "Marraztu"
-exitRedaction = "Irten zentsura modutik"
-exportAll = "Esportatu PDFa"
-exportSelected = "Esportatu hautatutako orriak"
-formFill = "Bete inprimakia"
-language = "Hizkuntza"
-panMode = "Pan modua"
-print = "Inprimatu PDFa"
-readAloud = "Ozen irakurri"
-readAloudLanguage = "Hizkuntza"
-readAloudSpeed = "Abiadura"
-redact = "Zentsuratu"
-rotateLeft = "Biratu ezkerrera"
-rotateRight = "Biratu eskuinera"
-ruler = "Erregela / Neurketa"
-save = "Gorde"
-saveAll = "Gorde dena"
-saveAs = "Gorde honela"
-saveChanges = "Aldaketak gorde"
-search = "Bilatu PDF"
-selectAll = "Hautatu dena"
-selectByNumber = "Hautatu orri-zenbakien arabera"
-selectLanguage = "Hautatu hizkuntza"
-toggleAnnotations = "Oharpenen ikusgarritasuna txandakatu"
-toggleAttachments = "Eranskinak erakutsi/ezkutatu"
-toggleBookmarks = "Laster-markak txandakatu"
-toggleComments = "Iruzkinak"
-toggleLayers = "Txandakatu geruzak"
-toggleSidebar = "Alboko barra txandakatu"
-toggleTheme = "Gaia txandakatu"
-
 [rotate]
 rotateLeft = "Biratu erlojuaren aurkako noranzkoan"
 rotateRight = "Biratu erlojuaren noranzkoan"
@@ -6766,8 +6821,14 @@ hideUnavailableConversions = "Eskura ez dauden bihurketak ezkutatu"
 hideUnavailableConversionsDescription = "Kendu desgaitutako bihurketa aukerak Convert tresnan gris gisa erakutsi ordez."
 hideUnavailableTools = "Eskura ez dauden tresnak ezkutatu"
 hideUnavailableToolsDescription = "Kendu zure zerbitzariak desgaitu dituen tresnak gris gisa erakutsi ordez."
+language = "Language"
+languageDescription = "Choose the display language"
 logout = "Amaitu saioa"
 setAsDefault = "Ezarri lehenetsia"
+theme = "Theme"
+themeDark = "Dark"
+themeDescription = "Switch between light and dark mode"
+themeLight = "Light"
 title = "Orokorra"
 user = "Erabiltzailea"
 
@@ -6810,6 +6871,20 @@ title = "Bertsio-informazioa"
 auto = "Auto"
 fitPage = "Orrira doitu"
 fitWidth = "Zabalerara doitu"
+
+[settings.help]
+label = "Tours"
+title = "Help"
+
+[settings.help.adminTour]
+description = "Explore team management, system settings, and enterprise features."
+start = "Start"
+title = "Admin Tour"
+
+[settings.help.toolsTour]
+description = "Walk through uploading files, picking a tool, and reviewing results."
+start = "Start"
+title = "Tools Tour"
 
 [settings.hotkeys]
 capturing = "Sakatu teklak… (Esc bertan behera uzteko)"
@@ -7780,6 +7855,8 @@ settings = "Ezarpenak"
 [tool]
 endpointUnavailable = "Tresna hau ez dago erabilgarri zure zerbitzarian."
 endpointUnavailableClickable = "Modu honetan ez dago eskuragarri. Egin klik saioa hasteko."
+filesLoading = "Files are still loading, please wait."
+filesLoadingProgress = "{{loaded}} / {{total}} files loading..."
 invalidParams = "Bete beharrezko ezarpenak."
 noFiles = "Gehitu fitxategi bat hasteko."
 scopeFiles = "fitxategiak"
@@ -7789,10 +7866,15 @@ singleFileScope = "Honetara soilik aplikatzen da: {{fileName}}"
 viewerMode = "Aldatu fitxategi editoreara hainbat fitxategi hautatzeko."
 
 [toolPanel]
+allTools = "All tools"
 alpha = "Alpha"
+backToTools = "Back to tools"
+collapse = "Collapse panel"
 comingSoon = "Laster eskuragarri:"
+expand = "Expand panel"
 placeholder = "Aukeratu tresna bat hasteko"
 premiumFeature = "Premium ezaugarria:"
+search = "Search tools"
 
 [toolPanel.fullscreen]
 comingSoon = "Laster:"
@@ -8342,6 +8424,51 @@ bullet2 = "Atzeko plano gardenak gomendatzen dira emaitza onenak lortzeko"
 bullet3 = "Irudia sinadura-eremura egokitzeko tamainaz aldatuko da"
 description = "Igo aldez aurretik sortutako sinadura-irudia. Ideala sinadura eskaneatua edo enpresako logotipoa baduzu."
 title = "Igo sinadura-irudia"
+
+[workbenchBar]
+activeFiles = "Active Files"
+annotations = "Annotations"
+applyRedactionsFirst = "Apply redactions first"
+closeAll = "Close All Files"
+closePdf = "Close PDF"
+closeSelected = "Close Selected Files"
+deleteSelected = "Delete Selected Pages"
+deselectAll = "Deselect All"
+downloadAll = "Download All"
+downloadSelected = "Download Selected Files"
+draw = "Draw"
+exitRedaction = "Exit Redaction Mode"
+exportAll = "Export PDF"
+exportSelected = "Export Selected Pages"
+formFill = "Fill Form"
+language = "Language"
+multiTool = "Multi-Tool"
+panMode = "Pan Mode"
+print = "Print PDF"
+readAloud = "Read Aloud"
+readAloudLanguage = "Language"
+readAloudSpeed = "Speed"
+redact = "Redact"
+rotateLeft = "Rotate Left"
+rotateRight = "Rotate Right"
+ruler = "Ruler / Measure"
+save = "Save"
+saveAll = "Save All"
+saveAs = "Save As"
+saveChanges = "Save Changes"
+search = "Search PDF"
+selectAll = "Select All"
+selectByNumber = "Select by Page Numbers"
+selectLanguage = "Select language"
+share = "Share"
+toggleAnnotations = "Toggle Annotations Visibility"
+toggleAttachments = "Toggle Attachments"
+toggleBookmarks = "Toggle Bookmarks"
+toggleComments = "Comments"
+toggleLayers = "Toggle Layers"
+toggleSidebar = "Toggle Sidebar"
+toggleTheme = "Toggle Theme"
+viewer = "Viewer"
 
 [workspace]
 title = "Lan-espazioa"

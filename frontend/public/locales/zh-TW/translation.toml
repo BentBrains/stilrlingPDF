@@ -1806,7 +1806,11 @@ title = "智慧重新命名"
 [automate]
 copyToSaved = "複製到已儲存"
 desc = "透過串接多個 PDF 操作來建立多步驟工作流程。非常適合重複性工作。"
+export = "Export"
 exportForFolderScanning = "匯出供資料夾掃描"
+import = "Import"
+importPartialSuccess = "Imported with {{count}} unmapped operation(s): {{ops}}"
+importSuccess = "Imported automation: {{name}}"
 invalidStep = "無效的步驟"
 reviewTitle = "自動化結果"
 title = "自動化"
@@ -1822,6 +1826,7 @@ title = "設定 {{toolName}}"
 [automate.creation]
 createTitle = "建立自動化"
 editTitle = "編輯自動化"
+export = "Export"
 exportForFolderScanning = "匯出供資料夾掃描"
 intro = "自動化會依序執行工具。開始之前，請按您希望的順序加入工具。"
 save = "儲存自動化"
@@ -1852,8 +1857,27 @@ confirm = "返回"
 message = "您有未儲存的變更。確定要返回嗎？所有變更都將遺失。"
 title = "未儲存的變更"
 
+[automate.entryMenu]
+label = "Open menu for {{title}}"
+
 [automate.files]
 placeholder = "選取要由此自動化流程處理的檔案"
+
+[automate.importModal]
+cancel = "Cancel"
+confirm = "Import"
+detectedAutomation = "Automate JSON"
+detectedFolderScan = "Folder Scanning JSON"
+dropHint = "Drop JSON here or click to choose a file"
+dropSubhint = "Both Automate and Folder Scanning configs are accepted"
+dropzoneAriaLabel = "Drop an automation JSON file here"
+intro = "Drop a JSON file or paste its contents below. The format (Automate or Folder Scanning) is detected automatically."
+opCount = "{{count}} operation(s)"
+parseError = "Could not parse: {{message}}"
+pasteLabel = "Or paste JSON"
+pastePlaceholder = "Paste your automation JSON here…"
+title = "Import automation"
+unresolved = "Unmapped: {{ops}}"
 
 [automate.run]
 title = "執行自動化"
@@ -2670,6 +2694,10 @@ executing_tool_step = "正在執行 {{tool}}（第 {{step}} 步，共 {{total}} 
 extracting_content = "正在從您的文件擷取內容..."
 processing = "正在處理擷取的內容..."
 thinking = "正在思考..."
+whole_doc_compression_round = "Consolidating notes..."
+whole_doc_read_done = "Finished reading the document..."
+whole_doc_read_started = "Reading the document..."
+whole_doc_slice_done = "Reading the document... ({{percent}}% complete)"
 
 [chat.toolsUsed]
 summary = "已執行 {{count}} 個工具"
@@ -2712,6 +2740,7 @@ used = "已使用"
 [compare]
 addFilesHint = "請在「檔案」步驟新增 PDF 以啟用選取。"
 clearSelected = "清除所選"
+clearSlot = "Remove file"
 cta = "比較"
 header = "比較 PDF"
 loading = "正在比較…"
@@ -2764,6 +2793,7 @@ title = "這些 PDF 差異很大"
 [compare.edited]
 label = "已編輯的 PDF"
 placeholder = "選擇已編輯的 PDF"
+selectBaseFirst = "Select original PDF first"
 
 [compare.error]
 filesMissing = "找不到所選檔案。請重新選取。"
@@ -2846,6 +2876,7 @@ pageLabel = "頁"
 confirm = "交換並重新執行"
 confirmBody = "這會重新執行工具。確定要交換「原始」與「已編輯」的順序嗎？"
 confirmTitle = "要重新執行比較嗎？"
+label = "Swap"
 
 [compare.toasts]
 unlinkedBody = "提示：方向鍵上下可同時捲動兩個窗格；平移僅移動作用中的窗格。"
@@ -3476,6 +3507,8 @@ unlockAll = "用於所有（{{count}}）"
 unlockAllPartialFail = "密碼錯誤：{{names}}"
 unlockAllSuccess = "已解鎖 {{count}} 個檔案。"
 unlockPrompt = "解鎖 PDF 以繼續"
+viewerLocked = "This PDF is password-protected"
+viewerUnlock = "Unlock"
 
 [encryptedPdfUnlock.password]
 label = "PDF 密碼"
@@ -3583,6 +3616,9 @@ or = "或"
 
 [fileEditor]
 addFiles = "新增檔案"
+pageCount = "{{count}} pages"
+pageCount_one = "{{count}} page"
+pageCount_other = "{{count}} pages"
 
 [fileManager]
 active = "啟用"
@@ -3591,6 +3627,7 @@ changesNotUploaded = "變更尚未上傳"
 clearAll = "全部清除"
 clearSelection = "清除選取"
 clickToUpload = "點選以上傳檔案"
+closeAllFiles = "Close all files"
 closeFile = "關閉檔案"
 cloudFile = "雲端檔案"
 copyCreated = "副本已儲存到此裝置。"
@@ -3665,6 +3702,7 @@ selectAll = "全選"
 selectedCount = "{{count}} 個已選"
 selectedFiles = "已選檔案"
 share = "共用"
+shared = "Shared"
 sharedByYou = "由您共用"
 sharedEditNoticeBody = "您沒有此檔案伺服器版本的編輯權限。所做的編輯將儲存為本機副本。"
 sharedEditNoticeConfirm = "了解"
@@ -3704,6 +3742,41 @@ size = "檔案大小"
 title = "檔案"
 upload = "上傳"
 uploadFiles = "上傳檔案"
+
+[fileSelectorPicker]
+empty = "No files available"
+placeholder = "Select file"
+search = "Filter files…"
+tabListLabel = "Saved files, workbench, upload"
+upload = "Upload from computer"
+
+[fileSelectorPicker.sort]
+dateAsc = "Oldest first"
+dateDesc = "Newest first"
+dateLabel = "Latest"
+nameAsc = "A to Z"
+nameDesc = "Z to A"
+nameLabel = "A–Z"
+
+[fileSelectorPicker.tabs]
+saved = "Saved files"
+upload = "Upload"
+workbench = "Workbench"
+
+[fileSidebar]
+addFiles = "Add files"
+collapse = "Collapse sidebar"
+dropHint = "Open files to get started"
+expand = "Expand sidebar"
+files = "Files"
+googleDrive = "Google Drive"
+googleDriveDisabled = "Google Drive is not configured"
+noFiles = "No files yet"
+openFileManager = "Open file manager"
+openFromComputer = "Open from computer"
+openSettings = "Open settings"
+search = "Search"
+searchPlaceholder = "Search files..."
 
 [fileToPDF]
 credit = "此服務使用 LibreOffice 和 Unoconv 進行檔案轉換。"
@@ -4202,6 +4275,11 @@ title = "覆蓋 PDF"
 desc = "將 PDF 檔案的多個頁面合併到單一頁面"
 tags = "版面,排列,組合,layout,arrange,combine,N-up,2-up,4-up,multiple per page,pages per sheet,layout pages,tile,grid layout,multi-page layout,combine on page,handout"
 title = "多頁版面配置"
+
+[home.pdfCommentAgent]
+desc = "Ask AI to annotate a PDF with sticky-note comments based on your prompt"
+tags = "AI,agent,comment,annotate,sticky note,review,feedback,notes"
+title = "Add AI comments"
 
 [home.pdfOrganiser]
 desc = "以任何順序移除/重新排列頁面"
@@ -4903,7 +4981,6 @@ fileUpload = "使用<strong>檔案</strong>按鈕上傳或選擇最近的 PDF。
 leftPanel = "左側的<strong>工具</strong>面板列出您可以做的所有事。瀏覽分類或搜尋以快速找到工具。"
 pageEditorView = "切換到頁面編輯器以重新排序、旋轉或刪除頁面。"
 quickAccess = "從<strong>快速存取</strong>側欄開始，可在閱讀器、Automate、您的檔案與所有導覽間快速切換。"
-rightRail = "<strong>右側欄</strong>提供快速操作，可選擇檔案、變更主題或語言，以及下載結果。"
 topBar = "頂端列可在<strong>檢視器</strong>、<strong>頁面編輯器</strong>與<strong>使用中檔案</strong>間切換。"
 wrapUp = "以上是 V2 的新內容。隨時開啟<strong>導覽</strong>選單以重播本導覽、工具導覽或管理員導覽。"
 
@@ -5278,6 +5355,24 @@ selectMonthly = "選擇月繳"
 selectYearly = "選擇年繳"
 title = "選擇您的計費週期"
 totalForSeats = "總計（{{count}} 席）"
+
+[pdfCommentAgent]
+submit = "Generate comments"
+
+[pdfCommentAgent.error]
+emptyPrompt = "Please describe what the AI should comment on"
+failed = "Failed to generate comments"
+tooLong = "Prompt is too long (maximum {{max}} characters)"
+
+[pdfCommentAgent.prompt]
+label = "What should the AI comment on?"
+placeholder = "e.g. Flag any ambiguous dates and suggest clarifications"
+
+[pdfCommentAgent.results]
+title = "Commented PDF"
+
+[pdfCommentAgent.settings]
+title = "Comment instructions"
 
 [pdfOrganiser]
 header = "PDF 頁面整理"
@@ -6486,46 +6581,6 @@ title = "高對比"
 text = "完全反轉 PDF 中的所有顏色，形成類似負片的效果。可用於建立文件的深色模式版本，或在低光環境下減輕眼睛疲勞。"
 title = "反轉所有顏色"
 
-[rightRail]
-annotations = "註解"
-applyRedactionsFirst = "請先套用塗黑"
-closePdf = "關閉 PDF"
-closeSelected = "關閉已選檔案"
-deleteSelected = "刪除所選頁面"
-deselectAll = "取消全選"
-downloadAll = "全部下載"
-downloadSelected = "下載選取的檔案"
-draw = "繪圖"
-exitRedaction = "退出塗黑模式"
-exportAll = "匯出 PDF"
-exportSelected = "匯出選取的頁面"
-formFill = "填寫表單"
-language = "語言"
-panMode = "平移模式"
-print = "列印 PDF"
-readAloud = "朗讀"
-readAloudLanguage = "語言"
-readAloudSpeed = "速度"
-redact = "塗黑"
-rotateLeft = "向左旋轉"
-rotateRight = "向右旋轉"
-ruler = "尺規 / 量測"
-save = "儲存"
-saveAll = "全部儲存"
-saveAs = "另存為"
-saveChanges = "儲存變更"
-search = "搜尋 PDF"
-selectAll = "全選"
-selectByNumber = "依頁碼選取"
-selectLanguage = "選擇語言"
-toggleAnnotations = "切換註解可見度"
-toggleAttachments = "切換附件"
-toggleBookmarks = "切換書籤"
-toggleComments = "評論"
-toggleLayers = "切換圖層"
-toggleSidebar = "切換側邊欄"
-toggleTheme = "切換主題"
-
 [rotate]
 rotateLeft = "逆時針旋轉"
 rotateRight = "順時針旋轉"
@@ -6766,8 +6821,14 @@ hideUnavailableConversions = "隱藏無法使用的轉換"
 hideUnavailableConversionsDescription = "在「轉換」工具中移除已停用的轉換選項，而非以灰色顯示。"
 hideUnavailableTools = "隱藏無法使用的工具"
 hideUnavailableToolsDescription = "移除伺服器已停用的工具，而非以灰色顯示。"
+language = "Language"
+languageDescription = "Choose the display language"
 logout = "登出"
 setAsDefault = "設為預設"
+theme = "Theme"
+themeDark = "Dark"
+themeDescription = "Switch between light and dark mode"
+themeLight = "Light"
 title = "一般"
 user = "使用者"
 
@@ -6810,6 +6871,20 @@ title = "版本資訊"
 auto = "自動"
 fitPage = "適合頁面"
 fitWidth = "適合寬度"
+
+[settings.help]
+label = "Tours"
+title = "Help"
+
+[settings.help.adminTour]
+description = "Explore team management, system settings, and enterprise features."
+start = "Start"
+title = "Admin Tour"
+
+[settings.help.toolsTour]
+description = "Walk through uploading files, picking a tool, and reviewing results."
+start = "Start"
+title = "Tools Tour"
 
 [settings.hotkeys]
 capturing = "請按按鍵…（Esc 取消）"
@@ -7780,6 +7855,8 @@ settings = "設定"
 [tool]
 endpointUnavailable = "此工具在您的伺服器上不可用。"
 endpointUnavailableClickable = "此模式不支援。點按以登入。"
+filesLoading = "Files are still loading, please wait."
+filesLoadingProgress = "{{loaded}} / {{total}} files loading..."
 invalidParams = "請填寫必要的設定。"
 noFiles = "新增檔案以開始。"
 scopeFiles = "檔案"
@@ -7789,10 +7866,15 @@ singleFileScope = "僅套用至：{{fileName}}"
 viewerMode = "切換到檔案編輯器以選取多個檔案。"
 
 [toolPanel]
+allTools = "All tools"
 alpha = "Alpha"
+backToTools = "Back to tools"
+collapse = "Collapse panel"
 comingSoon = "即將推出："
+expand = "Expand panel"
 placeholder = "選擇一個工具以開始"
 premiumFeature = "進階功能："
+search = "Search tools"
 
 [toolPanel.fullscreen]
 comingSoon = "即將推出："
@@ -8342,6 +8424,51 @@ bullet2 = "建議使用透明背景以獲得最佳效果"
 bullet3 = "圖片將調整大小以符合簽名區域"
 description = "上傳預先製作的簽名圖片。適合已有掃描簽名或公司 Logo 的情況。"
 title = "上傳簽名圖片"
+
+[workbenchBar]
+activeFiles = "Active Files"
+annotations = "Annotations"
+applyRedactionsFirst = "Apply redactions first"
+closeAll = "Close All Files"
+closePdf = "Close PDF"
+closeSelected = "Close Selected Files"
+deleteSelected = "Delete Selected Pages"
+deselectAll = "Deselect All"
+downloadAll = "Download All"
+downloadSelected = "Download Selected Files"
+draw = "Draw"
+exitRedaction = "Exit Redaction Mode"
+exportAll = "Export PDF"
+exportSelected = "Export Selected Pages"
+formFill = "Fill Form"
+language = "Language"
+multiTool = "Multi-Tool"
+panMode = "Pan Mode"
+print = "Print PDF"
+readAloud = "Read Aloud"
+readAloudLanguage = "Language"
+readAloudSpeed = "Speed"
+redact = "Redact"
+rotateLeft = "Rotate Left"
+rotateRight = "Rotate Right"
+ruler = "Ruler / Measure"
+save = "Save"
+saveAll = "Save All"
+saveAs = "Save As"
+saveChanges = "Save Changes"
+search = "Search PDF"
+selectAll = "Select All"
+selectByNumber = "Select by Page Numbers"
+selectLanguage = "Select language"
+share = "Share"
+toggleAnnotations = "Toggle Annotations Visibility"
+toggleAttachments = "Toggle Attachments"
+toggleBookmarks = "Toggle Bookmarks"
+toggleComments = "Comments"
+toggleLayers = "Toggle Layers"
+toggleSidebar = "Toggle Sidebar"
+toggleTheme = "Toggle Theme"
+viewer = "Viewer"
 
 [workspace]
 title = "工作空間"

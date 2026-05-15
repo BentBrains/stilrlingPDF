@@ -1806,7 +1806,11 @@ title = "Akıllı Yeniden Adlandırma"
 [automate]
 copyToSaved = "Kayıtlıya Kopyala"
 desc = "PDF eylemlerini birbirine bağlayarak çok adımlı iş akışları oluşturun. Tekrarlayan görevler için idealdir."
+export = "Export"
 exportForFolderScanning = "Klasör Tarama için Dışa Aktar"
+import = "Import"
+importPartialSuccess = "Imported with {{count}} unmapped operation(s): {{ops}}"
+importSuccess = "Imported automation: {{name}}"
 invalidStep = "Geçersiz adım"
 reviewTitle = "Otomasyon Sonuçları"
 title = "Otomatikleştir"
@@ -1822,6 +1826,7 @@ title = "{{toolName}} ayarlarını yapılandır"
 [automate.creation]
 createTitle = "Otomasyon Oluştur"
 editTitle = "Otomasyonu Düzenle"
+export = "Export"
 exportForFolderScanning = "Klasör Tarama için Dışa Aktar"
 intro = "Otomasyonlar araçları sırayla çalıştırır. Başlamak için, çalıştırılmasını istediğiniz sırayla araçlar ekleyin."
 save = "Otomasyonu Kaydet"
@@ -1852,8 +1857,27 @@ confirm = "Geri Dön"
 message = "Kaydedilmemiş değişiklikleriniz var. Geri dönmek istediğinize emin misiniz? Tüm değişiklikler kaybolacak."
 title = "Kaydedilmemiş Değişiklikler"
 
+[automate.entryMenu]
+label = "Open menu for {{title}}"
+
 [automate.files]
 placeholder = "Bu otomasyonla işlenecek dosyaları seçin"
+
+[automate.importModal]
+cancel = "Cancel"
+confirm = "Import"
+detectedAutomation = "Automate JSON"
+detectedFolderScan = "Folder Scanning JSON"
+dropHint = "Drop JSON here or click to choose a file"
+dropSubhint = "Both Automate and Folder Scanning configs are accepted"
+dropzoneAriaLabel = "Drop an automation JSON file here"
+intro = "Drop a JSON file or paste its contents below. The format (Automate or Folder Scanning) is detected automatically."
+opCount = "{{count}} operation(s)"
+parseError = "Could not parse: {{message}}"
+pasteLabel = "Or paste JSON"
+pastePlaceholder = "Paste your automation JSON here…"
+title = "Import automation"
+unresolved = "Unmapped: {{ops}}"
 
 [automate.run]
 title = "Otomasyonu Çalıştır"
@@ -2670,6 +2694,10 @@ executing_tool_step = "{{tool}} çalıştırılıyor ({{total}} adımdan {{step}
 extracting_content = "Belgelerinizden içerik çıkarılıyor..."
 processing = "Çıkarılan içerik işleniyor..."
 thinking = "Düşünüyor..."
+whole_doc_compression_round = "Consolidating notes..."
+whole_doc_read_done = "Finished reading the document..."
+whole_doc_read_started = "Reading the document..."
+whole_doc_slice_done = "Reading the document... ({{percent}}% complete)"
 
 [chat.toolsUsed]
 summary = "{{count}} araç çalıştırıldı"
@@ -2712,6 +2740,7 @@ used = "kullanılan"
 [compare]
 addFilesHint = "Seçimi etkinleştirmek için Dosyalar adımında PDF'ler ekleyin."
 clearSelected = "Seçileni temizle"
+clearSlot = "Remove file"
 cta = "Karşılaştır"
 header = "PDF'leri Karşılaştır"
 loading = "Karşılaştırılıyor..."
@@ -2764,6 +2793,7 @@ title = "Bu PDF'ler oldukça farklı görünüyor"
 [compare.edited]
 label = "Düzenlenmiş PDF"
 placeholder = "Select the edited PDF"
+selectBaseFirst = "Select original PDF first"
 
 [compare.error]
 filesMissing = "Seçili dosyalar bulunamadı. Lütfen yeniden seçin."
@@ -2846,6 +2876,7 @@ pageLabel = "Sayfa"
 confirm = "Sırayı değiştir ve yeniden çalıştır"
 confirmBody = "Bu işlem aracı yeniden çalıştıracaktır. Orijinal ve Düzenlenmiş'in sırasını değiştirmek istediğinizden emin misiniz?"
 confirmTitle = "Karşılaştırma tekrar çalıştırılsın mı?"
+label = "Swap"
 
 [compare.toasts]
 unlinkedBody = "İpucu: Yukarı/Aşağı Ok her iki bölmeyi de kaydırır; sürükleme yalnızca etkin bölmeyi hareket ettirir."
@@ -3476,6 +3507,8 @@ unlockAll = "Tümüne uygula ({{count}})"
 unlockAllPartialFail = "Şu dosyalar için parola yanlış: {{names}}"
 unlockAllSuccess = "{{count}} dosyanın kilidi açıldı."
 unlockPrompt = "Devam etmek için PDF'nin kilidini açın"
+viewerLocked = "This PDF is password-protected"
+viewerUnlock = "Unlock"
 
 [encryptedPdfUnlock.password]
 label = "PDF parolası"
@@ -3583,6 +3616,9 @@ or = "veya"
 
 [fileEditor]
 addFiles = "Dosya Ekle"
+pageCount = "{{count}} pages"
+pageCount_one = "{{count}} page"
+pageCount_other = "{{count}} pages"
 
 [fileManager]
 active = "Aktif"
@@ -3591,6 +3627,7 @@ changesNotUploaded = "Değişiklikler yüklenmedi"
 clearAll = "Tümünü Temizle"
 clearSelection = "Seçimi Temizle"
 clickToUpload = "Dosya yüklemek için tıklayın"
+closeAllFiles = "Close all files"
 closeFile = "Dosyayı Kapat"
 cloudFile = "Bulut dosyası"
 copyCreated = "Kopya bu cihaza kaydedildi."
@@ -3665,6 +3702,7 @@ selectAll = "Tümünü Seç"
 selectedCount = "{{count}} seçildi"
 selectedFiles = "Seçilen Dosyalar"
 share = "Paylaş"
+shared = "Shared"
 sharedByYou = "Sizin paylaştıklarınız"
 sharedEditNoticeBody = "Bu dosyanın sunucudaki sürümünde düzenleme hakkınız yok. Yapacağınız düzenlemeler yerel bir kopya olarak kaydedilir."
 sharedEditNoticeConfirm = "Anladım"
@@ -3704,6 +3742,41 @@ size = "Dosya Boyutu"
 title = "Dosyalar"
 upload = "Yükle"
 uploadFiles = "Dosya Yükle"
+
+[fileSelectorPicker]
+empty = "No files available"
+placeholder = "Select file"
+search = "Filter files…"
+tabListLabel = "Saved files, workbench, upload"
+upload = "Upload from computer"
+
+[fileSelectorPicker.sort]
+dateAsc = "Oldest first"
+dateDesc = "Newest first"
+dateLabel = "Latest"
+nameAsc = "A to Z"
+nameDesc = "Z to A"
+nameLabel = "A–Z"
+
+[fileSelectorPicker.tabs]
+saved = "Saved files"
+upload = "Upload"
+workbench = "Workbench"
+
+[fileSidebar]
+addFiles = "Add files"
+collapse = "Collapse sidebar"
+dropHint = "Open files to get started"
+expand = "Expand sidebar"
+files = "Files"
+googleDrive = "Google Drive"
+googleDriveDisabled = "Google Drive is not configured"
+noFiles = "No files yet"
+openFileManager = "Open file manager"
+openFromComputer = "Open from computer"
+openSettings = "Open settings"
+search = "Search"
+searchPlaceholder = "Search files..."
 
 [fileToPDF]
 credit = "Bu hizmet dosya dönüşümü için LibreOffice ve Unoconv'u kullanır."
@@ -4202,6 +4275,11 @@ title = "PDF'leri Bindirme"
 desc = "Bir PDF belgesinin çoklu sayfalarını tek bir sayfada birleştirir"
 tags = "düzen,yerleştir,birleştir"
 title = "Çoklu-Sayfa Düzeni"
+
+[home.pdfCommentAgent]
+desc = "Ask AI to annotate a PDF with sticky-note comments based on your prompt"
+tags = "AI,agent,comment,annotate,sticky note,review,feedback,notes"
+title = "Add AI comments"
 
 [home.pdfOrganiser]
 desc = "Sayfaları herhangi bir sırayla kaldırın/düzenleyin"
@@ -4903,7 +4981,6 @@ fileUpload = "<strong>Dosyalar</strong> düğmesini kullanarak bir PDF yükleyin
 leftPanel = "Soldaki <strong>Araçlar</strong> paneli yapabileceklerinizin tümünü listeler. Kategorilere göz atın veya hızlıca bir araç bulmak için arayın."
 pageEditorView = "Sayfaları yeniden sıralamak, döndürmek veya silmek için Sayfa Düzenleyiciye geçin."
 quickAccess = "Okuyucu, Otomasyon, dosyalarınız ve tüm turlar arasında geçiş yapmak için <strong>Hızlı Erişim</strong> panelinden başlayın."
-rightRail = "<strong>Sağ Panel</strong>, dosya seçme, tema veya dil değiştirme ve sonuçları indirme için hızlı işlemler barındırır."
 topBar = "Üst çubuk, <strong>Görüntüleyici</strong>, <strong>Sayfa Düzenleyici</strong> ve <strong>Aktif Dosyalar</strong> arasında geçiş yapmanızı sağlar."
 wrapUp = "V2'deki yenilikler bunlar. Bunu, Araçlar turunu veya Yönetici turunu yeniden izlemek için <strong>Turlar</strong> menüsünü istediğiniz zaman açın."
 
@@ -5278,6 +5355,24 @@ selectMonthly = "Aylığı Seç"
 selectYearly = "Yıllığı Seç"
 title = "Faturalandırma Döneminizi Seçin"
 totalForSeats = "Toplam ({{count}} koltuk)"
+
+[pdfCommentAgent]
+submit = "Generate comments"
+
+[pdfCommentAgent.error]
+emptyPrompt = "Please describe what the AI should comment on"
+failed = "Failed to generate comments"
+tooLong = "Prompt is too long (maximum {{max}} characters)"
+
+[pdfCommentAgent.prompt]
+label = "What should the AI comment on?"
+placeholder = "e.g. Flag any ambiguous dates and suggest clarifications"
+
+[pdfCommentAgent.results]
+title = "Commented PDF"
+
+[pdfCommentAgent.settings]
+title = "Comment instructions"
 
 [pdfOrganiser]
 header = "PDF Sayfa Organizatörü"
@@ -6486,46 +6581,6 @@ title = "Yüksek Kontrast"
 text = "PDF'deki tüm renkleri tamamen ters çevirerek negatif benzeri bir etki oluşturur. Düşük ışık koşullarında göz yorgunluğunu azaltmak veya belgelerin koyu mod sürümlerini oluşturmak için kullanışlıdır."
 title = "Tüm Renkleri Ters Çevir"
 
-[rightRail]
-annotations = "Açıklamalar"
-applyRedactionsFirst = "Önce karartmaları uygula"
-closePdf = "PDF'yi Kapat"
-closeSelected = "Seçilen Dosyaları Kapat"
-deleteSelected = "Seçilen Sayfaları Sil"
-deselectAll = "Seçimi Kaldır"
-downloadAll = "Tümünü İndir"
-downloadSelected = "Seçilen Dosyaları İndir"
-draw = "Çiz"
-exitRedaction = "Karartma Modundan Çık"
-exportAll = "PDF'yi Dışa Aktar"
-exportSelected = "Seçilen Sayfaları Dışa Aktar"
-formFill = "Formu Doldur"
-language = "Dil"
-panMode = "Kaydırma Modu"
-print = "PDF'yi Yazdır"
-readAloud = "Sesli Oku"
-readAloudLanguage = "Dil"
-readAloudSpeed = "Hız"
-redact = "Karart"
-rotateLeft = "Sola Döndür"
-rotateRight = "Sağa Döndür"
-ruler = "Cetvel / Ölçüm"
-save = "Kaydet"
-saveAll = "Tümünü Kaydet"
-saveAs = "Farklı Kaydet"
-saveChanges = "Değişiklikleri Kaydet"
-search = "PDF Ara"
-selectAll = "Tümünü Seç"
-selectByNumber = "Sayfa Numaralarına Göre Seç"
-selectLanguage = "Dil seçin"
-toggleAnnotations = "Açıklamaların Görünürlüğünü Değiştir"
-toggleAttachments = "Ekleri Göster/Gizle"
-toggleBookmarks = "Yer imlerini aç/kapat"
-toggleComments = "Yorumlar"
-toggleLayers = "Katmanları Aç/Kapat"
-toggleSidebar = "Kenar Çubuğunu Aç/Kapat"
-toggleTheme = "Temayı Değiştir"
-
 [rotate]
 rotateLeft = "Saat yönünün tersine döndür"
 rotateRight = "Saat yönünde döndür"
@@ -6766,8 +6821,14 @@ hideUnavailableConversions = "Kullanılamayan dönüşümleri gizle"
 hideUnavailableConversionsDescription = "Gri gösterilmek yerine Dönüştür aracındaki devre dışı seçenekleri kaldırın."
 hideUnavailableTools = "Kullanılamayan araçları gizle"
 hideUnavailableToolsDescription = "Gri gösterilmek yerine sunucunuz tarafından devre dışı bırakılan araçları kaldırın."
+language = "Language"
+languageDescription = "Choose the display language"
 logout = "Oturumu kapat"
 setAsDefault = "Varsayılan Yap"
+theme = "Theme"
+themeDark = "Dark"
+themeDescription = "Switch between light and dark mode"
+themeLight = "Light"
 title = "Genel"
 user = "Kullanıcı"
 
@@ -6810,6 +6871,20 @@ title = "Sürüm Bilgileri"
 auto = "Otomatik"
 fitPage = "Sayfaya sığdır"
 fitWidth = "Genişliğe sığdır"
+
+[settings.help]
+label = "Tours"
+title = "Help"
+
+[settings.help.adminTour]
+description = "Explore team management, system settings, and enterprise features."
+start = "Start"
+title = "Admin Tour"
+
+[settings.help.toolsTour]
+description = "Walk through uploading files, picking a tool, and reviewing results."
+start = "Start"
+title = "Tools Tour"
 
 [settings.hotkeys]
 capturing = "Tuşlara basın… (İptal için Esc)"
@@ -7780,6 +7855,8 @@ settings = "Ayarlar"
 [tool]
 endpointUnavailable = "Bu araç sunucunuzda kullanılamıyor."
 endpointUnavailableClickable = "Bu modda kullanılamaz. Oturum açmak için tıklayın."
+filesLoading = "Files are still loading, please wait."
+filesLoadingProgress = "{{loaded}} / {{total}} files loading..."
 invalidParams = "Gerekli ayarları doldurun."
 noFiles = "Başlamak için bir dosya ekleyin."
 scopeFiles = "dosyalar"
@@ -7789,10 +7866,15 @@ singleFileScope = "Yalnızca şu dosyaya uygulanıyor: {{fileName}}"
 viewerMode = "Birden çok dosya seçmek için dosya düzenleyiciye geçin."
 
 [toolPanel]
+allTools = "All tools"
 alpha = "Alfa"
+backToTools = "Back to tools"
+collapse = "Collapse panel"
 comingSoon = "Yakında:"
+expand = "Expand panel"
 placeholder = "Başlamak için bir araç seçin"
 premiumFeature = "Premium özellik:"
+search = "Search tools"
 
 [toolPanel.fullscreen]
 comingSoon = "Yakında:"
@@ -8342,6 +8424,51 @@ bullet2 = "En iyi sonuçlar için şeffaf arka plan önerilir"
 bullet3 = "Görüntü, imza alanına sığacak şekilde yeniden boyutlandırılacaktır"
 description = "Önceden oluşturulmuş bir imza görüntüsü yükleyin. Taranmış bir imzanız veya şirket logonuz varsa idealdir."
 title = "İmza Görüntüsü Yükle"
+
+[workbenchBar]
+activeFiles = "Active Files"
+annotations = "Annotations"
+applyRedactionsFirst = "Apply redactions first"
+closeAll = "Close All Files"
+closePdf = "Close PDF"
+closeSelected = "Close Selected Files"
+deleteSelected = "Delete Selected Pages"
+deselectAll = "Deselect All"
+downloadAll = "Download All"
+downloadSelected = "Download Selected Files"
+draw = "Draw"
+exitRedaction = "Exit Redaction Mode"
+exportAll = "Export PDF"
+exportSelected = "Export Selected Pages"
+formFill = "Fill Form"
+language = "Language"
+multiTool = "Multi-Tool"
+panMode = "Pan Mode"
+print = "Print PDF"
+readAloud = "Read Aloud"
+readAloudLanguage = "Language"
+readAloudSpeed = "Speed"
+redact = "Redact"
+rotateLeft = "Rotate Left"
+rotateRight = "Rotate Right"
+ruler = "Ruler / Measure"
+save = "Save"
+saveAll = "Save All"
+saveAs = "Save As"
+saveChanges = "Save Changes"
+search = "Search PDF"
+selectAll = "Select All"
+selectByNumber = "Select by Page Numbers"
+selectLanguage = "Select language"
+share = "Share"
+toggleAnnotations = "Toggle Annotations Visibility"
+toggleAttachments = "Toggle Attachments"
+toggleBookmarks = "Toggle Bookmarks"
+toggleComments = "Comments"
+toggleLayers = "Toggle Layers"
+toggleSidebar = "Toggle Sidebar"
+toggleTheme = "Toggle Theme"
+viewer = "Viewer"
 
 [workspace]
 title = "Çalışma Alanı"

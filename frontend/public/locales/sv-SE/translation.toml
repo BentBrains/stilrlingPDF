@@ -1806,7 +1806,11 @@ title = "Smart namnbyte"
 [automate]
 copyToSaved = "Kopiera till Sparade"
 desc = "Bygg arbetsflöden i flera steg genom att kedja samman PDF-verktyg. Idealiskt för återkommande uppgifter."
+export = "Export"
 exportForFolderScanning = "Exportera för mappskanning"
+import = "Import"
+importPartialSuccess = "Imported with {{count}} unmapped operation(s): {{ops}}"
+importSuccess = "Imported automation: {{name}}"
 invalidStep = "Ogiltigt steg"
 reviewTitle = "Resultat av automatisering"
 title = "Automatisera"
@@ -1822,6 +1826,7 @@ title = "Konfigurera {{toolName}}"
 [automate.creation]
 createTitle = "Skapa automatisering"
 editTitle = "Redigera automatisering"
+export = "Export"
 exportForFolderScanning = "Exportera för mappskanning"
 intro = "Automatiseringar kör verktyg sekventiellt. Lägg till verktyg i den ordning du vill att de ska köras för att komma igång."
 save = "Spara automatisering"
@@ -1852,8 +1857,27 @@ confirm = "Gå tillbaka"
 message = "Du har osparade ändringar. Är du säker på att du vill gå tillbaka? Alla ändringar kommer att gå förlorade."
 title = "Osparade ändringar"
 
+[automate.entryMenu]
+label = "Open menu for {{title}}"
+
 [automate.files]
 placeholder = "Välj filer att bearbeta med denna automatisering"
+
+[automate.importModal]
+cancel = "Cancel"
+confirm = "Import"
+detectedAutomation = "Automate JSON"
+detectedFolderScan = "Folder Scanning JSON"
+dropHint = "Drop JSON here or click to choose a file"
+dropSubhint = "Both Automate and Folder Scanning configs are accepted"
+dropzoneAriaLabel = "Drop an automation JSON file here"
+intro = "Drop a JSON file or paste its contents below. The format (Automate or Folder Scanning) is detected automatically."
+opCount = "{{count}} operation(s)"
+parseError = "Could not parse: {{message}}"
+pasteLabel = "Or paste JSON"
+pastePlaceholder = "Paste your automation JSON here…"
+title = "Import automation"
+unresolved = "Unmapped: {{ops}}"
 
 [automate.run]
 title = "Kör automatisering"
@@ -2670,6 +2694,10 @@ executing_tool_step = "Kör {{tool}} (steg {{step}} av {{total}})..."
 extracting_content = "Extraherar innehåll från dina dokument..."
 processing = "Bearbetar extraherat innehåll..."
 thinking = "Tänker..."
+whole_doc_compression_round = "Consolidating notes..."
+whole_doc_read_done = "Finished reading the document..."
+whole_doc_read_started = "Reading the document..."
+whole_doc_slice_done = "Reading the document... ({{percent}}% complete)"
 
 [chat.toolsUsed]
 summary = "Körde {{count}} verktyg"
@@ -2712,6 +2740,7 @@ used = "använt"
 [compare]
 addFilesHint = "Lägg till PDF:er i steget Filer för att kunna välja."
 clearSelected = "Rensa valda"
+clearSlot = "Remove file"
 cta = "Jämför"
 header = "Jämför PDF-filer"
 loading = "Jämför..."
@@ -2764,6 +2793,7 @@ title = "Dessa PDF:er ser mycket olika ut"
 [compare.edited]
 label = "Redigerad PDF"
 placeholder = "Select the edited PDF"
+selectBaseFirst = "Select original PDF first"
 
 [compare.error]
 filesMissing = "Kunde inte hitta de valda filerna. Välj dem igen."
@@ -2846,6 +2876,7 @@ pageLabel = "Sida"
 confirm = "Byt och kör igen"
 confirmBody = "Detta kommer att köra om verktyget. Är du säker på att du vill byta ordning på Original och Redigerad?"
 confirmTitle = "Kör jämförelse igen?"
+label = "Swap"
 
 [compare.toasts]
 unlinkedBody = "Tips: Pil upp/ned rullar båda panelerna; panorering flyttar bara den aktiva panelen."
@@ -3476,6 +3507,8 @@ unlockAll = "Använd för alla ({{count}})"
 unlockAllPartialFail = "Fel lösenord för: {{names}}"
 unlockAllSuccess = "Låste upp {{count}} fil(er)."
 unlockPrompt = "Lås upp PDF för att fortsätta"
+viewerLocked = "This PDF is password-protected"
+viewerUnlock = "Unlock"
 
 [encryptedPdfUnlock.password]
 label = "PDF-lösenord"
@@ -3583,6 +3616,9 @@ or = "eller"
 
 [fileEditor]
 addFiles = "Lägg till filer"
+pageCount = "{{count}} pages"
+pageCount_one = "{{count}} page"
+pageCount_other = "{{count}} pages"
 
 [fileManager]
 active = "Aktiv"
@@ -3591,6 +3627,7 @@ changesNotUploaded = "Ändringar inte uppladdade"
 clearAll = "Rensa allt"
 clearSelection = "Rensa markering"
 clickToUpload = "Klicka för att ladda upp filer"
+closeAllFiles = "Close all files"
 closeFile = "Stäng fil"
 cloudFile = "Molnfil"
 copyCreated = "Kopia sparad på den här enheten."
@@ -3665,6 +3702,7 @@ selectAll = "Välj allt"
 selectedCount = "{{count}} markerade"
 selectedFiles = "Markerade filer"
 share = "Dela"
+shared = "Shared"
 sharedByYou = "Delad av dig"
 sharedEditNoticeBody = "Du har inte redigeringsrättigheter till serverversionen av den här filen. Alla ändringar du gör sparas som en lokal kopia."
 sharedEditNoticeConfirm = "Jag förstår"
@@ -3704,6 +3742,41 @@ size = "Filstorlek"
 title = "Filer"
 upload = "Ladda upp"
 uploadFiles = "Ladda upp filer"
+
+[fileSelectorPicker]
+empty = "No files available"
+placeholder = "Select file"
+search = "Filter files…"
+tabListLabel = "Saved files, workbench, upload"
+upload = "Upload from computer"
+
+[fileSelectorPicker.sort]
+dateAsc = "Oldest first"
+dateDesc = "Newest first"
+dateLabel = "Latest"
+nameAsc = "A to Z"
+nameDesc = "Z to A"
+nameLabel = "A–Z"
+
+[fileSelectorPicker.tabs]
+saved = "Saved files"
+upload = "Upload"
+workbench = "Workbench"
+
+[fileSidebar]
+addFiles = "Add files"
+collapse = "Collapse sidebar"
+dropHint = "Open files to get started"
+expand = "Expand sidebar"
+files = "Files"
+googleDrive = "Google Drive"
+googleDriveDisabled = "Google Drive is not configured"
+noFiles = "No files yet"
+openFileManager = "Open file manager"
+openFromComputer = "Open from computer"
+openSettings = "Open settings"
+search = "Search"
+searchPlaceholder = "Search files..."
 
 [fileToPDF]
 credit = "Denna tjänst använder LibreOffice och Unoconv för filkonvertering."
@@ -4202,6 +4275,11 @@ title = "Överlagra PDF:er"
 desc = "Slå samman flera sidor av ett PDF-dokument till en enda sida"
 tags = "layout,arrangera,kombinera"
 title = "Flersidig layout"
+
+[home.pdfCommentAgent]
+desc = "Ask AI to annotate a PDF with sticky-note comments based on your prompt"
+tags = "AI,agent,comment,annotate,sticky note,review,feedback,notes"
+title = "Add AI comments"
 
 [home.pdfOrganiser]
 desc = "Ta bort/ordna om sidor i valfri ordning"
@@ -4903,7 +4981,6 @@ fileUpload = "Använd knappen <strong>Filer</strong> för att ladda upp eller v�
 leftPanel = "Den vänstra panelen <strong>Verktyg</strong> listar allt du kan göra. Bläddra i kategorier eller sök för att snabbt hitta ett verktyg."
 pageEditorView = "Byt till Sidredigerare för att ordna om, rotera eller ta bort sidor."
 quickAccess = "Börja i panelen <strong>Snabbåtkomst</strong> för att hoppa mellan Reader, Automate, dina filer och alla guider."
-rightRail = "Den <strong>Högra panelen</strong> innehåller snabba åtgärder för att välja filer, byta tema eller språk och ladda ned resultat."
 topBar = "I översta listen kan du växla mellan <strong>Visare</strong>, <strong>Sidredigerare</strong> och <strong>Aktiva filer</strong>."
 wrapUp = "Detta är nytt i V2. Öppna menyn <strong>Guider</strong> när som helst för att spela upp detta, verktygsturen eller administratörsturen igen."
 
@@ -5278,6 +5355,24 @@ selectMonthly = "Välj månadsvis"
 selectYearly = "Välj årsvis"
 title = "Välj din faktureringsperiod"
 totalForSeats = "Totalt ({{count}} platser)"
+
+[pdfCommentAgent]
+submit = "Generate comments"
+
+[pdfCommentAgent.error]
+emptyPrompt = "Please describe what the AI should comment on"
+failed = "Failed to generate comments"
+tooLong = "Prompt is too long (maximum {{max}} characters)"
+
+[pdfCommentAgent.prompt]
+label = "What should the AI comment on?"
+placeholder = "e.g. Flag any ambiguous dates and suggest clarifications"
+
+[pdfCommentAgent.results]
+title = "Commented PDF"
+
+[pdfCommentAgent.settings]
+title = "Comment instructions"
 
 [pdfOrganiser]
 header = "PDF-sidorganisatör"
@@ -6486,46 +6581,6 @@ title = "Hög kontrast"
 text = "Invertera alla färger i PDF:en helt och hållet, vilket skapar en negativliknande effekt. Användbart för att skapa mörkt läge-versioner av dokument eller minska ansträngning för ögonen i svagt ljus."
 title = "Invertera alla färger"
 
-[rightRail]
-annotations = "Annoteringar"
-applyRedactionsFirst = "Tillämpa maskningar först"
-closePdf = "Stäng PDF"
-closeSelected = "Stäng markerade filer"
-deleteSelected = "Ta bort markerade sidor"
-deselectAll = "Avmarkera alla"
-downloadAll = "Ladda ner alla"
-downloadSelected = "Ladda ner markerade filer"
-draw = "Rita"
-exitRedaction = "Avsluta maskeringsläge"
-exportAll = "Exportera PDF"
-exportSelected = "Exportera markerade sidor"
-formFill = "Fyll i formulär"
-language = "Språk"
-panMode = "Panoreringsläge"
-print = "Skriv ut PDF"
-readAloud = "Läs upp"
-readAloudLanguage = "Språk"
-readAloudSpeed = "Hastighet"
-redact = "Maskera"
-rotateLeft = "Rotera åt vänster"
-rotateRight = "Rotera åt höger"
-ruler = "Linjal / Mätning"
-save = "Spara"
-saveAll = "Spara alla"
-saveAs = "Spara som"
-saveChanges = "Spara ändringar"
-search = "Sök i PDF"
-selectAll = "Välj allt"
-selectByNumber = "Välj efter sidnummer"
-selectLanguage = "Välj språk"
-toggleAnnotations = "Växla synlighet för anteckningar"
-toggleAttachments = "Visa/dölj bilagor"
-toggleBookmarks = "Visa/dölj bokmärken"
-toggleComments = "Kommentarer"
-toggleLayers = "Växla lager"
-toggleSidebar = "Växla sidofält"
-toggleTheme = "Växla tema"
-
 [rotate]
 rotateLeft = "Rotera moturs"
 rotateRight = "Rotera medurs"
@@ -6766,8 +6821,14 @@ hideUnavailableConversions = "Dölj otillgängliga konverteringar"
 hideUnavailableConversionsDescription = "Ta bort inaktiverade konverteringsalternativ i verktyget Konvertera istället för att visa dem nedtonade."
 hideUnavailableTools = "Dölj otillgängliga verktyg"
 hideUnavailableToolsDescription = "Ta bort verktyg som har inaktiverats av din server istället för att visa dem nedtonade."
+language = "Language"
+languageDescription = "Choose the display language"
 logout = "Logga ut"
 setAsDefault = "Ange som standard"
+theme = "Theme"
+themeDark = "Dark"
+themeDescription = "Switch between light and dark mode"
+themeLight = "Light"
 title = "Allmänt"
 user = "Användare"
 
@@ -6810,6 +6871,20 @@ title = "Versionsinformation"
 auto = "Auto"
 fitPage = "Anpassa till sida"
 fitWidth = "Anpassa till bredd"
+
+[settings.help]
+label = "Tours"
+title = "Help"
+
+[settings.help.adminTour]
+description = "Explore team management, system settings, and enterprise features."
+start = "Start"
+title = "Admin Tour"
+
+[settings.help.toolsTour]
+description = "Walk through uploading files, picking a tool, and reviewing results."
+start = "Start"
+title = "Tools Tour"
 
 [settings.hotkeys]
 capturing = "Tryck på tangenter… (Esc för att avbryta)"
@@ -7780,6 +7855,8 @@ settings = "Inställningar"
 [tool]
 endpointUnavailable = "Detta verktyg är inte tillgängligt på din server."
 endpointUnavailableClickable = "Inte tillgängligt i detta läge. Klicka för att logga in."
+filesLoading = "Files are still loading, please wait."
+filesLoadingProgress = "{{loaded}} / {{total}} files loading..."
 invalidParams = "Fyll i de obligatoriska inställningarna."
 noFiles = "Lägg till en fil för att komma igång."
 scopeFiles = "filer"
@@ -7789,10 +7866,15 @@ singleFileScope = "Gäller endast: {{fileName}}"
 viewerMode = "Byt till filredigeraren för att välja flera filer."
 
 [toolPanel]
+allTools = "All tools"
 alpha = "Alfa"
+backToTools = "Back to tools"
+collapse = "Collapse panel"
 comingSoon = "Kommer snart:"
+expand = "Expand panel"
 placeholder = "Välj ett verktyg för att komma igång"
 premiumFeature = "Premiumfunktion:"
+search = "Search tools"
 
 [toolPanel.fullscreen]
 comingSoon = "Kommer snart:"
@@ -8342,6 +8424,51 @@ bullet2 = "Genomskinliga bakgrunder rekommenderas för bästa resultat"
 bullet3 = "Bilden kommer att skalas för att passa signaturområdet"
 description = "Ladda upp en i förväg skapad signaturbild. Idealiskt om du har en skannad signatur eller företagslogotyp."
 title = "Ladda upp signaturbild"
+
+[workbenchBar]
+activeFiles = "Active Files"
+annotations = "Annotations"
+applyRedactionsFirst = "Apply redactions first"
+closeAll = "Close All Files"
+closePdf = "Close PDF"
+closeSelected = "Close Selected Files"
+deleteSelected = "Delete Selected Pages"
+deselectAll = "Deselect All"
+downloadAll = "Download All"
+downloadSelected = "Download Selected Files"
+draw = "Draw"
+exitRedaction = "Exit Redaction Mode"
+exportAll = "Export PDF"
+exportSelected = "Export Selected Pages"
+formFill = "Fill Form"
+language = "Language"
+multiTool = "Multi-Tool"
+panMode = "Pan Mode"
+print = "Print PDF"
+readAloud = "Read Aloud"
+readAloudLanguage = "Language"
+readAloudSpeed = "Speed"
+redact = "Redact"
+rotateLeft = "Rotate Left"
+rotateRight = "Rotate Right"
+ruler = "Ruler / Measure"
+save = "Save"
+saveAll = "Save All"
+saveAs = "Save As"
+saveChanges = "Save Changes"
+search = "Search PDF"
+selectAll = "Select All"
+selectByNumber = "Select by Page Numbers"
+selectLanguage = "Select language"
+share = "Share"
+toggleAnnotations = "Toggle Annotations Visibility"
+toggleAttachments = "Toggle Attachments"
+toggleBookmarks = "Toggle Bookmarks"
+toggleComments = "Comments"
+toggleLayers = "Toggle Layers"
+toggleSidebar = "Toggle Sidebar"
+toggleTheme = "Toggle Theme"
+viewer = "Viewer"
 
 [workspace]
 title = "Arbetsyta"

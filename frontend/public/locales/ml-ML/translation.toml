@@ -1806,7 +1806,11 @@ title = "സ്മാർട്ട് പുനർനാമകരണം"
 [automate]
 copyToSaved = "സംരക്ഷിച്ചതിലേക്ക് പകർത്തുക"
 desc = "PDF പ്രവർത്തനങ്ങളെ പരമ്പരയായി ബന്ധിപ്പിച്ച് ബഹുഘട്ട വർക്ക്‌ഫ്ലോകൾ നിർമ്മിക്കുക. ആവർത്തിക്കുന്ന ജോലികൾക്ക് അനുയോജ്യം."
+export = "Export"
 exportForFolderScanning = "ഫോൾഡർ സ്കാനിംഗിനായി എക്സ്പോർട്ട് ചെയ്യുക"
+import = "Import"
+importPartialSuccess = "Imported with {{count}} unmapped operation(s): {{ops}}"
+importSuccess = "Imported automation: {{name}}"
 invalidStep = "അസാധുവായ ഘട്ടം"
 reviewTitle = "ഓട്ടോമേഷന്‍ ഫലങ്ങൾ"
 title = "ഓട്ടോമേഷൻ"
@@ -1822,6 +1826,7 @@ title = "{{toolName}} ക്രമീകരിക്കുക"
 [automate.creation]
 createTitle = "ഓട്ടോമേഷൻ സൃഷ്ടിക്കുക"
 editTitle = "ഓട്ടോമേഷൻ എഡിറ്റ് ചെയ്യുക"
+export = "Export"
 exportForFolderScanning = "ഫോൾഡർ സ്കാനിംഗിനായി എക്സ്പോർട്ട് ചെയ്യുക"
 intro = "ഓട്ടോമേഷനുകൾ ടൂളുകൾ ഒന്നിന് പിന്നാലെ മറ്റൊന്ന് എന്ന രീതിയിൽ പ്രവർത്തിപ്പിക്കുന്നു. ആരംഭിക്കാൻ, നിങ്ങൾക്ക് വേണ്ട ക്രമത്തിൽ ടൂളുകൾ ചേർക്കുക."
 save = "ഓട്ടോമേഷൻ സംരക്ഷിക്കുക"
@@ -1852,8 +1857,27 @@ confirm = "തിരികെ പോകുക"
 message = "നിങ്ങളുടെ ചില മാറ്റങ്ങൾ സംരക്ഷിച്ചിട്ടില്ല. നിങ്ങൾക്ക് തിരികെ പോകാൻ ഉറപ്പാണോ? എല്ലാ മാറ്റങ്ങളും നഷ്ടപ്പെടും."
 title = "സംരക്ഷിക്കാത്ത മാറ്റങ്ങൾ"
 
+[automate.entryMenu]
+label = "Open menu for {{title}}"
+
 [automate.files]
 placeholder = "ഈ ഓട്ടോമേഷൻ ഉപയോഗിച്ച് പ്രോസസ് ചെയ്യേണ്ട ഫയലുകൾ തിരഞ്ഞെടുക്കുക"
+
+[automate.importModal]
+cancel = "Cancel"
+confirm = "Import"
+detectedAutomation = "Automate JSON"
+detectedFolderScan = "Folder Scanning JSON"
+dropHint = "Drop JSON here or click to choose a file"
+dropSubhint = "Both Automate and Folder Scanning configs are accepted"
+dropzoneAriaLabel = "Drop an automation JSON file here"
+intro = "Drop a JSON file or paste its contents below. The format (Automate or Folder Scanning) is detected automatically."
+opCount = "{{count}} operation(s)"
+parseError = "Could not parse: {{message}}"
+pasteLabel = "Or paste JSON"
+pastePlaceholder = "Paste your automation JSON here…"
+title = "Import automation"
+unresolved = "Unmapped: {{ops}}"
 
 [automate.run]
 title = "ഓട്ടോമേഷൻ നടത്തുക"
@@ -2670,6 +2694,10 @@ executing_tool_step = "{{tool}} പ്രവർത്തിപ്പിക്ക
 extracting_content = "നിങ്ങളുടെ ഡോക്യുമെന്റുകളിൽ നിന്ന് ഉള്ളടക്കം എടുക്കുന്നു..."
 processing = "എടുത്ത ഉള്ളടക്കം പ്രോസസ്സ് ചെയ്യുന്നു..."
 thinking = "ചിന്തിക്കുന്നു..."
+whole_doc_compression_round = "Consolidating notes..."
+whole_doc_read_done = "Finished reading the document..."
+whole_doc_read_started = "Reading the document..."
+whole_doc_slice_done = "Reading the document... ({{percent}}% complete)"
 
 [chat.toolsUsed]
 summary = "{{count}} ടൂളുകൾ പ്രവർത്തിപ്പിച്ചു"
@@ -2712,6 +2740,7 @@ used = "ഉപയോഗിച്ചത്"
 [compare]
 addFilesHint = "ഫയൽസ് ഘട്ടത്തിൽ PDF-കൾ ചേർത്ത് തിരഞ്ഞെടുക്കൽ സജീവമാക്കുക."
 clearSelected = "തിരഞ്ഞെടുത്തത് ക്ലിയർ ചെയ്യുക"
+clearSlot = "Remove file"
 cta = "താരതമ്യം ചെയ്യുക"
 header = "PDF-കൾ താരതമ്യം ചെയ്യുക"
 loading = "താരതമ്യം നടത്തുന്നു..."
@@ -2764,6 +2793,7 @@ title = "ഈ PDF-കൾ വളരെ വ്യത്യസ്തമായി ത
 [compare.edited]
 label = "എഡിറ്റുചെയ്ത PDF"
 placeholder = "Select the edited PDF"
+selectBaseFirst = "Select original PDF first"
 
 [compare.error]
 filesMissing = "തിരഞ്ഞെടുത്ത ഫയലുകൾ കണ്ടെത്താനായില്ല. ദയവായി വീണ്ടും തിരഞ്ഞെടുക്കുക."
@@ -2846,6 +2876,7 @@ pageLabel = "പേജ്"
 confirm = "മാറ്റി വീണ്ടും നടത്തുക"
 confirmBody = "ടൂൾ വീണ്ടും പ്രവർത്തിപ്പിക്കും. ഓറിജിനലിന്റെയും എഡിറ്റിറ്റിന്റെയും ക്രമം മാറ്റണമെന്ന് നിങ്ങൾക്ക് ഉറപ്പാണോ?"
 confirmTitle = "താരതമ്യം വീണ്ടും നടത്തണോ?"
+label = "Swap"
 
 [compare.toasts]
 unlinkedBody = "ടിപ്പ്: അറോ അപ്/ഡൗൺ രണ്ട് പെയിനുകളും സ്ക്രോൾ ചെയ്യും; പാൻ ചെയ്യുന്നത് സജീവ പെയിന്‍ മാത്രം നീക്കും."
@@ -3476,6 +3507,8 @@ unlockAll = "എല്ലാറ്റിനും ഉപയോഗിക്കു
 unlockAllPartialFail = "ഇവയ്ക്ക് തെറ്റായ പാസ്‌വേഡ്: {{names}}"
 unlockAllSuccess = "{{count}} ഫയൽ(കൾ) അൺലോക്ക് ചെയ്തു."
 unlockPrompt = "തുടരാൻ PDF അൺലോക്ക് ചെയ്യുക"
+viewerLocked = "This PDF is password-protected"
+viewerUnlock = "Unlock"
 
 [encryptedPdfUnlock.password]
 label = "PDF പാസ്‌വേഡ്"
@@ -3583,6 +3616,9 @@ or = "അല്ലെങ്കിൽ"
 
 [fileEditor]
 addFiles = "ഫയലുകൾ ചേർക്കുക"
+pageCount = "{{count}} pages"
+pageCount_one = "{{count}} page"
+pageCount_other = "{{count}} pages"
 
 [fileManager]
 active = "സജീവം"
@@ -3591,6 +3627,7 @@ changesNotUploaded = "മാറ്റങ്ങൾ അപ്‌ലോഡ് ച�
 clearAll = "എല്ലാം മായ്ക്കുക"
 clearSelection = "തിരഞ്ഞെടുപ്പ് മായ്ക്കുക"
 clickToUpload = "ഫയലുകൾ അപ്‌ലോഡ് ചെയ്യാൻ ക്ലിക്ക് ചെയ്യുക"
+closeAllFiles = "Close all files"
 closeFile = "ഫയൽ അടയ്ക്കുക"
 cloudFile = "ക്ലൗഡ് ഫയൽ"
 copyCreated = "പകർപ്പ് ഈ ഉപകരണത്തിൽ സേവ് ചെയ്തു."
@@ -3665,6 +3702,7 @@ selectAll = "എല്ലാം തിരഞ്ഞെടുക്കുക"
 selectedCount = "{{count}} തിരഞ്ഞെടുക്കപ്പെട്ടു"
 selectedFiles = "തിരഞ്ഞെടുത്ത ഫയലുകൾ"
 share = "പങ്കിടുക"
+shared = "Shared"
 sharedByYou = "നിങ്ങൾ പങ്കിട്ടത്"
 sharedEditNoticeBody = "ഈ ഫയലിന്റെ സെർവർ പതിപ്പിൽ നിങ്ങൾക്ക് എഡിറ്റ് അവകാശമില്ല. നിങ്ങൾ ചെയ്യുന്ന മാറ്റങ്ങൾ ഒരു പ്രാദേശിക പകർപ്പായി സേവ് ചെയ്യും."
 sharedEditNoticeConfirm = "മനസ്സിലായി"
@@ -3704,6 +3742,41 @@ size = "ഫയൽ വലുപ്പം"
 title = "ഫയലുകൾ"
 upload = "അപ്ലോഡ്"
 uploadFiles = "ഫയലുകൾ അപ്ലോഡ് ചെയ്യുക"
+
+[fileSelectorPicker]
+empty = "No files available"
+placeholder = "Select file"
+search = "Filter files…"
+tabListLabel = "Saved files, workbench, upload"
+upload = "Upload from computer"
+
+[fileSelectorPicker.sort]
+dateAsc = "Oldest first"
+dateDesc = "Newest first"
+dateLabel = "Latest"
+nameAsc = "A to Z"
+nameDesc = "Z to A"
+nameLabel = "A–Z"
+
+[fileSelectorPicker.tabs]
+saved = "Saved files"
+upload = "Upload"
+workbench = "Workbench"
+
+[fileSidebar]
+addFiles = "Add files"
+collapse = "Collapse sidebar"
+dropHint = "Open files to get started"
+expand = "Expand sidebar"
+files = "Files"
+googleDrive = "Google Drive"
+googleDriveDisabled = "Google Drive is not configured"
+noFiles = "No files yet"
+openFileManager = "Open file manager"
+openFromComputer = "Open from computer"
+openSettings = "Open settings"
+search = "Search"
+searchPlaceholder = "Search files..."
 
 [fileToPDF]
 credit = "ഈ സേവനം ഫയൽ പരിവർത്തനത്തിനായി LibreOffice, Unoconv എന്നിവ ഉപയോഗിക്കുന്നു."
@@ -4202,6 +4275,11 @@ title = "PDF-കൾ ഓവർലേ ചെയ്യുക"
 desc = "ഒരു PDF പ്രമാണത്തിന്റെ ഒന്നിലധികം പേജുകൾ ഒരൊറ്റ പേജിലേക്ക് ലയിപ്പിക്കുക"
 tags = "ലേയൗട്ട്,ക്രമീകരിക്കുക,ചേർക്കുക"
 title = "മൾട്ടി-പേജ് ലേഔട്ട്"
+
+[home.pdfCommentAgent]
+desc = "Ask AI to annotate a PDF with sticky-note comments based on your prompt"
+tags = "AI,agent,comment,annotate,sticky note,review,feedback,notes"
+title = "Add AI comments"
 
 [home.pdfOrganiser]
 desc = "ഏത് ക്രമത്തിലും പേജുകൾ നീക്കം ചെയ്യുക/പുനഃക്രമീകരിക്കുക"
@@ -4903,7 +4981,6 @@ fileUpload = "<strong>Files</strong> ബട്ടൺ ഉപയോഗിച്ച
 leftPanel = "ഇടത്തേയുള്ള <strong>Tools</strong> പാനൽ നിങ്ങൾക്ക് ചെയ്യാവുന്ന എല്ലാം പട്ടികപ്പെടുത്തുന്നു. വിഭാഗങ്ങൾ ബ്രൗസ് ചെയ്യുകയോ ഒരു ടൂൾ പെട്ടെന്ന് കണ്ടെത്താൻ തിരയുകയോ ചെയ്യുക."
 pageEditorView = "പേജുകൾ പുനഃക്രമീകരിക്കാൻ, ഭ്രമിപ്പിക്കാൻ, അല്ലെങ്കിൽ ഇല്ലാതാക്കാൻ Page Editor-ിലേക്ക് മാറുക."
 quickAccess = "Reader, Automate, നിങ്ങളുടെ ഫയലുകൾ, എല്ലാ ടൂറുകളും എന്നിവയ്ക്ക് ഇടയിൽ മാറാൻ <strong>Quick Access</strong> റെയിലിൽ നിന്ന് ആരംഭിക്കുക."
-rightRail = "<strong>Right Rail</strong> ഫയലുകൾ തിരഞ്ഞെടുക്കാൻ, തീം അല്ലെങ്കിൽ ഭാഷ മാറ്റാൻ, ഫലങ്ങൾ ഡൗൺലോഡ് ചെയ്യാൻ ഉള്ള ക്വിക് ആക്ഷനുകൾ സൂക്ഷിക്കുന്നു."
 topBar = "മുകളിലെ ബാർ <strong>Viewer</strong>, <strong>Page Editor</strong>, <strong>Active Files</strong> എന്നിവയ്ക്ക് ഇടയിൽ മാറാൻ അനുവദിക്കുന്നു."
 wrapUp = "V2യിലെ പുതുമകൾ ഇത്രയാണ്. ഇത്, Tools ടൂർ, അല്ലെങ്കിൽ Admin ടൂർ വീണ്ടും കാണാൻ ഏതുസമയവും <strong>Tours</strong> മെനു തുറക്കുക."
 
@@ -5278,6 +5355,24 @@ selectMonthly = "മാസികം തിരഞ്ഞെടുക്കുക"
 selectYearly = "വാർഷികം തിരഞ്ഞെടുക്കുക"
 title = "നിങ്ങളുടെ ബില്ലിംഗ് കാലയളവ് തിരഞ്ഞെടുക്കുക"
 totalForSeats = "ആകെ ({{count}} സീറ്റുകൾ)"
+
+[pdfCommentAgent]
+submit = "Generate comments"
+
+[pdfCommentAgent.error]
+emptyPrompt = "Please describe what the AI should comment on"
+failed = "Failed to generate comments"
+tooLong = "Prompt is too long (maximum {{max}} characters)"
+
+[pdfCommentAgent.prompt]
+label = "What should the AI comment on?"
+placeholder = "e.g. Flag any ambiguous dates and suggest clarifications"
+
+[pdfCommentAgent.results]
+title = "Commented PDF"
+
+[pdfCommentAgent.settings]
+title = "Comment instructions"
 
 [pdfOrganiser]
 header = "PDF പേജ് ഓർഗനൈസർ"
@@ -6486,46 +6581,6 @@ title = "ഉയർന്ന കോൺട്രാസ്റ്റ്"
 text = "PDFയിലെ എല്ലാ നിറങ്ങളും പൂർണ്ണമായി ഇൻവേർട്ട് ചെയ്യുക, നെഗറ്റീവ് പോലുള്ള ഒരു ഇഫക്റ്റ് സൃഷ്ടിക്കുന്നു. ഡോക്യുമെന്റുകളുടെ ഡാർക്ക് മോഡ് പതിപ്പുകൾ സൃഷ്ടിക്കാനോ കുറഞ്ഞ വെളിച്ചത്തിൽ കണ്ണിന്റെ ക്ഷീണം കുറയ്ക്കാനോ ഇത് ഉപകാരപ്പെടും."
 title = "എല്ലാ നിറങ്ങളും ഇൻവേർട്ട് ചെയ്യുക"
 
-[rightRail]
-annotations = "അനോട്ടേഷനുകൾ"
-applyRedactionsFirst = "ആദ്യം റെഡാക്ഷനുകൾ പ്രയോഗിക്കുക"
-closePdf = "PDF അടയ്ക്കുക"
-closeSelected = "തിരഞ്ഞെടുത്ത ഫയലുകൾ അടയ്‌ക്കുക"
-deleteSelected = "തിരഞ്ഞെടുത്ത പേജുകൾ ഇല്ലാതാക്കുക"
-deselectAll = "എല്ലാം ഒഴിവാക്കുക"
-downloadAll = "എല്ലാം ഡൗൺലോഡ് ചെയ്യുക"
-downloadSelected = "തിരഞ്ഞെടുത്ത ഫയലുകൾ ഡൗൺലോഡ് ചെയ്യുക"
-draw = "വരയ്ക്കുക"
-exitRedaction = "റെഡാക്ഷൻ മോഡിൽ നിന്ന് പുറത്ത് പോകുക"
-exportAll = "PDF എക്സ്പോർട്ട് ചെയ്യുക"
-exportSelected = "തിരഞ്ഞെടുത്ത പേജുകൾ എക്സ്പോർട്ട് ചെയ്യുക"
-formFill = "ഫോം പൂരിപ്പിക്കുക"
-language = "ഭാഷ"
-panMode = "പാൻ മോഡ്"
-print = "PDF അച്ചടിക്കുക"
-readAloud = "വായിച്ചുകേൾപ്പിക്കുക"
-readAloudLanguage = "ഭാഷ"
-readAloudSpeed = "വേഗം"
-redact = "റെഡാക്റ്റ് ചെയ്യുക"
-rotateLeft = "ഇടത്തേക്ക് തിരിക്കുക"
-rotateRight = "വലത്തേക്ക് തിരിക്കുക"
-ruler = "റൂളർ / അളക്കൽ"
-save = "സംരക്ഷിക്കുക"
-saveAll = "എല്ലാം സേവ് ചെയ്യുക"
-saveAs = "ഇങ്ങനെ സംരക്ഷിക്കുക"
-saveChanges = "മാറ്റങ്ങൾ സംരക്ഷിക്കുക"
-search = "PDF തിരയുക"
-selectAll = "എല്ലാം തിരഞ്ഞെടുക്കുക"
-selectByNumber = "പേജ് നമ്പറുകൾ ഉപയോഗിച്ച് തിരഞ്ഞെടുക്കുക"
-selectLanguage = "ഭാഷ തിരഞ്ഞെടുക്കുക"
-toggleAnnotations = "അനോട്ടേഷൻ ദൃശ്യമാനം മാറ്റുക"
-toggleAttachments = "അറ്റാച്ച്മെന്റുകൾ കാണിക്കുക/മറയ്ക്കുക"
-toggleBookmarks = "ബുക്ക്‌മാർക്കുകൾ ടോഗിൾ ചെയ്യുക"
-toggleComments = "കമന്റുകൾ"
-toggleLayers = "ലെയറുകൾ ഓൺ/ഓഫ് ചെയ്യുക"
-toggleSidebar = "സൈഡ്ബാർ മാറ്റുക"
-toggleTheme = "തീം മാറ്റുക"
-
 [rotate]
 rotateLeft = "ആന്റി-ക്ലോക്ക്വൈസ് തിരിക്കുക"
 rotateRight = "ക്ലോക്ക്വൈസ് തിരിക്കുക"
@@ -6766,8 +6821,14 @@ hideUnavailableConversions = "ലഭ്യമല്ലാത്ത രൂപാ�
 hideUnavailableConversionsDescription = "ഗ്രേ ഔട്ട് ചെയ്യുന്നതിനുപകരം Convert ടൂളിലെ പ്രവർത്തനരഹിതമായ ഓപ്ഷനുകൾ നീക്കം ചെയ്യുക."
 hideUnavailableTools = "ലഭ്യമല്ലാത്ത ടൂളുകൾ മറയ്ക്കുക"
 hideUnavailableToolsDescription = "ഗ്രേ ഔട്ട് ചെയ്യുന്നതിനുപകരം നിങ്ങളുടെ സെർവർ പ്രവർത്തനരഹിതമാക്കിയ ടൂളുകൾ നീക്കം ചെയ്യുക."
+language = "Language"
+languageDescription = "Choose the display language"
 logout = "ലോഗ് ഔട്ട്"
 setAsDefault = "സ്വതേയുള്ളതാക്കി സജ്ജമാക്കുക"
+theme = "Theme"
+themeDark = "Dark"
+themeDescription = "Switch between light and dark mode"
+themeLight = "Light"
 title = "ജനറൽ"
 user = "ഉപയോക്താവ്"
 
@@ -6810,6 +6871,20 @@ title = "പതിപ്പ് വിവരം"
 auto = "ഓട്ടോ"
 fitPage = "പേജ് ഒതുക്കുക"
 fitWidth = "വീതി ഒതുക്കുക"
+
+[settings.help]
+label = "Tours"
+title = "Help"
+
+[settings.help.adminTour]
+description = "Explore team management, system settings, and enterprise features."
+start = "Start"
+title = "Admin Tour"
+
+[settings.help.toolsTour]
+description = "Walk through uploading files, picking a tool, and reviewing results."
+start = "Start"
+title = "Tools Tour"
 
 [settings.hotkeys]
 capturing = "കീകൾ അമർത്തുക… (റദ്ദാക്കാൻ Esc)"
@@ -7780,6 +7855,8 @@ settings = "സജ്ജീകരണങ്ങൾ"
 [tool]
 endpointUnavailable = "ഈ ഉപകരണം നിങ്ങളുടെ സെർവറിൽ ലഭ്യമല്ല."
 endpointUnavailableClickable = "ഈ മോഡിൽ ലഭ്യമല്ല. സൈൻ ഇൻ ചെയ്യാൻ ക്ലിക് ചെയ്യുക."
+filesLoading = "Files are still loading, please wait."
+filesLoadingProgress = "{{loaded}} / {{total}} files loading..."
 invalidParams = "ആവശ്യമായ സജ്ജീകരണങ്ങൾ പൂരിപ്പിക്കുക."
 noFiles = "ആരംഭിക്കാൻ ഒരു ഫയൽ ചേർക്കുക."
 scopeFiles = "ഫയലുകൾ"
@@ -7789,10 +7866,15 @@ singleFileScope = "ഇത് ബാധകമാകുന്നത് {{fileName}
 viewerMode = "ഒന്നിലധികം ഫയലുകൾ തിരഞ്ഞെടുക്കാൻ ഫയൽ എഡിറ്ററിലേക്ക് മാറുക."
 
 [toolPanel]
+allTools = "All tools"
 alpha = "Alpha"
+backToTools = "Back to tools"
+collapse = "Collapse panel"
 comingSoon = "വരുന്നു:"
+expand = "Expand panel"
 placeholder = "തുടങ്ങാൻ ഒരു ടൂൾ തിരഞ്ഞെടുക്കുക"
 premiumFeature = "പ്രീമിയം ഫീച്ചർ:"
+search = "Search tools"
 
 [toolPanel.fullscreen]
 comingSoon = "ഉടൻ വരുന്നു:"
@@ -8342,6 +8424,51 @@ bullet2 = "മികച്ച ഫലങ്ങൾക്കായി സുതാ�
 bullet3 = "കയ്യൊപ്പ് പ്രദേശത്തേക്ക് ഒതുങ്ങുന്നതിനായി ചിത്രത്തിന്റെ വലിപ്പം മാറ്റും"
 description = "മുമ്പേ സൃഷ്ടിച്ച കയ്യൊപ്പ് ചിത്രം അപ്‌ലോഡ് ചെയ്യുക. സ്കാൻ ചെയ്ത കൈയ്യൊപ്പോ കമ്പനി ലോഗോവോ ഉണ്ടെങ്കിൽ ഏറ്റവും അനുയോജ്യം."
 title = "കയ്യൊപ്പിന്റെ ചിത്രം അപ്‌ലോഡ് ചെയ്യുക"
+
+[workbenchBar]
+activeFiles = "Active Files"
+annotations = "Annotations"
+applyRedactionsFirst = "Apply redactions first"
+closeAll = "Close All Files"
+closePdf = "Close PDF"
+closeSelected = "Close Selected Files"
+deleteSelected = "Delete Selected Pages"
+deselectAll = "Deselect All"
+downloadAll = "Download All"
+downloadSelected = "Download Selected Files"
+draw = "Draw"
+exitRedaction = "Exit Redaction Mode"
+exportAll = "Export PDF"
+exportSelected = "Export Selected Pages"
+formFill = "Fill Form"
+language = "Language"
+multiTool = "Multi-Tool"
+panMode = "Pan Mode"
+print = "Print PDF"
+readAloud = "Read Aloud"
+readAloudLanguage = "Language"
+readAloudSpeed = "Speed"
+redact = "Redact"
+rotateLeft = "Rotate Left"
+rotateRight = "Rotate Right"
+ruler = "Ruler / Measure"
+save = "Save"
+saveAll = "Save All"
+saveAs = "Save As"
+saveChanges = "Save Changes"
+search = "Search PDF"
+selectAll = "Select All"
+selectByNumber = "Select by Page Numbers"
+selectLanguage = "Select language"
+share = "Share"
+toggleAnnotations = "Toggle Annotations Visibility"
+toggleAttachments = "Toggle Attachments"
+toggleBookmarks = "Toggle Bookmarks"
+toggleComments = "Comments"
+toggleLayers = "Toggle Layers"
+toggleSidebar = "Toggle Sidebar"
+toggleTheme = "Toggle Theme"
+viewer = "Viewer"
 
 [workspace]
 title = "വർക്ക്സ്പേസ്"

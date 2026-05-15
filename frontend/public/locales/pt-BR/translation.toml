@@ -1806,7 +1806,11 @@ title = "Renomeação inteligente"
 [automate]
 copyToSaved = "Copiar para Salvos"
 desc = "Crie fluxos de trabalho de várias etapas encadeando ações de PDF. Ideal para tarefas recorrentes."
+export = "Export"
 exportForFolderScanning = "Exportar para Varredura de Pasta"
+import = "Import"
+importPartialSuccess = "Imported with {{count}} unmapped operation(s): {{ops}}"
+importSuccess = "Imported automation: {{name}}"
 invalidStep = "Etapa inválida"
 reviewTitle = "Resultados da automação"
 title = "Automatizar"
@@ -1822,6 +1826,7 @@ title = "Configurar {{toolName}}"
 [automate.creation]
 createTitle = "Criar automação"
 editTitle = "Editar automação"
+export = "Export"
 exportForFolderScanning = "Exportar para Varredura de Pasta"
 intro = "As automações executam ferramentas sequencialmente. Para começar, adicione as ferramentas na ordem em que deseja executá-las."
 save = "Salvar automação"
@@ -1852,8 +1857,27 @@ confirm = "Voltar"
 message = "Você tem alterações não salvas. Tem certeza de que deseja voltar? Todas as alterações serão perdidas."
 title = "Alterações não salvas"
 
+[automate.entryMenu]
+label = "Open menu for {{title}}"
+
 [automate.files]
 placeholder = "Selecione arquivos para processar com esta automação"
+
+[automate.importModal]
+cancel = "Cancel"
+confirm = "Import"
+detectedAutomation = "Automate JSON"
+detectedFolderScan = "Folder Scanning JSON"
+dropHint = "Drop JSON here or click to choose a file"
+dropSubhint = "Both Automate and Folder Scanning configs are accepted"
+dropzoneAriaLabel = "Drop an automation JSON file here"
+intro = "Drop a JSON file or paste its contents below. The format (Automate or Folder Scanning) is detected automatically."
+opCount = "{{count}} operation(s)"
+parseError = "Could not parse: {{message}}"
+pasteLabel = "Or paste JSON"
+pastePlaceholder = "Paste your automation JSON here…"
+title = "Import automation"
+unresolved = "Unmapped: {{ops}}"
 
 [automate.run]
 title = "Executar automação"
@@ -2670,6 +2694,10 @@ executing_tool_step = "Executando {{tool}} (etapa {{step}} de {{total}})..."
 extracting_content = "Extraindo conteúdo dos seus documentos..."
 processing = "Processando o conteúdo extraído..."
 thinking = "Pensando..."
+whole_doc_compression_round = "Consolidating notes..."
+whole_doc_read_done = "Finished reading the document..."
+whole_doc_read_started = "Reading the document..."
+whole_doc_slice_done = "Reading the document... ({{percent}}% complete)"
 
 [chat.toolsUsed]
 summary = "Executou {{count}} ferramentas"
@@ -2712,6 +2740,7 @@ used = "usado"
 [compare]
 addFilesHint = "Adicione PDFs na etapa Arquivos para habilitar a seleção."
 clearSelected = "Limpar selecionados"
+clearSlot = "Remove file"
 cta = "Comparar"
 header = "Comparar"
 loading = "Comparando..."
@@ -2764,6 +2793,7 @@ title = "Esses PDFs parecem muito diferentes"
 [compare.edited]
 label = "PDF editado"
 placeholder = "Select the edited PDF"
+selectBaseFirst = "Select original PDF first"
 
 [compare.error]
 filesMissing = "Não foi possível localizar os arquivos selecionados. Selecione-os novamente."
@@ -2846,6 +2876,7 @@ pageLabel = "Página"
 confirm = "Trocar e executar novamente"
 confirmBody = "Isso executará a ferramenta novamente. Tem certeza de que deseja trocar a ordem de Original e Editado?"
 confirmTitle = "Executar a comparação novamente?"
+label = "Swap"
 
 [compare.toasts]
 unlinkedBody = "Dica: As setas para cima/baixo rolam ambos os painéis; a panorâmica move apenas o painel ativo."
@@ -3476,6 +3507,8 @@ unlockAll = "Usar para todos ({{count}})"
 unlockAllPartialFail = "Senha incorreta para: {{names}}"
 unlockAllSuccess = "Desbloqueou {{count}} arquivo(s)."
 unlockPrompt = "Desbloqueie o PDF para continuar"
+viewerLocked = "This PDF is password-protected"
+viewerUnlock = "Unlock"
 
 [encryptedPdfUnlock.password]
 label = "Senha do PDF"
@@ -3583,6 +3616,9 @@ or = "ou"
 
 [fileEditor]
 addFiles = "Adicionar arquivos"
+pageCount = "{{count}} pages"
+pageCount_one = "{{count}} page"
+pageCount_other = "{{count}} pages"
 
 [fileManager]
 active = "Ativo"
@@ -3591,6 +3627,7 @@ changesNotUploaded = "Alterações não enviadas"
 clearAll = "Limpar tudo"
 clearSelection = "Limpar seleção"
 clickToUpload = "Clique para fazer upload de arquivos"
+closeAllFiles = "Close all files"
 closeFile = "Fechar arquivo"
 cloudFile = "Arquivo na nuvem"
 copyCreated = "Cópia salva neste dispositivo."
@@ -3665,6 +3702,7 @@ selectAll = "Selecionar Tudo"
 selectedCount = "{{count}} selecionado(s)"
 selectedFiles = "Arquivos selecionados"
 share = "Compartilhar"
+shared = "Shared"
 sharedByYou = "Compartilhado por você"
 sharedEditNoticeBody = "Você não tem direitos de edição na versão do servidor deste arquivo. Quaisquer edições serão salvas como uma cópia local."
 sharedEditNoticeConfirm = "Entendi"
@@ -3704,6 +3742,41 @@ size = "Tamanho do arquivo"
 title = "Arquivos"
 upload = "Fazer upload"
 uploadFiles = "Fazer upload de arquivos"
+
+[fileSelectorPicker]
+empty = "No files available"
+placeholder = "Select file"
+search = "Filter files…"
+tabListLabel = "Saved files, workbench, upload"
+upload = "Upload from computer"
+
+[fileSelectorPicker.sort]
+dateAsc = "Oldest first"
+dateDesc = "Newest first"
+dateLabel = "Latest"
+nameAsc = "A to Z"
+nameDesc = "Z to A"
+nameLabel = "A–Z"
+
+[fileSelectorPicker.tabs]
+saved = "Saved files"
+upload = "Upload"
+workbench = "Workbench"
+
+[fileSidebar]
+addFiles = "Add files"
+collapse = "Collapse sidebar"
+dropHint = "Open files to get started"
+expand = "Expand sidebar"
+files = "Files"
+googleDrive = "Google Drive"
+googleDriveDisabled = "Google Drive is not configured"
+noFiles = "No files yet"
+openFileManager = "Open file manager"
+openFromComputer = "Open from computer"
+openSettings = "Open settings"
+search = "Search"
+searchPlaceholder = "Search files..."
 
 [fileToPDF]
 credit = "Este serviço usa o LibreOffice e o Unoconv realizar a conversão de arquivos."
@@ -4202,6 +4275,11 @@ title = "Sobrepor PDFs"
 desc = "Mesclar várias páginas de um documento PDF em uma única página."
 tags = "layout,organizar,combinar"
 title = "Layout de Múltiplas Páginas"
+
+[home.pdfCommentAgent]
+desc = "Ask AI to annotate a PDF with sticky-note comments based on your prompt"
+tags = "AI,agent,comment,annotate,sticky note,review,feedback,notes"
+title = "Add AI comments"
 
 [home.pdfOrganiser]
 desc = "Remover/reorganizar as páginas de diversas formas diferentes."
@@ -4903,7 +4981,6 @@ fileUpload = "Use o botão <strong>Arquivos</strong> para enviar ou escolher um 
 leftPanel = "O painel esquerdo de <strong>Ferramentas</strong> lista tudo o que você pode fazer. Navegue pelas categorias ou pesquise para encontrar uma ferramenta rapidamente."
 pageEditorView = "Mude para o Editor de páginas para reordenar, girar ou excluir páginas."
 quickAccess = "Comece no trilho de <strong>Acesso Rápido</strong> para alternar entre Leitor, Automatizar, seus arquivos e todos os tours."
-rightRail = "O <strong>Trilho Direito</strong> contém ações rápidas para selecionar arquivos, alterar tema ou idioma e baixar resultados."
 topBar = "A barra superior permite alternar entre <strong>Visualizador</strong>, <strong>Editor de páginas</strong> e <strong>Arquivos ativos</strong>."
 wrapUp = "Isso é o que há de novo na V2. Abra o menu <strong>Tours</strong> a qualquer momento para rever este, o tour de Ferramentas ou o tour de Admin."
 
@@ -5278,6 +5355,24 @@ selectMonthly = "Selecionar mensal"
 selectYearly = "Selecionar anual"
 title = "Escolha seu período de cobrança"
 totalForSeats = "Total ({{count}} assentos)"
+
+[pdfCommentAgent]
+submit = "Generate comments"
+
+[pdfCommentAgent.error]
+emptyPrompt = "Please describe what the AI should comment on"
+failed = "Failed to generate comments"
+tooLong = "Prompt is too long (maximum {{max}} characters)"
+
+[pdfCommentAgent.prompt]
+label = "What should the AI comment on?"
+placeholder = "e.g. Flag any ambiguous dates and suggest clarifications"
+
+[pdfCommentAgent.results]
+title = "Commented PDF"
+
+[pdfCommentAgent.settings]
+title = "Comment instructions"
 
 [pdfOrganiser]
 header = "Organizar Páginas"
@@ -6486,46 +6581,6 @@ title = "Alto contraste"
 text = "Inverta completamente todas as cores do PDF, criando um efeito semelhante a negativo. Útil para criar versões em modo escuro de documentos ou reduzir a fadiga ocular em ambientes com pouca luz."
 title = "Inverter todas as cores"
 
-[rightRail]
-annotations = "Anotações"
-applyRedactionsFirst = "Aplicar redações primeiro"
-closePdf = "Fechar PDF"
-closeSelected = "Fechar arquivos selecionados"
-deleteSelected = "Excluir páginas selecionadas"
-deselectAll = "Desselecionar Tudo"
-downloadAll = "Baixar tudo"
-downloadSelected = "Baixar arquivos selecionados"
-draw = "Desenhar"
-exitRedaction = "Sair do modo de redação"
-exportAll = "Exportar PDF"
-exportSelected = "Exportar páginas selecionadas"
-formFill = "Preencher formulário"
-language = "Idioma"
-panMode = "Modo de panorâmica"
-print = "Imprimir PDF"
-readAloud = "Ler em voz alta"
-readAloudLanguage = "Idioma"
-readAloudSpeed = "Velocidade"
-redact = "Redigir"
-rotateLeft = "Girar à esquerda"
-rotateRight = "Girar à direita"
-ruler = "Régua / Medir"
-save = "Salvar"
-saveAll = "Salvar tudo"
-saveAs = "Salvar como"
-saveChanges = "Salvar alterações"
-search = "Pesquisar PDF"
-selectAll = "Selecionar Tudo"
-selectByNumber = "Selecionar por números de página"
-selectLanguage = "Selecionar idioma"
-toggleAnnotations = "Alternar visibilidade das anotações"
-toggleAttachments = "Alternar anexos"
-toggleBookmarks = "Alternar marcadores"
-toggleComments = "Comentários"
-toggleLayers = "Alternar camadas"
-toggleSidebar = "Alternar barra lateral"
-toggleTheme = "Alternar tema"
-
 [rotate]
 rotateLeft = "Girar no sentido anti-horário"
 rotateRight = "Girar no sentido horário"
@@ -6766,8 +6821,14 @@ hideUnavailableConversions = "Ocultar conversões indisponíveis"
 hideUnavailableConversionsDescription = "Remove opções de conversão desativadas na ferramenta Converter em vez de mostrá-las esmaecidas."
 hideUnavailableTools = "Ocultar ferramentas indisponíveis"
 hideUnavailableToolsDescription = "Remove ferramentas desativadas pelo servidor em vez de mostrá-las esmaecidas."
+language = "Language"
+languageDescription = "Choose the display language"
 logout = "Sair"
 setAsDefault = "Definir como padrão"
+theme = "Theme"
+themeDark = "Dark"
+themeDescription = "Switch between light and dark mode"
+themeLight = "Light"
 title = "Geral"
 user = "Usuário"
 
@@ -6810,6 +6871,20 @@ title = "Informações da versão"
 auto = "Automático"
 fitPage = "Ajustar à página"
 fitWidth = "Ajustar à largura"
+
+[settings.help]
+label = "Tours"
+title = "Help"
+
+[settings.help.adminTour]
+description = "Explore team management, system settings, and enterprise features."
+start = "Start"
+title = "Admin Tour"
+
+[settings.help.toolsTour]
+description = "Walk through uploading files, picking a tool, and reviewing results."
+start = "Start"
+title = "Tools Tour"
 
 [settings.hotkeys]
 capturing = "Pressione as teclas… (Esc para cancelar)"
@@ -7780,6 +7855,8 @@ settings = "Configurações"
 [tool]
 endpointUnavailable = "Esta ferramenta não está disponível no seu servidor."
 endpointUnavailableClickable = "Não disponível neste modo. Clique para entrar."
+filesLoading = "Files are still loading, please wait."
+filesLoadingProgress = "{{loaded}} / {{total}} files loading..."
 invalidParams = "Preencha as configurações obrigatórias."
 noFiles = "Adicione um arquivo para começar."
 scopeFiles = "arquivos"
@@ -7789,10 +7866,15 @@ singleFileScope = "Aplicando apenas a: {{fileName}}"
 viewerMode = "Mude para o editor de arquivos para selecionar vários arquivos."
 
 [toolPanel]
+allTools = "All tools"
 alpha = "Alpha"
+backToTools = "Back to tools"
+collapse = "Collapse panel"
 comingSoon = "Em breve:"
+expand = "Expand panel"
 placeholder = "Escolha uma ferramenta para começar"
 premiumFeature = "Recurso premium:"
+search = "Search tools"
 
 [toolPanel.fullscreen]
 comingSoon = "Em breve:"
@@ -8342,6 +8424,51 @@ bullet2 = "Fundos transparentes são recomendados para melhores resultados"
 bullet3 = "A imagem será redimensionada para caber na área da assinatura"
 description = "Envie uma imagem de assinatura pré-criada. Ideal se você tiver uma assinatura digitalizada ou o logotipo da empresa."
 title = "Enviar imagem da assinatura"
+
+[workbenchBar]
+activeFiles = "Active Files"
+annotations = "Annotations"
+applyRedactionsFirst = "Apply redactions first"
+closeAll = "Close All Files"
+closePdf = "Close PDF"
+closeSelected = "Close Selected Files"
+deleteSelected = "Delete Selected Pages"
+deselectAll = "Deselect All"
+downloadAll = "Download All"
+downloadSelected = "Download Selected Files"
+draw = "Draw"
+exitRedaction = "Exit Redaction Mode"
+exportAll = "Export PDF"
+exportSelected = "Export Selected Pages"
+formFill = "Fill Form"
+language = "Language"
+multiTool = "Multi-Tool"
+panMode = "Pan Mode"
+print = "Print PDF"
+readAloud = "Read Aloud"
+readAloudLanguage = "Language"
+readAloudSpeed = "Speed"
+redact = "Redact"
+rotateLeft = "Rotate Left"
+rotateRight = "Rotate Right"
+ruler = "Ruler / Measure"
+save = "Save"
+saveAll = "Save All"
+saveAs = "Save As"
+saveChanges = "Save Changes"
+search = "Search PDF"
+selectAll = "Select All"
+selectByNumber = "Select by Page Numbers"
+selectLanguage = "Select language"
+share = "Share"
+toggleAnnotations = "Toggle Annotations Visibility"
+toggleAttachments = "Toggle Attachments"
+toggleBookmarks = "Toggle Bookmarks"
+toggleComments = "Comments"
+toggleLayers = "Toggle Layers"
+toggleSidebar = "Toggle Sidebar"
+toggleTheme = "Toggle Theme"
+viewer = "Viewer"
 
 [workspace]
 title = "Espaço de trabalho"

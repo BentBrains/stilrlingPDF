@@ -1806,7 +1806,11 @@ title = "智能重命名"
 [automate]
 copyToSaved = "复制到已保存"
 desc = "通过将 PDF 操作串联起来构建多步工作流。非常适合重复任务。"
+export = "Export"
 exportForFolderScanning = "导出用于文件夹扫描"
+import = "Import"
+importPartialSuccess = "Imported with {{count}} unmapped operation(s): {{ops}}"
+importSuccess = "Imported automation: {{name}}"
 invalidStep = "无效步骤"
 reviewTitle = "自动化结果"
 title = "自动化"
@@ -1822,6 +1826,7 @@ title = "配置 {{toolName}}"
 [automate.creation]
 createTitle = "创建自动化"
 editTitle = "编辑自动化"
+export = "Export"
 exportForFolderScanning = "导出用于文件夹扫描"
 intro = "自动化按顺序运行工具。开始之前，请按希望运行的顺序添加工具。"
 save = "保存自动化"
@@ -1852,8 +1857,27 @@ confirm = "返回"
 message = "您有未保存的更改。确定要返回吗？所有更改都将丢失。"
 title = "未保存的更改"
 
+[automate.entryMenu]
+label = "Open menu for {{title}}"
+
 [automate.files]
 placeholder = "选择要用此自动化处理的文件"
+
+[automate.importModal]
+cancel = "Cancel"
+confirm = "Import"
+detectedAutomation = "Automate JSON"
+detectedFolderScan = "Folder Scanning JSON"
+dropHint = "Drop JSON here or click to choose a file"
+dropSubhint = "Both Automate and Folder Scanning configs are accepted"
+dropzoneAriaLabel = "Drop an automation JSON file here"
+intro = "Drop a JSON file or paste its contents below. The format (Automate or Folder Scanning) is detected automatically."
+opCount = "{{count}} operation(s)"
+parseError = "Could not parse: {{message}}"
+pasteLabel = "Or paste JSON"
+pastePlaceholder = "Paste your automation JSON here…"
+title = "Import automation"
+unresolved = "Unmapped: {{ops}}"
 
 [automate.run]
 title = "运行自动化"
@@ -2670,6 +2694,10 @@ executing_tool_step = "正在运行 {{tool}}（第 {{step}} 步，共 {{total}} 
 extracting_content = "正在从您的文档中提取内容..."
 processing = "正在处理提取的内容..."
 thinking = "思考中..."
+whole_doc_compression_round = "Consolidating notes..."
+whole_doc_read_done = "Finished reading the document..."
+whole_doc_read_started = "Reading the document..."
+whole_doc_slice_done = "Reading the document... ({{percent}}% complete)"
 
 [chat.toolsUsed]
 summary = "已运行 {{count}} 个工具"
@@ -2712,6 +2740,7 @@ used = "已用"
 [compare]
 addFilesHint = "请在“文件”步骤添加 PDF 以启用选择。"
 clearSelected = "清除所选"
+clearSlot = "Remove file"
 cta = "比较"
 header = "PDF བསྡུར་བ།"
 loading = "正在比较..."
@@ -2764,6 +2793,7 @@ title = "这些 PDF 看起来差异很大"
 [compare.edited]
 label = "已编辑 PDF"
 placeholder = "Select the edited PDF"
+selectBaseFirst = "Select original PDF first"
 
 [compare.error]
 filesMissing = "无法找到所选文件。请重新选择。"
@@ -2846,6 +2876,7 @@ pageLabel = "页面"
 confirm = "交换并重新运行"
 confirmBody = "这将重新运行该工具。确定要交换“原始”和“已编辑”的顺序吗？"
 confirmTitle = "重新运行比较？"
+label = "Swap"
 
 [compare.toasts]
 unlinkedBody = "提示：方向键上下可同时滚动两侧窗格；平移仅移动活动窗格。"
@@ -3476,6 +3507,8 @@ unlockAll = "用于全部（{{count}}）"
 unlockAllPartialFail = "密码错误：{{names}}"
 unlockAllSuccess = "已解锁 {{count}} 个文件。"
 unlockPrompt = "解锁 PDF 以继续"
+viewerLocked = "This PDF is password-protected"
+viewerUnlock = "Unlock"
 
 [encryptedPdfUnlock.password]
 label = "PDF 密码"
@@ -3583,6 +3616,9 @@ or = "ཡང་ན།"
 
 [fileEditor]
 addFiles = "添加文件"
+pageCount = "{{count}} pages"
+pageCount_one = "{{count}} page"
+pageCount_other = "{{count}} pages"
 
 [fileManager]
 active = "已启用"
@@ -3591,6 +3627,7 @@ changesNotUploaded = "更改未上传"
 clearAll = "全部清除"
 clearSelection = "清除选择"
 clickToUpload = "点击上传文件"
+closeAllFiles = "Close all files"
 closeFile = "关闭文件"
 cloudFile = "云端文件"
 copyCreated = "已将副本保存到此设备。"
@@ -3665,6 +3702,7 @@ selectAll = "全选"
 selectedCount = "已选 {{count}} 个"
 selectedFiles = "已选择的文件"
 share = "共享"
+shared = "Shared"
 sharedByYou = "您共享的"
 sharedEditNoticeBody = "您对该文件的服务器版本没有编辑权限。您所做的任何编辑都将保存为本地副本。"
 sharedEditNoticeConfirm = "我知道了"
@@ -3704,6 +3742,41 @@ size = "文件大小"
 title = "文件"
 upload = "上传"
 uploadFiles = "上传文件"
+
+[fileSelectorPicker]
+empty = "No files available"
+placeholder = "Select file"
+search = "Filter files…"
+tabListLabel = "Saved files, workbench, upload"
+upload = "Upload from computer"
+
+[fileSelectorPicker.sort]
+dateAsc = "Oldest first"
+dateDesc = "Newest first"
+dateLabel = "Latest"
+nameAsc = "A to Z"
+nameDesc = "Z to A"
+nameLabel = "A–Z"
+
+[fileSelectorPicker.tabs]
+saved = "Saved files"
+upload = "Upload"
+workbench = "Workbench"
+
+[fileSidebar]
+addFiles = "Add files"
+collapse = "Collapse sidebar"
+dropHint = "Open files to get started"
+expand = "Expand sidebar"
+files = "Files"
+googleDrive = "Google Drive"
+googleDriveDisabled = "Google Drive is not configured"
+noFiles = "No files yet"
+openFileManager = "Open file manager"
+openFromComputer = "Open from computer"
+openSettings = "Open settings"
+search = "Search"
+searchPlaceholder = "Search files..."
 
 [fileToPDF]
 credit = "ཞབས་ཞུ་འདིས་ཡིག་ཆ་བསྒྱུར་བའི་ཆེད་དུ་ LibreOffice དང་ Unoconv བེད་སྤྱོད་བྱེད་པ།"
@@ -4202,6 +4275,11 @@ title = "PDF སྟེང་བརྩེགས།"
 desc = "PDF ཡིག་ཆའི་ཤོག་ངོས་མང་པོ་ཤོག་ངོས་གཅིག་ཏུ་སྡེབ་སྦྱོར་བྱེད་པ།"
 tags = "布局,排列,组合"
 title = "ཤོག་ངོས མང་པོ སྒྲིག"
+
+[home.pdfCommentAgent]
+desc = "Ask AI to annotate a PDF with sticky-note comments based on your prompt"
+tags = "AI,agent,comment,annotate,sticky note,review,feedback,notes"
+title = "Add AI comments"
 
 [home.pdfOrganiser]
 desc = "ཤོག་ངོས་རྣམས་གོ་རིམ་གང་རུང་དུ་སུབ་པའམ་བསྐྱར་སྒྲིག་བྱེད་པ།"
@@ -4903,7 +4981,6 @@ fileUpload = "使用<strong>文件</strong>按钮上传或选择最近的 PDF。
 leftPanel = "左侧的<strong>工具</strong>面板列出了所有功能。可按类别浏览或搜索快速找到工具。"
 pageEditorView = "切换到页面编辑器以重新排序、旋转或删除页面。"
 quickAccess = "从 <strong>快速访问</strong> 侧栏开始，可在阅读器、自动化、您的文件和所有导览之间快速切换。"
-rightRail = "<strong>右侧栏</strong>包含选择文件、更改主题或语言以及下载结果的快捷操作。"
 topBar = "顶部栏可在<strong>查看器</strong>、<strong>页面编辑器</strong>和<strong>活动文件</strong>之间切换。"
 wrapUp = "这就是 V2 的新内容。随时打开<strong>导览</strong>菜单重播本导览、工具导览或管理员导览。"
 
@@ -5278,6 +5355,24 @@ selectMonthly = "选择按月"
 selectYearly = "选择按年"
 title = "选择计费周期"
 totalForSeats = "合计（{{count}} 个席位）"
+
+[pdfCommentAgent]
+submit = "Generate comments"
+
+[pdfCommentAgent.error]
+emptyPrompt = "Please describe what the AI should comment on"
+failed = "Failed to generate comments"
+tooLong = "Prompt is too long (maximum {{max}} characters)"
+
+[pdfCommentAgent.prompt]
+label = "What should the AI comment on?"
+placeholder = "e.g. Flag any ambiguous dates and suggest clarifications"
+
+[pdfCommentAgent.results]
+title = "Commented PDF"
+
+[pdfCommentAgent.settings]
+title = "Comment instructions"
 
 [pdfOrganiser]
 header = "PDF ཤོག་ངོས་གོ་སྒྲིག་བྱེད་མཁན།"
@@ -6486,46 +6581,6 @@ title = "高对比度"
 text = "完全反转 PDF 中的所有颜色，产生类似底片的效果。适用于创建文档的深色模式版本或在弱光环境中减轻眼疲劳。"
 title = "反转所有颜色"
 
-[rightRail]
-annotations = "注释"
-applyRedactionsFirst = "请先应用涂黑"
-closePdf = "关闭 PDF"
-closeSelected = "关闭所选文件"
-deleteSelected = "删除所选页面"
-deselectAll = "取消全选"
-downloadAll = "全部下载"
-downloadSelected = "下载所选文件"
-draw = "绘制"
-exitRedaction = "退出涂黑模式"
-exportAll = "导出 PDF"
-exportSelected = "导出所选页面"
-formFill = "填写表单"
-language = "语言"
-panMode = "平移模式"
-print = "打印 PDF"
-readAloud = "朗读"
-readAloudLanguage = "语言"
-readAloudSpeed = "速度"
-redact = "涂黑"
-rotateLeft = "向左旋转"
-rotateRight = "向右旋转"
-ruler = "标尺/测量"
-save = "保存"
-saveAll = "全部保存"
-saveAs = "另存为"
-saveChanges = "保存更改"
-search = "搜索 PDF"
-selectAll = "全选"
-selectByNumber = "按页码选择"
-selectLanguage = "选择语言"
-toggleAnnotations = "切换注释可见性"
-toggleAttachments = "切换附件"
-toggleBookmarks = "切换书签"
-toggleComments = "评论"
-toggleLayers = "切换图层"
-toggleSidebar = "切换侧边栏"
-toggleTheme = "切换主题"
-
 [rotate]
 rotateLeft = "逆时针旋转"
 rotateRight = "顺时针旋转"
@@ -6766,8 +6821,14 @@ hideUnavailableConversions = "隐藏不可用的转换"
 hideUnavailableConversionsDescription = "在转换工具中移除已禁用的选项，而不是以灰色显示。"
 hideUnavailableTools = "隐藏不可用工具"
 hideUnavailableToolsDescription = "将服务器已禁用的工具移除，而不是以灰色显示。"
+language = "Language"
+languageDescription = "Choose the display language"
 logout = "退出登录"
 setAsDefault = "设为默认"
+theme = "Theme"
+themeDark = "Dark"
+themeDescription = "Switch between light and dark mode"
+themeLight = "Light"
 title = "常规"
 user = "用户"
 
@@ -6810,6 +6871,20 @@ title = "版本信息"
 auto = "自动"
 fitPage = "适合页面"
 fitWidth = "适合宽度"
+
+[settings.help]
+label = "Tours"
+title = "Help"
+
+[settings.help.adminTour]
+description = "Explore team management, system settings, and enterprise features."
+start = "Start"
+title = "Admin Tour"
+
+[settings.help.toolsTour]
+description = "Walk through uploading files, picking a tool, and reviewing results."
+start = "Start"
+title = "Tools Tour"
 
 [settings.hotkeys]
 capturing = "按下组合键…（Esc 取消）"
@@ -7780,6 +7855,8 @@ settings = "设置"
 [tool]
 endpointUnavailable = "此工具在您的服务器上不可用。"
 endpointUnavailableClickable = "此模式不可用。点击以登录。"
+filesLoading = "Files are still loading, please wait."
+filesLoadingProgress = "{{loaded}} / {{total}} files loading..."
 invalidParams = "请填写必填设置。"
 noFiles = "添加文件以开始。"
 scopeFiles = "文件"
@@ -7789,10 +7866,15 @@ singleFileScope = "仅应用于：{{fileName}}"
 viewerMode = "切换到文件编辑器以选择多个文件。"
 
 [toolPanel]
+allTools = "All tools"
 alpha = "Alpha"
+backToTools = "Back to tools"
+collapse = "Collapse panel"
 comingSoon = "即将推出："
+expand = "Expand panel"
 placeholder = "选择一个工具以开始"
 premiumFeature = "高级功能："
+search = "Search tools"
 
 [toolPanel.fullscreen]
 comingSoon = "即将推出："
@@ -8342,6 +8424,51 @@ bullet2 = "为获得最佳效果，建议使用透明背景"
 bullet3 = "图像会调整大小以适配签名区域"
 description = "上传预先创建的签名图像。若您有扫描的签名或公司徽标，效果理想。"
 title = "上传签名图像"
+
+[workbenchBar]
+activeFiles = "Active Files"
+annotations = "Annotations"
+applyRedactionsFirst = "Apply redactions first"
+closeAll = "Close All Files"
+closePdf = "Close PDF"
+closeSelected = "Close Selected Files"
+deleteSelected = "Delete Selected Pages"
+deselectAll = "Deselect All"
+downloadAll = "Download All"
+downloadSelected = "Download Selected Files"
+draw = "Draw"
+exitRedaction = "Exit Redaction Mode"
+exportAll = "Export PDF"
+exportSelected = "Export Selected Pages"
+formFill = "Fill Form"
+language = "Language"
+multiTool = "Multi-Tool"
+panMode = "Pan Mode"
+print = "Print PDF"
+readAloud = "Read Aloud"
+readAloudLanguage = "Language"
+readAloudSpeed = "Speed"
+redact = "Redact"
+rotateLeft = "Rotate Left"
+rotateRight = "Rotate Right"
+ruler = "Ruler / Measure"
+save = "Save"
+saveAll = "Save All"
+saveAs = "Save As"
+saveChanges = "Save Changes"
+search = "Search PDF"
+selectAll = "Select All"
+selectByNumber = "Select by Page Numbers"
+selectLanguage = "Select language"
+share = "Share"
+toggleAnnotations = "Toggle Annotations Visibility"
+toggleAttachments = "Toggle Attachments"
+toggleBookmarks = "Toggle Bookmarks"
+toggleComments = "Comments"
+toggleLayers = "Toggle Layers"
+toggleSidebar = "Toggle Sidebar"
+toggleTheme = "Toggle Theme"
+viewer = "Viewer"
 
 [workspace]
 title = "工作区"

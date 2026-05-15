@@ -1806,7 +1806,11 @@ title = "إعادة تسمية ذكية"
 [automate]
 copyToSaved = "نسخ إلى المحفوظ"
 desc = "ابنِ مهامًا متعددة الخطوات عبر ربط إجراءات PDF. مثالي للمهام المتكررة."
+export = "Export"
 exportForFolderScanning = "تصدير لمسح المجلد"
+import = "Import"
+importPartialSuccess = "Imported with {{count}} unmapped operation(s): {{ops}}"
+importSuccess = "Imported automation: {{name}}"
 invalidStep = "خطوة غير صالحة"
 reviewTitle = "نتائج الأتمتة"
 title = "أتمتة"
@@ -1822,6 +1826,7 @@ title = "تهيئة {{toolName}}"
 [automate.creation]
 createTitle = "إنشاء أتمتة"
 editTitle = "تحرير الأتمتة"
+export = "Export"
 exportForFolderScanning = "تصدير لمسح المجلد"
 intro = "تشغّل الأتمتات الأدوات بالتتابع. للبدء، أضف الأدوات بالترتيب الذي تريد تشغيلها."
 save = "حفظ الأتمتة"
@@ -1852,8 +1857,27 @@ confirm = "عودة"
 message = "لديك تغييرات غير محفوظة. هل أنت متأكد أنك تريد الرجوع؟ ستُفقد كل التغييرات."
 title = "تغييرات غير محفوظة"
 
+[automate.entryMenu]
+label = "Open menu for {{title}}"
+
 [automate.files]
 placeholder = "اختر ملفات لمعالجتها بهذه الأتمتة"
+
+[automate.importModal]
+cancel = "Cancel"
+confirm = "Import"
+detectedAutomation = "Automate JSON"
+detectedFolderScan = "Folder Scanning JSON"
+dropHint = "Drop JSON here or click to choose a file"
+dropSubhint = "Both Automate and Folder Scanning configs are accepted"
+dropzoneAriaLabel = "Drop an automation JSON file here"
+intro = "Drop a JSON file or paste its contents below. The format (Automate or Folder Scanning) is detected automatically."
+opCount = "{{count}} operation(s)"
+parseError = "Could not parse: {{message}}"
+pasteLabel = "Or paste JSON"
+pastePlaceholder = "Paste your automation JSON here…"
+title = "Import automation"
+unresolved = "Unmapped: {{ops}}"
 
 [automate.run]
 title = "تشغيل الأتمتة"
@@ -2670,6 +2694,10 @@ executing_tool_step = "جاري تشغيل {{tool}} (الخطوة {{step}} من 
 extracting_content = "جاري استخراج المحتوى من مستنداتك..."
 processing = "جاري معالجة المحتوى المستخرج..."
 thinking = "جاري التفكير..."
+whole_doc_compression_round = "Consolidating notes..."
+whole_doc_read_done = "Finished reading the document..."
+whole_doc_read_started = "Reading the document..."
+whole_doc_slice_done = "Reading the document... ({{percent}}% complete)"
 
 [chat.toolsUsed]
 summary = "تم تشغيل عدد {{count}} من الأدوات"
@@ -2712,6 +2740,7 @@ used = "مستخدم"
 [compare]
 addFilesHint = "أضف ملفات PDF في خطوة الملفات لتمكين التحديد."
 clearSelected = "مسح المحدد"
+clearSlot = "Remove file"
 cta = "قارن"
 header = "مقارنة ملفات PDF"
 loading = "جارٍ المقارنة..."
@@ -2764,6 +2793,7 @@ title = "تبدو ملفات PDF هذه مختلفة جدًا"
 [compare.edited]
 label = "ملف PDF المعدل"
 placeholder = "Select the edited PDF"
+selectBaseFirst = "Select original PDF first"
 
 [compare.error]
 filesMissing = "تعذّر العثور على الملفات المحددة. يرجى إعادة تحديدها."
@@ -2846,6 +2876,7 @@ pageLabel = "الصفحة"
 confirm = "تبديل وإعادة التشغيل"
 confirmBody = "سيُعاد تشغيل الأداة. هل أنت متأكد أنك تريد تبديل ترتيب الأصلي والمعدل؟"
 confirmTitle = "إعادة تشغيل المقارنة؟"
+label = "Swap"
 
 [compare.toasts]
 unlinkedBody = "تلميح: السهم للأعلى/للأسفل يمرّر كلا اللوحين؛ التحريك يحرك اللوح النشط فقط."
@@ -3476,6 +3507,8 @@ unlockAll = "استخدم للكل ({{count}})"
 unlockAllPartialFail = "كلمة المرور غير صحيحة لـ: {{names}}"
 unlockAllSuccess = "تم فتح {{count}} ملفا."
 unlockPrompt = "افتح قفل PDF للمتابعة"
+viewerLocked = "This PDF is password-protected"
+viewerUnlock = "Unlock"
 
 [encryptedPdfUnlock.password]
 label = "كلمة مرور PDF"
@@ -3583,6 +3616,9 @@ or = "أو"
 
 [fileEditor]
 addFiles = "إضافة ملفات"
+pageCount = "{{count}} pages"
+pageCount_one = "{{count}} page"
+pageCount_other = "{{count}} pages"
 
 [fileManager]
 active = "نشط"
@@ -3591,6 +3627,7 @@ changesNotUploaded = "لم تُرفع التغييرات"
 clearAll = "مسح الكل"
 clearSelection = "مسح التحديد"
 clickToUpload = "انقر لتحميل الملفات"
+closeAllFiles = "Close all files"
 closeFile = "إغلاق الملف"
 cloudFile = "ملف سحابي"
 copyCreated = "تم حفظ نسخة على هذا الجهاز."
@@ -3665,6 +3702,7 @@ selectAll = "تحديد الكل"
 selectedCount = "{{count}} محدد"
 selectedFiles = "الملفات المحددة"
 share = "مشاركة"
+shared = "Shared"
 sharedByYou = "مشترك بواسطتك"
 sharedEditNoticeBody = "ليس لديك حقوق تحرير لنسخة الخادم من هذا الملف. سيتم حفظ أي تعديلات تجريها كنسخة محلية."
 sharedEditNoticeConfirm = "حسنًا"
@@ -3704,6 +3742,41 @@ size = "حجم الملف"
 title = "الملفات"
 upload = "تحميل"
 uploadFiles = "تحميل ملفات"
+
+[fileSelectorPicker]
+empty = "No files available"
+placeholder = "Select file"
+search = "Filter files…"
+tabListLabel = "Saved files, workbench, upload"
+upload = "Upload from computer"
+
+[fileSelectorPicker.sort]
+dateAsc = "Oldest first"
+dateDesc = "Newest first"
+dateLabel = "Latest"
+nameAsc = "A to Z"
+nameDesc = "Z to A"
+nameLabel = "A–Z"
+
+[fileSelectorPicker.tabs]
+saved = "Saved files"
+upload = "Upload"
+workbench = "Workbench"
+
+[fileSidebar]
+addFiles = "Add files"
+collapse = "Collapse sidebar"
+dropHint = "Open files to get started"
+expand = "Expand sidebar"
+files = "Files"
+googleDrive = "Google Drive"
+googleDriveDisabled = "Google Drive is not configured"
+noFiles = "No files yet"
+openFileManager = "Open file manager"
+openFromComputer = "Open from computer"
+openSettings = "Open settings"
+search = "Search"
+searchPlaceholder = "Search files..."
 
 [fileToPDF]
 credit = "تستخدم هذه الخدمة LibreOffice و Unoconv لتحويل الملفات."
@@ -4202,6 +4275,11 @@ title = "تراكب ملفات PDF"
 desc = "دمج صفحات متعددة من مستند PDF في صفحة واحدة"
 tags = "تخطيط،ترتيب،دمج"
 title = "تخطيط متعدد الصفحات"
+
+[home.pdfCommentAgent]
+desc = "Ask AI to annotate a PDF with sticky-note comments based on your prompt"
+tags = "AI,agent,comment,annotate,sticky note,review,feedback,notes"
+title = "Add AI comments"
 
 [home.pdfOrganiser]
 desc = "إزالة / إعادة ترتيب الصفحات بأي ترتيب"
@@ -4903,7 +4981,6 @@ fileUpload = "استخدم زر <strong>الملفات</strong> لرفع أو ا
 leftPanel = "يعرض اللوح الأيسر <strong>الأدوات</strong> كل ما يمكنك فعله. تصفّح الفئات أو ابحث للعثور على أداة بسرعة."
 pageEditorView = "بدّل إلى محرر الصفحات لإعادة الترتيب أو التدوير أو حذف الصفحات."
 quickAccess = "ابدأ من شريط <strong>الوصول السريع</strong> للتنقل بين Reader وAutomate وملفاتك وكل الجولات."
-rightRail = "يحتوي <strong>الشريط الأيمن</strong> على إجراءات سريعة لاختيار الملفات وتغيير السمة أو اللغة وتنزيل النتائج."
 topBar = "يتيح لك الشريط العلوي التبديل بين <strong>العارض</strong> و<strong>محرر الصفحات</strong> و<strong>الملفات النشطة</strong>."
 wrapUp = "هذا ما هو جديد في V2. افتح قائمة <strong>الجولات</strong> في أي وقت لإعادة تشغيل هذه الجولة أو جولة الأدوات أو جولة المسؤول."
 
@@ -5278,6 +5355,24 @@ selectMonthly = "اختر الشهري"
 selectYearly = "اختر السنوي"
 title = "اختر فترة الفوترة"
 totalForSeats = "الإجمالي ({{count}} مقعداً)"
+
+[pdfCommentAgent]
+submit = "Generate comments"
+
+[pdfCommentAgent.error]
+emptyPrompt = "Please describe what the AI should comment on"
+failed = "Failed to generate comments"
+tooLong = "Prompt is too long (maximum {{max}} characters)"
+
+[pdfCommentAgent.prompt]
+label = "What should the AI comment on?"
+placeholder = "e.g. Flag any ambiguous dates and suggest clarifications"
+
+[pdfCommentAgent.results]
+title = "Commented PDF"
+
+[pdfCommentAgent.settings]
+title = "Comment instructions"
 
 [pdfOrganiser]
 header = "منظم صفحات PDF"
@@ -6486,46 +6581,6 @@ title = "تباين عالٍ"
 text = "اعكس كل الألوان في ملف PDF بالكامل، مما يخلق تأثيرًا مشابهًا للسالب. مفيد لإنشاء نسخ وضع داكن للمستندات أو تقليل إجهاد العين في الإضاءة المنخفضة."
 title = "عكس كل الألوان"
 
-[rightRail]
-annotations = "تعليقات"
-applyRedactionsFirst = "طبّق التنقيحات أولًا"
-closePdf = "إغلاق PDF"
-closeSelected = "إغلاق الصفحات المحددة"
-deleteSelected = "حذف الصفحات المحددة"
-deselectAll = "إلغاء تحديد الكل"
-downloadAll = "تنزيل الكل"
-downloadSelected = "تنزيل الملفات المحددة"
-draw = "رسم"
-exitRedaction = "الخروج من وضع التنقيح"
-exportAll = "تصدير PDF"
-exportSelected = "تصدير الصفحات المحددة"
-formFill = "تعبئة نموذج"
-language = "اللغة"
-panMode = "وضع السحب"
-print = "طباعة PDF"
-readAloud = "القراءة بصوت عالٍ"
-readAloudLanguage = "اللغة"
-readAloudSpeed = "السرعة"
-redact = "تنقيح"
-rotateLeft = "تدوير لليسار"
-rotateRight = "تدوير لليمين"
-ruler = "مسطرة/قياس"
-save = "حفظ"
-saveAll = "حفظ الكل"
-saveAs = "حفظ باسم"
-saveChanges = "حفظ التغييرات"
-search = "بحث في PDF"
-selectAll = "تحديد الكل"
-selectByNumber = "تحديد حسب أرقام الصفحات"
-selectLanguage = "اختر اللغة"
-toggleAnnotations = "تبديل ظهور التعليقات التوضيحية"
-toggleAttachments = "إظهار/إخفاء المرفقات"
-toggleBookmarks = "تبديل الإشارات المرجعية"
-toggleComments = "التعليقات"
-toggleLayers = "تبديل الطبقات"
-toggleSidebar = "تبديل الشريط الجانبي"
-toggleTheme = "تبديل السِمة"
-
 [rotate]
 rotateLeft = "تدوير عكس عقارب الساعة"
 rotateRight = "تدوير مع عقارب الساعة"
@@ -6766,8 +6821,14 @@ hideUnavailableConversions = "إخفاء التحويلات غير المتاح�
 hideUnavailableConversionsDescription = "إزالة خيارات التحويل المعطّلة في أداة التحويل بدلاً من عرضها باللون الرمادي."
 hideUnavailableTools = "إخفاء الأدوات غير المتاحة"
 hideUnavailableToolsDescription = "إزالة الأدوات التي عطّلها خادمك بدلاً من عرضها باللون الرمادي."
+language = "Language"
+languageDescription = "Choose the display language"
 logout = "تسجيل الخروج"
 setAsDefault = "تعيين كافتراضي"
+theme = "Theme"
+themeDark = "Dark"
+themeDescription = "Switch between light and dark mode"
+themeLight = "Light"
 title = "عام"
 user = "المستخدم"
 
@@ -6810,6 +6871,20 @@ title = "معلومات الإصدار"
 auto = "تلقائي"
 fitPage = "ملاءمة الصفحة"
 fitWidth = "ملاءمة العرض"
+
+[settings.help]
+label = "Tours"
+title = "Help"
+
+[settings.help.adminTour]
+description = "Explore team management, system settings, and enterprise features."
+start = "Start"
+title = "Admin Tour"
+
+[settings.help.toolsTour]
+description = "Walk through uploading files, picking a tool, and reviewing results."
+start = "Start"
+title = "Tools Tour"
 
 [settings.hotkeys]
 capturing = "اضغط المفاتيح… (Esc للإلغاء)"
@@ -7780,6 +7855,8 @@ settings = "الإعدادات"
 [tool]
 endpointUnavailable = "هذه الأداة غير متاحة على خادمك."
 endpointUnavailableClickable = "غير متاح في هذا الوضع. انقر لتسجيل الدخول."
+filesLoading = "Files are still loading, please wait."
+filesLoadingProgress = "{{loaded}} / {{total}} files loading..."
 invalidParams = "املأ الإعدادات المطلوبة."
 noFiles = "أضف ملفًا للبدء."
 scopeFiles = "ملفات"
@@ -7789,10 +7866,15 @@ singleFileScope = "سيطبق فقط على: {{fileName}}"
 viewerMode = "انتقل إلى محرر الملفات لاختيار عدة ملفات."
 
 [toolPanel]
+allTools = "All tools"
 alpha = "ألفا"
+backToTools = "Back to tools"
+collapse = "Collapse panel"
 comingSoon = "قريباً:"
+expand = "Expand panel"
 placeholder = "اختر أداة للبدء"
 premiumFeature = "ميزة Premium:"
+search = "Search tools"
 
 [toolPanel.fullscreen]
 comingSoon = "قريبًا:"
@@ -8342,6 +8424,51 @@ bullet2 = "يُوصى بالخلفيات الشفافة للحصول على أف
 bullet3 = "سيتم تغيير حجم الصورة لتناسب مساحة التوقيع"
 description = "حمّل صورة توقيع مُنشأة مسبقًا. مثالي إذا كان لديك توقيع ممسوح ضوئيًا أو شعار شركة."
 title = "تحميل صورة التوقيع"
+
+[workbenchBar]
+activeFiles = "Active Files"
+annotations = "Annotations"
+applyRedactionsFirst = "Apply redactions first"
+closeAll = "Close All Files"
+closePdf = "Close PDF"
+closeSelected = "Close Selected Files"
+deleteSelected = "Delete Selected Pages"
+deselectAll = "Deselect All"
+downloadAll = "Download All"
+downloadSelected = "Download Selected Files"
+draw = "Draw"
+exitRedaction = "Exit Redaction Mode"
+exportAll = "Export PDF"
+exportSelected = "Export Selected Pages"
+formFill = "Fill Form"
+language = "Language"
+multiTool = "Multi-Tool"
+panMode = "Pan Mode"
+print = "Print PDF"
+readAloud = "Read Aloud"
+readAloudLanguage = "Language"
+readAloudSpeed = "Speed"
+redact = "Redact"
+rotateLeft = "Rotate Left"
+rotateRight = "Rotate Right"
+ruler = "Ruler / Measure"
+save = "Save"
+saveAll = "Save All"
+saveAs = "Save As"
+saveChanges = "Save Changes"
+search = "Search PDF"
+selectAll = "Select All"
+selectByNumber = "Select by Page Numbers"
+selectLanguage = "Select language"
+share = "Share"
+toggleAnnotations = "Toggle Annotations Visibility"
+toggleAttachments = "Toggle Attachments"
+toggleBookmarks = "Toggle Bookmarks"
+toggleComments = "Comments"
+toggleLayers = "Toggle Layers"
+toggleSidebar = "Toggle Sidebar"
+toggleTheme = "Toggle Theme"
+viewer = "Viewer"
 
 [workspace]
 title = "مساحة العمل"

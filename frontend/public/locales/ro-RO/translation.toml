@@ -1806,7 +1806,11 @@ title = "Redenumire inteligentă"
 [automate]
 copyToSaved = "Copiați în Salvate"
 desc = "Construiți fluxuri de lucru în mai mulți pași, înlănțuind acțiuni PDF. Ideal pentru sarcini recurente."
+export = "Export"
 exportForFolderScanning = "Exportă pentru scanarea folderelor"
+import = "Import"
+importPartialSuccess = "Imported with {{count}} unmapped operation(s): {{ops}}"
+importSuccess = "Imported automation: {{name}}"
 invalidStep = "Pas nevalid"
 reviewTitle = "Rezultatele automatizării"
 title = "Automatizare"
@@ -1822,6 +1826,7 @@ title = "Configurați {{toolName}}"
 [automate.creation]
 createTitle = "Creați automatizare"
 editTitle = "Editați automatizarea"
+export = "Export"
 exportForFolderScanning = "Exportă pentru scanarea folderelor"
 intro = "Automatizările rulează instrumentele secvențial. Pentru a începe, adăugați instrumente în ordinea în care doriți să ruleze."
 save = "Salvați automatizarea"
@@ -1852,8 +1857,27 @@ confirm = "Înapoi"
 message = "Aveți modificări nesalvate. Sigur doriți să vă întoarceți? Toate modificările vor fi pierdute."
 title = "Modificări nesalvate"
 
+[automate.entryMenu]
+label = "Open menu for {{title}}"
+
 [automate.files]
 placeholder = "Selectați fișiere de procesat cu această automatizare"
+
+[automate.importModal]
+cancel = "Cancel"
+confirm = "Import"
+detectedAutomation = "Automate JSON"
+detectedFolderScan = "Folder Scanning JSON"
+dropHint = "Drop JSON here or click to choose a file"
+dropSubhint = "Both Automate and Folder Scanning configs are accepted"
+dropzoneAriaLabel = "Drop an automation JSON file here"
+intro = "Drop a JSON file or paste its contents below. The format (Automate or Folder Scanning) is detected automatically."
+opCount = "{{count}} operation(s)"
+parseError = "Could not parse: {{message}}"
+pasteLabel = "Or paste JSON"
+pastePlaceholder = "Paste your automation JSON here…"
+title = "Import automation"
+unresolved = "Unmapped: {{ops}}"
 
 [automate.run]
 title = "Rulați automatizarea"
@@ -2670,6 +2694,10 @@ executing_tool_step = "Se rulează {{tool}} (pasul {{step}} din {{total}})..."
 extracting_content = "Se extrage conținutul din documentele dvs...."
 processing = "Se procesează conținutul extras..."
 thinking = "Se gândește..."
+whole_doc_compression_round = "Consolidating notes..."
+whole_doc_read_done = "Finished reading the document..."
+whole_doc_read_started = "Reading the document..."
+whole_doc_slice_done = "Reading the document... ({{percent}}% complete)"
 
 [chat.toolsUsed]
 summary = "S-au rulat {{count}} instrumente"
@@ -2712,6 +2740,7 @@ used = "utilizat"
 [compare]
 addFilesHint = "Adăugați PDF-uri în pasul Fișiere pentru a activa selecția."
 clearSelected = "Șterge selecția"
+clearSlot = "Remove file"
 cta = "Compară"
 header = "Compară PDF-uri"
 loading = "Se compară..."
@@ -2764,6 +2793,7 @@ title = "Aceste PDF-uri par foarte diferite"
 [compare.edited]
 label = "PDF editat"
 placeholder = "Select the edited PDF"
+selectBaseFirst = "Select original PDF first"
 
 [compare.error]
 filesMissing = "Nu s-au putut găsi fișierele selectate. Vă rugăm să le selectați din nou."
@@ -2846,6 +2876,7 @@ pageLabel = "Pagina"
 confirm = "Inversează și rulează din nou"
 confirmBody = "Aceasta va rula din nou instrumentul. Sigur doriți să inversați ordinea de Original și Editat?"
 confirmTitle = "Rulați din nou comparația?"
+label = "Swap"
 
 [compare.toasts]
 unlinkedBody = "Sfat: Săgeată sus/jos derulează ambele panouri; deplasarea afectează doar panoul activ."
@@ -3476,6 +3507,8 @@ unlockAll = "Utilizați pentru toate ({{count}})"
 unlockAllPartialFail = "Parolă greșită pentru: {{names}}"
 unlockAllSuccess = "S-au deblocat {{count}} fișiere."
 unlockPrompt = "Deblochează PDF-ul pentru a continua"
+viewerLocked = "This PDF is password-protected"
+viewerUnlock = "Unlock"
 
 [encryptedPdfUnlock.password]
 label = "Parola PDF"
@@ -3583,6 +3616,9 @@ or = "sau"
 
 [fileEditor]
 addFiles = "Adăugați fișiere"
+pageCount = "{{count}} pages"
+pageCount_one = "{{count}} page"
+pageCount_other = "{{count}} pages"
 
 [fileManager]
 active = "Activ"
@@ -3591,6 +3627,7 @@ changesNotUploaded = "Modificări neîncărcate"
 clearAll = "Ștergeți tot"
 clearSelection = "Ștergeți selecția"
 clickToUpload = "Faceți clic pentru a încărca fișiere"
+closeAllFiles = "Close all files"
 closeFile = "Închide fișierul"
 cloudFile = "Fișier în cloud"
 copyCreated = "Copia a fost salvată pe acest dispozitiv."
@@ -3665,6 +3702,7 @@ selectAll = "Selectați tot"
 selectedCount = "{{count}} selectate"
 selectedFiles = "Fișiere selectate"
 share = "Partajați"
+shared = "Shared"
 sharedByYou = "Partajat de dvs."
 sharedEditNoticeBody = "Nu aveți drepturi de editare asupra versiunii de pe server a acestui fișier. Orice modificări pe care le faceți vor fi salvate ca o copie locală."
 sharedEditNoticeConfirm = "Am înțeles"
@@ -3704,6 +3742,41 @@ size = "Dimensiune fișier"
 title = "Fișiere"
 upload = "Încărcați"
 uploadFiles = "Încărcați fișiere"
+
+[fileSelectorPicker]
+empty = "No files available"
+placeholder = "Select file"
+search = "Filter files…"
+tabListLabel = "Saved files, workbench, upload"
+upload = "Upload from computer"
+
+[fileSelectorPicker.sort]
+dateAsc = "Oldest first"
+dateDesc = "Newest first"
+dateLabel = "Latest"
+nameAsc = "A to Z"
+nameDesc = "Z to A"
+nameLabel = "A–Z"
+
+[fileSelectorPicker.tabs]
+saved = "Saved files"
+upload = "Upload"
+workbench = "Workbench"
+
+[fileSidebar]
+addFiles = "Add files"
+collapse = "Collapse sidebar"
+dropHint = "Open files to get started"
+expand = "Expand sidebar"
+files = "Files"
+googleDrive = "Google Drive"
+googleDriveDisabled = "Google Drive is not configured"
+noFiles = "No files yet"
+openFileManager = "Open file manager"
+openFromComputer = "Open from computer"
+openSettings = "Open settings"
+search = "Search"
+searchPlaceholder = "Search files..."
 
 [fileToPDF]
 credit = "Acest serviciu utilizează LibreOffice și Unoconv pentru conversia fișierelor."
@@ -4202,6 +4275,11 @@ title = "Suprapune PDF-uri"
 desc = "Îmbină mai multe pagini ale unui document PDF într-o singură pagină"
 tags = "aspect,aranjează,combină"
 title = "Aspect Multi-Pagină"
+
+[home.pdfCommentAgent]
+desc = "Ask AI to annotate a PDF with sticky-note comments based on your prompt"
+tags = "AI,agent,comment,annotate,sticky note,review,feedback,notes"
+title = "Add AI comments"
 
 [home.pdfOrganiser]
 desc = "Elimină/rearanjează pagini în orice ordine"
@@ -4903,7 +4981,6 @@ fileUpload = "Folosiți butonul <strong>Fișiere</strong> pentru a încărca sau
 leftPanel = "Panoul din stânga <strong>Instrumente</strong> listează tot ce puteți face. Navigați prin categorii sau căutați pentru a găsi rapid un instrument."
 pageEditorView = "Comutați la Editorul de pagini pentru a reordona, roti sau șterge pagini."
 quickAccess = "Începeți din bara <strong>Acces rapid</strong> pentru a comuta între Reader, Automate, fișierele dvs. și toate tururile."
-rightRail = "Bara <strong>din dreapta</strong> conține acțiuni rapide pentru a selecta fișiere, a schimba tema sau limba și a descărca rezultatele."
 topBar = "Bara de sus vă permite să comutați între <strong>Vizualizator</strong>, <strong>Editor de pagini</strong> și <strong>Fișiere active</strong>."
 wrapUp = "Acestea sunt noutățile din V2. Deschideți oricând meniul <strong>Tururi</strong> pentru a relua acesta, turul Instrumente sau turul Admin."
 
@@ -5278,6 +5355,24 @@ selectMonthly = "Selectează lunar"
 selectYearly = "Selectează anual"
 title = "Alege perioada de facturare"
 totalForSeats = "Total ({{count}} locuri)"
+
+[pdfCommentAgent]
+submit = "Generate comments"
+
+[pdfCommentAgent.error]
+emptyPrompt = "Please describe what the AI should comment on"
+failed = "Failed to generate comments"
+tooLong = "Prompt is too long (maximum {{max}} characters)"
+
+[pdfCommentAgent.prompt]
+label = "What should the AI comment on?"
+placeholder = "e.g. Flag any ambiguous dates and suggest clarifications"
+
+[pdfCommentAgent.results]
+title = "Commented PDF"
+
+[pdfCommentAgent.settings]
+title = "Comment instructions"
 
 [pdfOrganiser]
 header = "Organizator de pagini PDF"
@@ -6486,46 +6581,6 @@ title = "Contrast ridicat"
 text = "Inversează complet toate culorile din PDF, creând un efect de tip negativ. Util pentru crearea unor versiuni în modul întunecat sau pentru reducerea oboselii oculare în lumină slabă."
 title = "Inversează toate culorile"
 
-[rightRail]
-annotations = "Anotări"
-applyRedactionsFirst = "Aplicați mai întâi redactările"
-closePdf = "Închide PDF"
-closeSelected = "Închideți fișierele selectate"
-deleteSelected = "Ștergeți paginile selectate"
-deselectAll = "Deselectați tot"
-downloadAll = "Descărcați tot"
-downloadSelected = "Descărcați fișierele selectate"
-draw = "Desenați"
-exitRedaction = "Ieși din modul Redactare"
-exportAll = "Exportați PDF"
-exportSelected = "Exportați paginile selectate"
-formFill = "Completează formularul"
-language = "Limbă"
-panMode = "Mod panoramare"
-print = "Imprimați PDF"
-readAloud = "Citește cu voce tare"
-readAloudLanguage = "Limbă"
-readAloudSpeed = "Viteză"
-redact = "Redactează"
-rotateLeft = "Rotiți la stânga"
-rotateRight = "Rotiți la dreapta"
-ruler = "Riglă / Măsurare"
-save = "Salvați"
-saveAll = "Salvează tot"
-saveAs = "Salvare ca"
-saveChanges = "Salvați modificările"
-search = "Căutați în PDF"
-selectAll = "Selectați tot"
-selectByNumber = "Selectați după numerele paginilor"
-selectLanguage = "Selectați limba"
-toggleAnnotations = "Comutați vizibilitatea adnotărilor"
-toggleAttachments = "Afișează/ascunde atașamentele"
-toggleBookmarks = "Comută semnele de carte"
-toggleComments = "Comentarii"
-toggleLayers = "Comutați straturile"
-toggleSidebar = "Comutați bara laterală"
-toggleTheme = "Comutați tema"
-
 [rotate]
 rotateLeft = "Rotiți în sens antiorar"
 rotateRight = "Rotiți în sens orar"
@@ -6766,8 +6821,14 @@ hideUnavailableConversions = "Ascunde conversiile indisponibile"
 hideUnavailableConversionsDescription = "Elimină opțiunile de conversie dezactivate în instrumentul Convert, în loc să fie afișate estompate."
 hideUnavailableTools = "Ascunde instrumentele indisponibile"
 hideUnavailableToolsDescription = "Elimină din listă instrumentele dezactivate de server, în loc să fie afișate estompate."
+language = "Language"
+languageDescription = "Choose the display language"
 logout = "Deconectare"
 setAsDefault = "Setează ca implicit"
+theme = "Theme"
+themeDark = "Dark"
+themeDescription = "Switch between light and dark mode"
+themeLight = "Light"
 title = "General"
 user = "Utilizator"
 
@@ -6810,6 +6871,20 @@ title = "Informații despre versiune"
 auto = "Auto"
 fitPage = "Potrivire la pagină"
 fitWidth = "Potrivire la lățime"
+
+[settings.help]
+label = "Tours"
+title = "Help"
+
+[settings.help.adminTour]
+description = "Explore team management, system settings, and enterprise features."
+start = "Start"
+title = "Admin Tour"
+
+[settings.help.toolsTour]
+description = "Walk through uploading files, picking a tool, and reviewing results."
+start = "Start"
+title = "Tools Tour"
 
 [settings.hotkeys]
 capturing = "Apăsați tastele… (Esc pentru a anula)"
@@ -7780,6 +7855,8 @@ settings = "Setări"
 [tool]
 endpointUnavailable = "Acest instrument nu este disponibil pe serverul dvs."
 endpointUnavailableClickable = "Nu este disponibil în acest mod. Faceți clic pentru a vă autentifica."
+filesLoading = "Files are still loading, please wait."
+filesLoadingProgress = "{{loaded}} / {{total}} files loading..."
 invalidParams = "Completați setările obligatorii."
 noFiles = "Adăugați un fișier pentru a începe."
 scopeFiles = "fișiere"
@@ -7789,10 +7866,15 @@ singleFileScope = "Se aplică numai pentru: {{fileName}}"
 viewerMode = "Comutați la editorul de fișiere pentru a selecta mai multe fișiere."
 
 [toolPanel]
+allTools = "All tools"
 alpha = "Alpha"
+backToTools = "Back to tools"
+collapse = "Collapse panel"
 comingSoon = "În curând:"
+expand = "Expand panel"
 placeholder = "Alegeți un instrument pentru a începe"
 premiumFeature = "Funcție premium:"
+search = "Search tools"
 
 [toolPanel.fullscreen]
 comingSoon = "În curând:"
@@ -8342,6 +8424,51 @@ bullet2 = "Fundalurile transparente sunt recomandate pentru rezultate optime"
 bullet3 = "Imaginea va fi redimensionată pentru a se potrivi zonei semnăturii"
 description = "Încărcați o imagine de semnătură preexistentă. Ideală dacă aveți o semnătură scanată sau un logo al companiei."
 title = "Încărcați imaginea semnăturii"
+
+[workbenchBar]
+activeFiles = "Active Files"
+annotations = "Annotations"
+applyRedactionsFirst = "Apply redactions first"
+closeAll = "Close All Files"
+closePdf = "Close PDF"
+closeSelected = "Close Selected Files"
+deleteSelected = "Delete Selected Pages"
+deselectAll = "Deselect All"
+downloadAll = "Download All"
+downloadSelected = "Download Selected Files"
+draw = "Draw"
+exitRedaction = "Exit Redaction Mode"
+exportAll = "Export PDF"
+exportSelected = "Export Selected Pages"
+formFill = "Fill Form"
+language = "Language"
+multiTool = "Multi-Tool"
+panMode = "Pan Mode"
+print = "Print PDF"
+readAloud = "Read Aloud"
+readAloudLanguage = "Language"
+readAloudSpeed = "Speed"
+redact = "Redact"
+rotateLeft = "Rotate Left"
+rotateRight = "Rotate Right"
+ruler = "Ruler / Measure"
+save = "Save"
+saveAll = "Save All"
+saveAs = "Save As"
+saveChanges = "Save Changes"
+search = "Search PDF"
+selectAll = "Select All"
+selectByNumber = "Select by Page Numbers"
+selectLanguage = "Select language"
+share = "Share"
+toggleAnnotations = "Toggle Annotations Visibility"
+toggleAttachments = "Toggle Attachments"
+toggleBookmarks = "Toggle Bookmarks"
+toggleComments = "Comments"
+toggleLayers = "Toggle Layers"
+toggleSidebar = "Toggle Sidebar"
+toggleTheme = "Toggle Theme"
+viewer = "Viewer"
 
 [workspace]
 title = "Spațiu de lucru"

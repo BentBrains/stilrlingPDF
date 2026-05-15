@@ -1806,7 +1806,11 @@ title = "Penggantian Nama Cerdas"
 [automate]
 copyToSaved = "Salin ke Tersimpan"
 desc = "Bangun alur kerja multi-langkah dengan merangkaikan aksi PDF. Ideal untuk tugas berulang."
+export = "Export"
 exportForFolderScanning = "Ekspor untuk Pemindaian Folder"
+import = "Import"
+importPartialSuccess = "Imported with {{count}} unmapped operation(s): {{ops}}"
+importSuccess = "Imported automation: {{name}}"
 invalidStep = "Langkah tidak valid"
 reviewTitle = "Hasil Otomatisasi"
 title = "Otomatisasi"
@@ -1822,6 +1826,7 @@ title = "Konfigurasi {{toolName}}"
 [automate.creation]
 createTitle = "Buat Otomatisasi"
 editTitle = "Edit Otomatisasi"
+export = "Export"
 exportForFolderScanning = "Ekspor untuk Pemindaian Folder"
 intro = "Otomatisasi menjalankan alat secara berurutan. Untuk memulai, tambahkan alat sesuai urutan yang Anda inginkan."
 save = "Simpan Otomatisasi"
@@ -1852,8 +1857,27 @@ confirm = "Kembali"
 message = "Anda memiliki perubahan yang belum disimpan. Yakin ingin kembali? Semua perubahan akan hilang."
 title = "Perubahan Belum Disimpan"
 
+[automate.entryMenu]
+label = "Open menu for {{title}}"
+
 [automate.files]
 placeholder = "Pilih file untuk diproses dengan otomatisasi ini"
+
+[automate.importModal]
+cancel = "Cancel"
+confirm = "Import"
+detectedAutomation = "Automate JSON"
+detectedFolderScan = "Folder Scanning JSON"
+dropHint = "Drop JSON here or click to choose a file"
+dropSubhint = "Both Automate and Folder Scanning configs are accepted"
+dropzoneAriaLabel = "Drop an automation JSON file here"
+intro = "Drop a JSON file or paste its contents below. The format (Automate or Folder Scanning) is detected automatically."
+opCount = "{{count}} operation(s)"
+parseError = "Could not parse: {{message}}"
+pasteLabel = "Or paste JSON"
+pastePlaceholder = "Paste your automation JSON here…"
+title = "Import automation"
+unresolved = "Unmapped: {{ops}}"
 
 [automate.run]
 title = "Jalankan Otomatisasi"
@@ -2670,6 +2694,10 @@ executing_tool_step = "Menjalankan {{tool}} (langkah {{step}} dari {{total}})...
 extracting_content = "Mengekstrak konten dari dokumen Anda..."
 processing = "Memproses konten yang diekstrak..."
 thinking = "Berpikir..."
+whole_doc_compression_round = "Consolidating notes..."
+whole_doc_read_done = "Finished reading the document..."
+whole_doc_read_started = "Reading the document..."
+whole_doc_slice_done = "Reading the document... ({{percent}}% complete)"
 
 [chat.toolsUsed]
 summary = "Menjalankan {{count}} alat"
@@ -2712,6 +2740,7 @@ used = "terpakai"
 [compare]
 addFilesHint = "Tambahkan PDF di langkah Berkas untuk mengaktifkan pemilihan."
 clearSelected = "Bersihkan yang dipilih"
+clearSlot = "Remove file"
 cta = "Bandingkan"
 header = "Bandingkan PDF"
 loading = "Membandingkan..."
@@ -2764,6 +2793,7 @@ title = "PDF ini terlihat sangat berbeda"
 [compare.edited]
 label = "PDF yang Diedit"
 placeholder = "Select the edited PDF"
+selectBaseFirst = "Select original PDF first"
 
 [compare.error]
 filesMissing = "Tidak dapat menemukan berkas yang dipilih. Silakan pilih kembali."
@@ -2846,6 +2876,7 @@ pageLabel = "Halaman"
 confirm = "Tukar dan Jalankan Ulang"
 confirmBody = "Ini akan menjalankan ulang alat. Anda yakin ingin menukar urutan Asli dan Diedit?"
 confirmTitle = "Jalankan ulang perbandingan?"
+label = "Swap"
 
 [compare.toasts]
 unlinkedBody = "Tip: Panah Atas/Bawah menggulir kedua panel; penggeseran hanya memindahkan panel aktif."
@@ -3476,6 +3507,8 @@ unlockAll = "Gunakan untuk semua ({{count}})"
 unlockAllPartialFail = "Kata sandi salah untuk: {{names}}"
 unlockAllSuccess = "Berhasil membuka kunci {{count}} file."
 unlockPrompt = "Buka kunci PDF untuk melanjutkan"
+viewerLocked = "This PDF is password-protected"
+viewerUnlock = "Unlock"
 
 [encryptedPdfUnlock.password]
 label = "Sandi PDF"
@@ -3583,6 +3616,9 @@ or = "atau"
 
 [fileEditor]
 addFiles = "Tambahkan File"
+pageCount = "{{count}} pages"
+pageCount_one = "{{count}} page"
+pageCount_other = "{{count}} pages"
 
 [fileManager]
 active = "Aktif"
@@ -3591,6 +3627,7 @@ changesNotUploaded = "Perubahan tidak diunggah"
 clearAll = "Bersihkan Semua"
 clearSelection = "Bersihkan Pilihan"
 clickToUpload = "Klik untuk mengunggah file"
+closeAllFiles = "Close all files"
 closeFile = "Tutup File"
 cloudFile = "File cloud"
 copyCreated = "Salinan disimpan ke perangkat ini."
@@ -3665,6 +3702,7 @@ selectAll = "Pilih Semua"
 selectedCount = "{{count}} dipilih"
 selectedFiles = "File Terpilih"
 share = "Bagikan"
+shared = "Shared"
 sharedByYou = "Dibagikan oleh Anda"
 sharedEditNoticeBody = "Anda tidak memiliki hak edit untuk versi server dari file ini. Perubahan yang Anda lakukan akan disimpan sebagai salinan lokal."
 sharedEditNoticeConfirm = "Mengerti"
@@ -3704,6 +3742,41 @@ size = "Ukuran File"
 title = "File"
 upload = "Unggah"
 uploadFiles = "Unggah File"
+
+[fileSelectorPicker]
+empty = "No files available"
+placeholder = "Select file"
+search = "Filter files…"
+tabListLabel = "Saved files, workbench, upload"
+upload = "Upload from computer"
+
+[fileSelectorPicker.sort]
+dateAsc = "Oldest first"
+dateDesc = "Newest first"
+dateLabel = "Latest"
+nameAsc = "A to Z"
+nameDesc = "Z to A"
+nameLabel = "A–Z"
+
+[fileSelectorPicker.tabs]
+saved = "Saved files"
+upload = "Upload"
+workbench = "Workbench"
+
+[fileSidebar]
+addFiles = "Add files"
+collapse = "Collapse sidebar"
+dropHint = "Open files to get started"
+expand = "Expand sidebar"
+files = "Files"
+googleDrive = "Google Drive"
+googleDriveDisabled = "Google Drive is not configured"
+noFiles = "No files yet"
+openFileManager = "Open file manager"
+openFromComputer = "Open from computer"
+openSettings = "Open settings"
+search = "Search"
+searchPlaceholder = "Search files..."
 
 [fileToPDF]
 credit = "Layanan ini menggunakan LibreOffice dan Unoconv untuk konversi berkas."
@@ -4202,6 +4275,11 @@ title = "Tumpuk PDF"
 desc = "Menggabungkan beberapa halaman dokumen PDF menjadi satu halaman"
 tags = "tata-letak,atur,gabungkan"
 title = "Tata Letak Multi-Halaman"
+
+[home.pdfCommentAgent]
+desc = "Ask AI to annotate a PDF with sticky-note comments based on your prompt"
+tags = "AI,agent,comment,annotate,sticky note,review,feedback,notes"
+title = "Add AI comments"
 
 [home.pdfOrganiser]
 desc = "Menghapus/Mengatur ulang halaman dalam urutan apa pun"
@@ -4903,7 +4981,6 @@ fileUpload = "Gunakan tombol <strong>Files</strong> untuk mengunggah atau memili
 leftPanel = "Panel <strong>Alat</strong> di kiri menampilkan semua yang bisa Anda lakukan. Jelajahi kategori atau cari untuk menemukan alat dengan cepat."
 pageEditorView = "Beralih ke Editor Halaman untuk mengurutkan ulang, memutar, atau menghapus halaman."
 quickAccess = "Mulai dari panel <strong>Akses Cepat</strong> untuk beralih antara Penampil, Automate, file Anda, dan semua tur."
-rightRail = "<strong>Panel Kanan</strong> berisi tindakan cepat untuk memilih file, mengubah tema atau bahasa, dan mengunduh hasil."
 topBar = "Bilah atas memungkinkan Anda beralih antara <strong>Penampil</strong>, <strong>Editor Halaman</strong>, dan <strong>File Aktif</strong>."
 wrapUp = "Itulah yang baru di V2. Buka menu <strong>Tur</strong> kapan saja untuk memutar ulang ini, tur Alat, atau tur Admin."
 
@@ -5278,6 +5355,24 @@ selectMonthly = "Pilih Bulanan"
 selectYearly = "Pilih Tahunan"
 title = "Pilih Periode Penagihan"
 totalForSeats = "Total ({{count}} seat)"
+
+[pdfCommentAgent]
+submit = "Generate comments"
+
+[pdfCommentAgent.error]
+emptyPrompt = "Please describe what the AI should comment on"
+failed = "Failed to generate comments"
+tooLong = "Prompt is too long (maximum {{max}} characters)"
+
+[pdfCommentAgent.prompt]
+label = "What should the AI comment on?"
+placeholder = "e.g. Flag any ambiguous dates and suggest clarifications"
+
+[pdfCommentAgent.results]
+title = "Commented PDF"
+
+[pdfCommentAgent.settings]
+title = "Comment instructions"
 
 [pdfOrganiser]
 header = "Pengaturan Halaman PDF"
@@ -6486,46 +6581,6 @@ title = "Kontras Tinggi"
 text = "Membalik semua warna dalam PDF sepenuhnya, menciptakan efek seperti negatif. Berguna untuk membuat versi mode gelap dokumen atau mengurangi ketegangan mata dalam kondisi cahaya rendah."
 title = "Balik Semua Warna"
 
-[rightRail]
-annotations = "Anotasi"
-applyRedactionsFirst = "Terapkan redaksi terlebih dahulu"
-closePdf = "Tutup PDF"
-closeSelected = "Tutup File Terpilih"
-deleteSelected = "Hapus Halaman Terpilih"
-deselectAll = "Batalkan Semua Pilihan"
-downloadAll = "Unduh Semua"
-downloadSelected = "Unduh File Terpilih"
-draw = "Gambar"
-exitRedaction = "Keluar dari Mode Redaksi"
-exportAll = "Ekspor PDF"
-exportSelected = "Ekspor Halaman Terpilih"
-formFill = "Isi Formulir"
-language = "Bahasa"
-panMode = "Mode Geser"
-print = "Cetak PDF"
-readAloud = "Baca Nyaring"
-readAloudLanguage = "Bahasa"
-readAloudSpeed = "Kecepatan"
-redact = "Redaksi"
-rotateLeft = "Putar Kiri"
-rotateRight = "Putar Kanan"
-ruler = "Penggaris / Ukur"
-save = "Simpan"
-saveAll = "Simpan Semua"
-saveAs = "Simpan Sebagai"
-saveChanges = "Simpan Perubahan"
-search = "Cari PDF"
-selectAll = "Pilih Semua"
-selectByNumber = "Pilih berdasarkan Nomor Halaman"
-selectLanguage = "Pilih bahasa"
-toggleAnnotations = "Alihkan Visibilitas Anotasi"
-toggleAttachments = "Tampilkan/Sembunyikan Lampiran"
-toggleBookmarks = "Tampilkan/Sembunyikan Bookmark"
-toggleComments = "Komentar"
-toggleLayers = "Alihkan Lapisan"
-toggleSidebar = "Alihkan Sidebar"
-toggleTheme = "Alihkan Tema"
-
 [rotate]
 rotateLeft = "Putar Berlawanan Arah Jarum Jam"
 rotateRight = "Putar Searah Jarum Jam"
@@ -6766,8 +6821,14 @@ hideUnavailableConversions = "Sembunyikan konversi yang tidak tersedia"
 hideUnavailableConversionsDescription = "Hapus opsi konversi yang dinonaktifkan di alat Convert alih-alih menampilkannya pudar."
 hideUnavailableTools = "Sembunyikan alat yang tidak tersedia"
 hideUnavailableToolsDescription = "Hapus alat yang dinonaktifkan oleh server Anda alih-alih menampilkannya pudar."
+language = "Language"
+languageDescription = "Choose the display language"
 logout = "Keluar"
 setAsDefault = "Jadikan Default"
+theme = "Theme"
+themeDark = "Dark"
+themeDescription = "Switch between light and dark mode"
+themeLight = "Light"
 title = "Umum"
 user = "Pengguna"
 
@@ -6810,6 +6871,20 @@ title = "Informasi Versi"
 auto = "Otomatis"
 fitPage = "Pas ke halaman"
 fitWidth = "Pas ke lebar"
+
+[settings.help]
+label = "Tours"
+title = "Help"
+
+[settings.help.adminTour]
+description = "Explore team management, system settings, and enterprise features."
+start = "Start"
+title = "Admin Tour"
+
+[settings.help.toolsTour]
+description = "Walk through uploading files, picking a tool, and reviewing results."
+start = "Start"
+title = "Tools Tour"
 
 [settings.hotkeys]
 capturing = "Tekan tombol… (Esc untuk membatalkan)"
@@ -7780,6 +7855,8 @@ settings = "Pengaturan"
 [tool]
 endpointUnavailable = "Alat ini tidak tersedia di server Anda."
 endpointUnavailableClickable = "Tidak tersedia dalam mode ini. Klik untuk masuk."
+filesLoading = "Files are still loading, please wait."
+filesLoadingProgress = "{{loaded}} / {{total}} files loading..."
 invalidParams = "Isi pengaturan yang diperlukan."
 noFiles = "Tambahkan berkas untuk memulai."
 scopeFiles = "file"
@@ -7789,10 +7866,15 @@ singleFileScope = "Hanya diterapkan pada: {{fileName}}"
 viewerMode = "Beralih ke editor file untuk memilih beberapa file."
 
 [toolPanel]
+allTools = "All tools"
 alpha = "Alpha"
+backToTools = "Back to tools"
+collapse = "Collapse panel"
 comingSoon = "Segera hadir:"
+expand = "Expand panel"
 placeholder = "Pilih alat untuk memulai"
 premiumFeature = "Fitur premium:"
+search = "Search tools"
 
 [toolPanel.fullscreen]
 comingSoon = "Segera hadir:"
@@ -8342,6 +8424,51 @@ bullet2 = "Latar belakang transparan direkomendasikan untuk hasil terbaik"
 bullet3 = "Gambar akan diubah ukurannya agar sesuai dengan area tanda tangan"
 description = "Unggah gambar tanda tangan yang sudah dibuat. Ideal jika Anda memiliki tanda tangan hasil pemindaian atau logo perusahaan."
 title = "Unggah Gambar Tanda Tangan"
+
+[workbenchBar]
+activeFiles = "Active Files"
+annotations = "Annotations"
+applyRedactionsFirst = "Apply redactions first"
+closeAll = "Close All Files"
+closePdf = "Close PDF"
+closeSelected = "Close Selected Files"
+deleteSelected = "Delete Selected Pages"
+deselectAll = "Deselect All"
+downloadAll = "Download All"
+downloadSelected = "Download Selected Files"
+draw = "Draw"
+exitRedaction = "Exit Redaction Mode"
+exportAll = "Export PDF"
+exportSelected = "Export Selected Pages"
+formFill = "Fill Form"
+language = "Language"
+multiTool = "Multi-Tool"
+panMode = "Pan Mode"
+print = "Print PDF"
+readAloud = "Read Aloud"
+readAloudLanguage = "Language"
+readAloudSpeed = "Speed"
+redact = "Redact"
+rotateLeft = "Rotate Left"
+rotateRight = "Rotate Right"
+ruler = "Ruler / Measure"
+save = "Save"
+saveAll = "Save All"
+saveAs = "Save As"
+saveChanges = "Save Changes"
+search = "Search PDF"
+selectAll = "Select All"
+selectByNumber = "Select by Page Numbers"
+selectLanguage = "Select language"
+share = "Share"
+toggleAnnotations = "Toggle Annotations Visibility"
+toggleAttachments = "Toggle Attachments"
+toggleBookmarks = "Toggle Bookmarks"
+toggleComments = "Comments"
+toggleLayers = "Toggle Layers"
+toggleSidebar = "Toggle Sidebar"
+toggleTheme = "Toggle Theme"
+viewer = "Viewer"
 
 [workspace]
 title = "Ruang Kerja"

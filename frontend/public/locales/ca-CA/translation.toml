@@ -1806,7 +1806,11 @@ title = "Canvi de nom intel·ligent"
 [automate]
 copyToSaved = "Copia a Desats"
 desc = "Creeu fluxos de treball de diversos passos encadenant accions de PDF. Ideal per a tasques recurrents."
+export = "Export"
 exportForFolderScanning = "Exporta per a l'escaneig de carpetes"
+import = "Import"
+importPartialSuccess = "Imported with {{count}} unmapped operation(s): {{ops}}"
+importSuccess = "Imported automation: {{name}}"
 invalidStep = "Pas no vàlid"
 reviewTitle = "Resultats de l’automatització"
 title = "Automatitza"
@@ -1822,6 +1826,7 @@ title = "Configura {{toolName}}"
 [automate.creation]
 createTitle = "Crea automatització"
 editTitle = "Edita automatització"
+export = "Export"
 exportForFolderScanning = "Exporta per a l'escaneig de carpetes"
 intro = "Les automatitzacions executen les eines seqüencialment. Per començar, afegiu les eines en l’ordre que voleu que s’executin."
 save = "Desa l’automatització"
@@ -1852,8 +1857,27 @@ confirm = "Torna enrere"
 message = "Teniu canvis no desats. Esteu segur que voleu tornar enrere? Es perdran tots els canvis."
 title = "Canvis no desats"
 
+[automate.entryMenu]
+label = "Open menu for {{title}}"
+
 [automate.files]
 placeholder = "Seleccioneu fitxers per processar amb aquesta automatització"
+
+[automate.importModal]
+cancel = "Cancel"
+confirm = "Import"
+detectedAutomation = "Automate JSON"
+detectedFolderScan = "Folder Scanning JSON"
+dropHint = "Drop JSON here or click to choose a file"
+dropSubhint = "Both Automate and Folder Scanning configs are accepted"
+dropzoneAriaLabel = "Drop an automation JSON file here"
+intro = "Drop a JSON file or paste its contents below. The format (Automate or Folder Scanning) is detected automatically."
+opCount = "{{count}} operation(s)"
+parseError = "Could not parse: {{message}}"
+pasteLabel = "Or paste JSON"
+pastePlaceholder = "Paste your automation JSON here…"
+title = "Import automation"
+unresolved = "Unmapped: {{ops}}"
 
 [automate.run]
 title = "Executa l’automatització"
@@ -2670,6 +2694,10 @@ executing_tool_step = "Executant {{tool}} (pas {{step}} de {{total}})..."
 extracting_content = "Extraient el contingut dels teus documents..."
 processing = "Processant el contingut extret..."
 thinking = "Pensant..."
+whole_doc_compression_round = "Consolidating notes..."
+whole_doc_read_done = "Finished reading the document..."
+whole_doc_read_started = "Reading the document..."
+whole_doc_slice_done = "Reading the document... ({{percent}}% complete)"
 
 [chat.toolsUsed]
 summary = "S'han executat {{count}} eines"
@@ -2712,6 +2740,7 @@ used = "utilitzats"
 [compare]
 addFilesHint = "Afegeix PDFs al pas Fitxers per habilitar la selecció."
 clearSelected = "Esborra la selecció"
+clearSlot = "Remove file"
 cta = "Compara"
 header = "Compara PDF"
 loading = "Comparant..."
@@ -2764,6 +2793,7 @@ title = "Aquests PDFs semblen molt diferents"
 [compare.edited]
 label = "PDF editat"
 placeholder = "Select the edited PDF"
+selectBaseFirst = "Select original PDF first"
 
 [compare.error]
 filesMissing = "No s'han pogut localitzar els fitxers seleccionats. Torna a seleccionar-los."
@@ -2846,6 +2876,7 @@ pageLabel = "Pàgina"
 confirm = "Intercanvia i torna a executar"
 confirmBody = "Això tornarà a executar l'eina. Segur que vols intercanviar l'ordre d'Original i Editat?"
 confirmTitle = "Tornar a executar la comparació?"
+label = "Swap"
 
 [compare.toasts]
 unlinkedBody = "Consell: Fletxa amunt/avall desplaça ambdós panells; la panoràmica només mou el panell actiu."
@@ -3476,6 +3507,8 @@ unlockAll = "Aplica-ho a tots ({{count}})"
 unlockAllPartialFail = "Contrasenya incorrecta per a: {{names}}"
 unlockAllSuccess = "S'han desbloquejat {{count}} fitxer(s)."
 unlockPrompt = "Desbloqueja el PDF per continuar"
+viewerLocked = "This PDF is password-protected"
+viewerUnlock = "Unlock"
 
 [encryptedPdfUnlock.password]
 label = "Contrasenya del PDF"
@@ -3583,6 +3616,9 @@ or = "o"
 
 [fileEditor]
 addFiles = "Afegeix fitxers"
+pageCount = "{{count}} pages"
+pageCount_one = "{{count}} page"
+pageCount_other = "{{count}} pages"
 
 [fileManager]
 active = "Actiu"
@@ -3591,6 +3627,7 @@ changesNotUploaded = "Canvis no pujats"
 clearAll = "Neteja-ho tot"
 clearSelection = "Neteja la selecció"
 clickToUpload = "Feu clic per pujar fitxers"
+closeAllFiles = "Close all files"
 closeFile = "Tanca el fitxer"
 cloudFile = "Fitxer al núvol"
 copyCreated = "Còpia desada en aquest dispositiu."
@@ -3665,6 +3702,7 @@ selectAll = "Selecciona-ho tot"
 selectedCount = "{{count}} seleccionats"
 selectedFiles = "Fitxers seleccionats"
 share = "Comparteix"
+shared = "Shared"
 sharedByYou = "Compartits per tu"
 sharedEditNoticeBody = "No tens drets d'edició de la versió al servidor d'aquest fitxer. Qualsevol edició que facis es desarà com a còpia local."
 sharedEditNoticeConfirm = "Entesos"
@@ -3704,6 +3742,41 @@ size = "Mida del fitxer"
 title = "Fitxers"
 upload = "Puja"
 uploadFiles = "Puja fitxers"
+
+[fileSelectorPicker]
+empty = "No files available"
+placeholder = "Select file"
+search = "Filter files…"
+tabListLabel = "Saved files, workbench, upload"
+upload = "Upload from computer"
+
+[fileSelectorPicker.sort]
+dateAsc = "Oldest first"
+dateDesc = "Newest first"
+dateLabel = "Latest"
+nameAsc = "A to Z"
+nameDesc = "Z to A"
+nameLabel = "A–Z"
+
+[fileSelectorPicker.tabs]
+saved = "Saved files"
+upload = "Upload"
+workbench = "Workbench"
+
+[fileSidebar]
+addFiles = "Add files"
+collapse = "Collapse sidebar"
+dropHint = "Open files to get started"
+expand = "Expand sidebar"
+files = "Files"
+googleDrive = "Google Drive"
+googleDriveDisabled = "Google Drive is not configured"
+noFiles = "No files yet"
+openFileManager = "Open file manager"
+openFromComputer = "Open from computer"
+openSettings = "Open settings"
+search = "Search"
+searchPlaceholder = "Search files..."
 
 [fileToPDF]
 credit = "Utilitza LibreOffice i Unoconv per a la conversió."
@@ -4202,6 +4275,11 @@ title = "Superposar PDFs"
 desc = "Fusiona diverses pàgines d'un document PDF en una sola pàgina"
 tags = "disposició,organitza,combina"
 title = "Disposició Multi-Pàgina"
+
+[home.pdfCommentAgent]
+desc = "Ask AI to annotate a PDF with sticky-note comments based on your prompt"
+tags = "AI,agent,comment,annotate,sticky note,review,feedback,notes"
+title = "Add AI comments"
 
 [home.pdfOrganiser]
 desc = "Elimina/reorganitza pàgines en qualsevol ordre"
@@ -4903,7 +4981,6 @@ fileUpload = "Utilitza el botó <strong>Fitxers</strong> per pujar o triar un PD
 leftPanel = "El panell esquerre de <strong>Eines</strong> llista tot el que pots fer. Navega per categories o cerca per trobar una eina ràpidament."
 pageEditorView = "Canvia a l'Editor de pàgines per reordenar, girar o suprimir pàgines."
 quickAccess = "Comença a la barra de <strong>Accés ràpid</strong> per saltar entre el Lector, Automatitza, els teus fitxers i totes les visites guiades."
-rightRail = "La <strong>barra dreta</strong> conté accions ràpides per seleccionar fitxers, canviar el tema o l’idioma i baixar els resultats."
 topBar = "La barra superior et permet canviar entre el <strong>Visor</strong>, l’<strong>Editor de pàgines</strong> i els <strong>Fitxers actius</strong>."
 wrapUp = "Això és el que hi ha de nou a la V2. Obre el menú de <strong>Visites guiades</strong> en qualsevol moment per tornar a veure aquesta, la visita d’Eines o la d’Administració."
 
@@ -5278,6 +5355,24 @@ selectMonthly = "Selecciona mensual"
 selectYearly = "Selecciona anual"
 title = "Tria el període de facturació"
 totalForSeats = "Total ({{count}} seients)"
+
+[pdfCommentAgent]
+submit = "Generate comments"
+
+[pdfCommentAgent.error]
+emptyPrompt = "Please describe what the AI should comment on"
+failed = "Failed to generate comments"
+tooLong = "Prompt is too long (maximum {{max}} characters)"
+
+[pdfCommentAgent.prompt]
+label = "What should the AI comment on?"
+placeholder = "e.g. Flag any ambiguous dates and suggest clarifications"
+
+[pdfCommentAgent.results]
+title = "Commented PDF"
+
+[pdfCommentAgent.settings]
+title = "Comment instructions"
 
 [pdfOrganiser]
 header = "Organitzador de Pàgines PDF"
@@ -6486,46 +6581,6 @@ title = "Alt contrast"
 text = "Inverteix completament tots els colors del PDF, creant un efecte similar a un negatiu. Útil per crear versions en mode fosc dels documents o reduir la fatiga visual en condicions de poca llum."
 title = "Inverteix tots els colors"
 
-[rightRail]
-annotations = "Anotacions"
-applyRedactionsFirst = "Aplica primer les redaccions"
-closePdf = "Tanca el PDF"
-closeSelected = "Tanca els fitxers seleccionats"
-deleteSelected = "Suprimeix les pàgines seleccionades"
-deselectAll = "Desselecciona-ho tot"
-downloadAll = "Descarrega-ho tot"
-downloadSelected = "Descarrega els fitxers seleccionats"
-draw = "Dibuixa"
-exitRedaction = "Surt del mode de redacció"
-exportAll = "Exporta el PDF"
-exportSelected = "Exporta les pàgines seleccionades"
-formFill = "Omplir formulari"
-language = "Idioma"
-panMode = "Mode de desplaçament"
-print = "Imprimeix el PDF"
-readAloud = "Lectura en veu alta"
-readAloudLanguage = "Idioma"
-readAloudSpeed = "Velocitat"
-redact = "Redacta"
-rotateLeft = "Gira a l'esquerra"
-rotateRight = "Gira a la dreta"
-ruler = "Regle / Mesura"
-save = "Desa"
-saveAll = "Desa-ho tot"
-saveAs = "Desa com a"
-saveChanges = "Desa els canvis"
-search = "Cerca al PDF"
-selectAll = "Selecciona-ho tot"
-selectByNumber = "Selecciona per números de pàgina"
-selectLanguage = "Selecciona l’idioma"
-toggleAnnotations = "Mostra/oculta les anotacions"
-toggleAttachments = "Mostra/amaga els adjunts"
-toggleBookmarks = "Mostra/amaga marcadors"
-toggleComments = "Comentaris"
-toggleLayers = "Commuta les capes"
-toggleSidebar = "Mostra/oculta la barra lateral"
-toggleTheme = "Canvia el tema"
-
 [rotate]
 rotateLeft = "Gira en sentit antihorari"
 rotateRight = "Gira en sentit horari"
@@ -6766,8 +6821,14 @@ hideUnavailableConversions = "Amaga les conversions no disponibles"
 hideUnavailableConversionsDescription = "Elimina les opcions de conversió desactivades a l'eina Convertir en lloc de mostrar-les en gris."
 hideUnavailableTools = "Amaga les eines no disponibles"
 hideUnavailableToolsDescription = "Elimina les eines que el teu servidor ha desactivat en lloc de mostrar-les en gris."
+language = "Language"
+languageDescription = "Choose the display language"
 logout = "Tanca la sessió"
 setAsDefault = "Estableix per defecte"
+theme = "Theme"
+themeDark = "Dark"
+themeDescription = "Switch between light and dark mode"
+themeLight = "Light"
 title = "General"
 user = "Usuari"
 
@@ -6810,6 +6871,20 @@ title = "Informació de la versió"
 auto = "Automàtic"
 fitPage = "Ajusta a la pàgina"
 fitWidth = "Ajusta a l'amplada"
+
+[settings.help]
+label = "Tours"
+title = "Help"
+
+[settings.help.adminTour]
+description = "Explore team management, system settings, and enterprise features."
+start = "Start"
+title = "Admin Tour"
+
+[settings.help.toolsTour]
+description = "Walk through uploading files, picking a tool, and reviewing results."
+start = "Start"
+title = "Tools Tour"
 
 [settings.hotkeys]
 capturing = "Prem les tecles… (Esc per cancel·lar)"
@@ -7780,6 +7855,8 @@ settings = "Configuració"
 [tool]
 endpointUnavailable = "Aquesta eina no està disponible al teu servidor."
 endpointUnavailableClickable = "No disponible en aquest mode. Fes clic per iniciar sessió."
+filesLoading = "Files are still loading, please wait."
+filesLoadingProgress = "{{loaded}} / {{total}} files loading..."
 invalidParams = "Omple els paràmetres requerits."
 noFiles = "Afegeix un fitxer per començar."
 scopeFiles = "fitxers"
@@ -7789,10 +7866,15 @@ singleFileScope = "S'aplica només a: {{fileName}}"
 viewerMode = "Canvia a l'editor de fitxers per seleccionar diversos fitxers."
 
 [toolPanel]
+allTools = "All tools"
 alpha = "Alfa"
+backToTools = "Back to tools"
+collapse = "Collapse panel"
 comingSoon = "Aviat disponible:"
+expand = "Expand panel"
 placeholder = "Tria una eina per començar"
 premiumFeature = "Funció premium:"
+search = "Search tools"
 
 [toolPanel.fullscreen]
 comingSoon = "Properament:"
@@ -8342,6 +8424,51 @@ bullet2 = "Es recomana fons transparents per obtenir els millors resultats"
 bullet3 = "La imatge es redimensionarà per ajustar-se a l'àrea de la signatura"
 description = "Pugeu una imatge de signatura ja creada. Ideal si teniu una signatura escanejada o el logotip de l'empresa."
 title = "Pujar imatge de la signatura"
+
+[workbenchBar]
+activeFiles = "Active Files"
+annotations = "Annotations"
+applyRedactionsFirst = "Apply redactions first"
+closeAll = "Close All Files"
+closePdf = "Close PDF"
+closeSelected = "Close Selected Files"
+deleteSelected = "Delete Selected Pages"
+deselectAll = "Deselect All"
+downloadAll = "Download All"
+downloadSelected = "Download Selected Files"
+draw = "Draw"
+exitRedaction = "Exit Redaction Mode"
+exportAll = "Export PDF"
+exportSelected = "Export Selected Pages"
+formFill = "Fill Form"
+language = "Language"
+multiTool = "Multi-Tool"
+panMode = "Pan Mode"
+print = "Print PDF"
+readAloud = "Read Aloud"
+readAloudLanguage = "Language"
+readAloudSpeed = "Speed"
+redact = "Redact"
+rotateLeft = "Rotate Left"
+rotateRight = "Rotate Right"
+ruler = "Ruler / Measure"
+save = "Save"
+saveAll = "Save All"
+saveAs = "Save As"
+saveChanges = "Save Changes"
+search = "Search PDF"
+selectAll = "Select All"
+selectByNumber = "Select by Page Numbers"
+selectLanguage = "Select language"
+share = "Share"
+toggleAnnotations = "Toggle Annotations Visibility"
+toggleAttachments = "Toggle Attachments"
+toggleBookmarks = "Toggle Bookmarks"
+toggleComments = "Comments"
+toggleLayers = "Toggle Layers"
+toggleSidebar = "Toggle Sidebar"
+toggleTheme = "Toggle Theme"
+viewer = "Viewer"
 
 [workspace]
 title = "Espai de treball"
