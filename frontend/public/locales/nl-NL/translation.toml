@@ -1806,7 +1806,11 @@ title = "Slim hernoemen"
 [automate]
 copyToSaved = "Kopiëren naar Opgeslagen"
 desc = "Bouw meerstapsworkflows door PDF-acties te koppelen. Ideaal voor terugkerende taken."
+export = "Export"
 exportForFolderScanning = "Exporteren voor mapscannen"
+import = "Import"
+importPartialSuccess = "Imported with {{count}} unmapped operation(s): {{ops}}"
+importSuccess = "Imported automation: {{name}}"
 invalidStep = "Ongeldige stap"
 reviewTitle = "Resultaten automatisering"
 title = "Automatiseren"
@@ -1822,6 +1826,7 @@ title = "{{toolName}} configureren"
 [automate.creation]
 createTitle = "Automatisering maken"
 editTitle = "Automatisering bewerken"
+export = "Export"
 exportForFolderScanning = "Exporteren voor mapscannen"
 intro = "Automatiseringen voeren tools opeenvolgend uit. Voeg tools toe in de volgorde waarin u ze wilt uitvoeren."
 save = "Automatisering opslaan"
@@ -1852,8 +1857,27 @@ confirm = "Teruggaan"
 message = "U heeft niet-opgeslagen wijzigingen. Weet u zeker dat u terug wilt gaan? Alle wijzigingen gaan verloren."
 title = "Niet-opgeslagen wijzigingen"
 
+[automate.entryMenu]
+label = "Open menu for {{title}}"
+
 [automate.files]
 placeholder = "Selecteer bestanden om met deze automatisering te verwerken"
+
+[automate.importModal]
+cancel = "Cancel"
+confirm = "Import"
+detectedAutomation = "Automate JSON"
+detectedFolderScan = "Folder Scanning JSON"
+dropHint = "Drop JSON here or click to choose a file"
+dropSubhint = "Both Automate and Folder Scanning configs are accepted"
+dropzoneAriaLabel = "Drop an automation JSON file here"
+intro = "Drop a JSON file or paste its contents below. The format (Automate or Folder Scanning) is detected automatically."
+opCount = "{{count}} operation(s)"
+parseError = "Could not parse: {{message}}"
+pasteLabel = "Or paste JSON"
+pastePlaceholder = "Paste your automation JSON here…"
+title = "Import automation"
+unresolved = "Unmapped: {{ops}}"
 
 [automate.run]
 title = "Automatisering uitvoeren"
@@ -2670,6 +2694,10 @@ executing_tool_step = "Voert {{tool}} uit (stap {{step}} van {{total}})..."
 extracting_content = "Inhoud uit uw documenten wordt geëxtraheerd..."
 processing = "Geëxtraheerde inhoud wordt verwerkt..."
 thinking = "Bezig met nadenken..."
+whole_doc_compression_round = "Consolidating notes..."
+whole_doc_read_done = "Finished reading the document..."
+whole_doc_read_started = "Reading the document..."
+whole_doc_slice_done = "Reading the document... ({{percent}}% complete)"
 
 [chat.toolsUsed]
 summary = "{{count}} tools uitgevoerd"
@@ -2712,6 +2740,7 @@ used = "gebruikt"
 [compare]
 addFilesHint = "Voeg PDF's toe in de stap Bestanden om selectie mogelijk te maken."
 clearSelected = "Selectie wissen"
+clearSlot = "Remove file"
 cta = "Vergelijken"
 header = "PDF's vergelijken"
 loading = "Vergelijken..."
@@ -2764,6 +2793,7 @@ title = "Deze PDF's verschillen sterk"
 [compare.edited]
 label = "Bewerkte PDF"
 placeholder = "Select the edited PDF"
+selectBaseFirst = "Select original PDF first"
 
 [compare.error]
 filesMissing = "Kan de geselecteerde bestanden niet vinden. Selecteer ze opnieuw."
@@ -2846,6 +2876,7 @@ pageLabel = "Pagina"
 confirm = "Omwisselen en opnieuw uitvoeren"
 confirmBody = "Dit zal de tool opnieuw uitvoeren. Weet u zeker dat u de volgorde van Origineel en Bewerkt wilt omwisselen?"
 confirmTitle = "Vergelijking opnieuw uitvoeren?"
+label = "Swap"
 
 [compare.toasts]
 unlinkedBody = "Tip: Pijl Omhoog/Omlaag bladert beide panelen; pannen verplaatst alleen het actieve paneel."
@@ -3476,6 +3507,8 @@ unlockAll = "Voor alle ({{count}}) gebruiken"
 unlockAllPartialFail = "Onjuist wachtwoord voor: {{names}}"
 unlockAllSuccess = "{{count}} bestand(en) ontgrendeld."
 unlockPrompt = "Ontgrendel PDF om door te gaan"
+viewerLocked = "This PDF is password-protected"
+viewerUnlock = "Unlock"
 
 [encryptedPdfUnlock.password]
 label = "PDF-wachtwoord"
@@ -3583,6 +3616,9 @@ or = "of"
 
 [fileEditor]
 addFiles = "Bestanden toevoegen"
+pageCount = "{{count}} pages"
+pageCount_one = "{{count}} page"
+pageCount_other = "{{count}} pages"
 
 [fileManager]
 active = "Actief"
@@ -3591,6 +3627,7 @@ changesNotUploaded = "Wijzigingen niet geüpload"
 clearAll = "Alles wissen"
 clearSelection = "Selectie wissen"
 clickToUpload = "Klik om bestanden te uploaden"
+closeAllFiles = "Close all files"
 closeFile = "Bestand sluiten"
 cloudFile = "Cloudbestand"
 copyCreated = "Kopie opgeslagen op dit apparaat."
@@ -3665,6 +3702,7 @@ selectAll = "Alles selecteren"
 selectedCount = "{{count}} geselecteerd"
 selectedFiles = "Geselecteerde bestanden"
 share = "Delen"
+shared = "Shared"
 sharedByYou = "Door u gedeeld"
 sharedEditNoticeBody = "U hebt geen bewerkingsrechten op de serverversie van dit bestand. Eventuele bewerkingen worden als lokale kopie opgeslagen."
 sharedEditNoticeConfirm = "Begrepen"
@@ -3704,6 +3742,41 @@ size = "Bestandsgrootte"
 title = "Bestanden"
 upload = "Uploaden"
 uploadFiles = "Bestanden uploaden"
+
+[fileSelectorPicker]
+empty = "No files available"
+placeholder = "Select file"
+search = "Filter files…"
+tabListLabel = "Saved files, workbench, upload"
+upload = "Upload from computer"
+
+[fileSelectorPicker.sort]
+dateAsc = "Oldest first"
+dateDesc = "Newest first"
+dateLabel = "Latest"
+nameAsc = "A to Z"
+nameDesc = "Z to A"
+nameLabel = "A–Z"
+
+[fileSelectorPicker.tabs]
+saved = "Saved files"
+upload = "Upload"
+workbench = "Workbench"
+
+[fileSidebar]
+addFiles = "Add files"
+collapse = "Collapse sidebar"
+dropHint = "Open files to get started"
+expand = "Expand sidebar"
+files = "Files"
+googleDrive = "Google Drive"
+googleDriveDisabled = "Google Drive is not configured"
+noFiles = "No files yet"
+openFileManager = "Open file manager"
+openFromComputer = "Open from computer"
+openSettings = "Open settings"
+search = "Search"
+searchPlaceholder = "Search files..."
 
 [fileToPDF]
 credit = "Deze service gebruikt LibreOffice en Unoconv voor bestandsconversie."
@@ -4202,6 +4275,11 @@ title = "PDF's overlappen"
 desc = "Voeg meerdere pagina's van een PDF-document samen op één pagina"
 tags = "lay-out,schikken,combineren"
 title = "Multi-pagina indeling"
+
+[home.pdfCommentAgent]
+desc = "Ask AI to annotate a PDF with sticky-note comments based on your prompt"
+tags = "AI,agent,comment,annotate,sticky note,review,feedback,notes"
+title = "Add AI comments"
 
 [home.pdfOrganiser]
 desc = "Verwijder/herschik pagina's in een volgorde naar keus"
@@ -4903,7 +4981,6 @@ fileUpload = "Gebruik de knop <strong>Bestanden</strong> om een PDF te uploaden 
 leftPanel = "Het linkerpaneel <strong>Hulpmiddelen</strong> toont alles wat u kunt doen. Blader door categorieën of zoek om snel een hulpmiddel te vinden."
 pageEditorView = "Schakel over naar de Pagina-editor om pagina's te herschikken, te roteren of te verwijderen."
 quickAccess = "Begin met de balk <strong>Snelle toegang</strong> om te schakelen tussen Reader, Automate, uw bestanden en alle rondleidingen."
-rightRail = "De <strong>Rechterbalk</strong> bevat snelle acties om bestanden te selecteren, het thema of de taal te wijzigen en resultaten te downloaden."
 topBar = "De bovenste balk laat u schakelen tussen <strong>Viewer</strong>, <strong>Pagina Editor</strong> en <strong>Actieve bestanden</strong>."
 wrapUp = "Dit zijn de nieuwtjes in V2. Open het menu <strong>Tours</strong> wanneer u maar wilt om dit, de Tools-tour of de Admin-tour opnieuw te bekijken."
 
@@ -5278,6 +5355,24 @@ selectMonthly = "Maandelijks selecteren"
 selectYearly = "Jaarlijks selecteren"
 title = "Kies uw facturatieperiode"
 totalForSeats = "Totaal ({{count}} plaatsen)"
+
+[pdfCommentAgent]
+submit = "Generate comments"
+
+[pdfCommentAgent.error]
+emptyPrompt = "Please describe what the AI should comment on"
+failed = "Failed to generate comments"
+tooLong = "Prompt is too long (maximum {{max}} characters)"
+
+[pdfCommentAgent.prompt]
+label = "What should the AI comment on?"
+placeholder = "e.g. Flag any ambiguous dates and suggest clarifications"
+
+[pdfCommentAgent.results]
+title = "Commented PDF"
+
+[pdfCommentAgent.settings]
+title = "Comment instructions"
 
 [pdfOrganiser]
 header = "PDF pagina organisator"
@@ -6486,46 +6581,6 @@ title = "Hoog contrast"
 text = "Keer alle kleuren in de PDF volledig om, waardoor een negatief-achtig effect ontstaat. Nuttig om donkere modus-versies van documenten te maken of om oogvermoeidheid bij weinig licht te verminderen."
 title = "Alle kleuren inverteren"
 
-[rightRail]
-annotations = "Annotaties"
-applyRedactionsFirst = "Apply redactions first"
-closePdf = "PDF sluiten"
-closeSelected = "Geselecteerde bestanden sluiten"
-deleteSelected = "Geselecteerde pagina's verwijderen"
-deselectAll = "Alles deselecteren"
-downloadAll = "Alles downloaden"
-downloadSelected = "Geselecteerde bestanden downloaden"
-draw = "Draw"
-exitRedaction = "Exit Redaction Mode"
-exportAll = "PDF exporteren"
-exportSelected = "Geselecteerde pagina's exporteren"
-formFill = "Formulier invullen"
-language = "Taal"
-panMode = "Pan-modus"
-print = "PDF afdrukken"
-readAloud = "Voorlezen"
-readAloudLanguage = "Taal"
-readAloudSpeed = "Snelheid"
-redact = "Redact"
-rotateLeft = "Linksom draaien"
-rotateRight = "Rechtsom draaien"
-ruler = "Liniaal / Meten"
-save = "Save"
-saveAll = "Alles opslaan"
-saveAs = "Opslaan als"
-saveChanges = "Wijzigingen opslaan"
-search = "PDF doorzoeken"
-selectAll = "Alles selecteren"
-selectByNumber = "Selecteren op paginanummers"
-selectLanguage = "Selecteer taal"
-toggleAnnotations = "Annotaties tonen/verbergen"
-toggleAttachments = "Bijlagen tonen/verbergen"
-toggleBookmarks = "Bladwijzers tonen/verbergen"
-toggleComments = "Opmerkingen"
-toggleLayers = "Lagen in-/uitschakelen"
-toggleSidebar = "Zijbalk tonen/verbergen"
-toggleTheme = "Thema wisselen"
-
 [rotate]
 rotateLeft = "Tegen de klok in draaien"
 rotateRight = "Met de klok mee draaien"
@@ -6766,8 +6821,14 @@ hideUnavailableConversions = "Niet-beschikbare conversies verbergen"
 hideUnavailableConversionsDescription = "Verwijder uitgeschakelde conversie-opties in de tool Converteren in plaats van ze grijs te tonen."
 hideUnavailableTools = "Niet-beschikbare tools verbergen"
 hideUnavailableToolsDescription = "Verwijder tools die door de server zijn uitgeschakeld in plaats van ze grijs te tonen."
+language = "Language"
+languageDescription = "Choose the display language"
 logout = "Afmelden"
 setAsDefault = "Als standaard instellen"
+theme = "Theme"
+themeDark = "Dark"
+themeDescription = "Switch between light and dark mode"
+themeLight = "Light"
 title = "Algemeen"
 user = "Gebruiker"
 
@@ -6810,6 +6871,20 @@ title = "Version Information"
 auto = "Automatisch"
 fitPage = "Passend op pagina"
 fitWidth = "Passend op breedte"
+
+[settings.help]
+label = "Tours"
+title = "Help"
+
+[settings.help.adminTour]
+description = "Explore team management, system settings, and enterprise features."
+start = "Start"
+title = "Admin Tour"
+
+[settings.help.toolsTour]
+description = "Walk through uploading files, picking a tool, and reviewing results."
+start = "Start"
+title = "Tools Tour"
 
 [settings.hotkeys]
 capturing = "Toetsen indrukken... (Esc om te annuleren)"
@@ -7780,6 +7855,8 @@ settings = "Instellingen"
 [tool]
 endpointUnavailable = "Deze tool is niet beschikbaar op je server."
 endpointUnavailableClickable = "Niet beschikbaar in deze modus. Klik om in te loggen."
+filesLoading = "Files are still loading, please wait."
+filesLoadingProgress = "{{loaded}} / {{total}} files loading..."
 invalidParams = "Vul de vereiste instellingen in."
 noFiles = "Voeg een bestand toe om te beginnen."
 scopeFiles = "bestanden"
@@ -7789,10 +7866,15 @@ singleFileScope = "Alleen van toepassing op: {{fileName}}"
 viewerMode = "Schakel over naar de bestandseditor om meerdere bestanden te selecteren."
 
 [toolPanel]
+allTools = "All tools"
 alpha = "Alfa"
+backToTools = "Back to tools"
+collapse = "Collapse panel"
 comingSoon = "Binnenkort beschikbaar:"
+expand = "Expand panel"
 placeholder = "Kies een tool om te beginnen"
 premiumFeature = "Premiumfunctie:"
+search = "Search tools"
 
 [toolPanel.fullscreen]
 comingSoon = "Binnenkort:"
@@ -8342,6 +8424,51 @@ bullet2 = "Transparante achtergronden aanbevolen voor de beste resultaten"
 bullet3 = "Afbeelding wordt geschaald naar het handtekeninggebied"
 description = "Upload een vooraf gemaakte handtekeningafbeelding. Ideaal als u een gescande handtekening of bedrijfslogo heeft."
 title = "Handtekeningafbeelding uploaden"
+
+[workbenchBar]
+activeFiles = "Active Files"
+annotations = "Annotations"
+applyRedactionsFirst = "Apply redactions first"
+closeAll = "Close All Files"
+closePdf = "Close PDF"
+closeSelected = "Close Selected Files"
+deleteSelected = "Delete Selected Pages"
+deselectAll = "Deselect All"
+downloadAll = "Download All"
+downloadSelected = "Download Selected Files"
+draw = "Draw"
+exitRedaction = "Exit Redaction Mode"
+exportAll = "Export PDF"
+exportSelected = "Export Selected Pages"
+formFill = "Fill Form"
+language = "Language"
+multiTool = "Multi-Tool"
+panMode = "Pan Mode"
+print = "Print PDF"
+readAloud = "Read Aloud"
+readAloudLanguage = "Language"
+readAloudSpeed = "Speed"
+redact = "Redact"
+rotateLeft = "Rotate Left"
+rotateRight = "Rotate Right"
+ruler = "Ruler / Measure"
+save = "Save"
+saveAll = "Save All"
+saveAs = "Save As"
+saveChanges = "Save Changes"
+search = "Search PDF"
+selectAll = "Select All"
+selectByNumber = "Select by Page Numbers"
+selectLanguage = "Select language"
+share = "Share"
+toggleAnnotations = "Toggle Annotations Visibility"
+toggleAttachments = "Toggle Attachments"
+toggleBookmarks = "Toggle Bookmarks"
+toggleComments = "Comments"
+toggleLayers = "Toggle Layers"
+toggleSidebar = "Toggle Sidebar"
+toggleTheme = "Toggle Theme"
+viewer = "Viewer"
 
 [workspace]
 title = "Werkruimte"

@@ -1806,7 +1806,11 @@ title = "स्मार्ट नामकरण"
 [automate]
 copyToSaved = "सहेजे गए में कॉपी करें"
 desc = "PDF कार्रवाइयों को जोड़कर बहु-चरण वर्कफ़्लो बनाएं। आवर्ती कार्यों के लिए आदर्श।"
+export = "Export"
 exportForFolderScanning = "फ़ोल्डर स्कैनिंग के लिए निर्यात करें"
+import = "Import"
+importPartialSuccess = "Imported with {{count}} unmapped operation(s): {{ops}}"
+importSuccess = "Imported automation: {{name}}"
 invalidStep = "अमान्य चरण"
 reviewTitle = "स्वचालन परिणाम"
 title = "स्वचालन"
@@ -1822,6 +1826,7 @@ title = "{{toolName}} कॉन्फ़िगर करें"
 [automate.creation]
 createTitle = "स्वचालन बनाएँ"
 editTitle = "स्वचालन संपादित करें"
+export = "Export"
 exportForFolderScanning = "फ़ोल्डर स्कैनिंग के लिए निर्यात करें"
 intro = "स्वचालन टूल्स को क्रमवार चलाते हैं। शुरू करने के लिए, टूल्स उसी क्रम में जोड़ें जिसमें आप उन्हें चलाना चाहते हैं।"
 save = "स्वचालन सहेजें"
@@ -1852,8 +1857,27 @@ confirm = "वापस जाएँ"
 message = "आपके कुछ बदलाव सहेजे नहीं गए हैं। क्या आप वाकई वापस जाना चाहते हैं? सभी बदलाव खो जाएंगे।"
 title = "असहेजे बदलाव"
 
+[automate.entryMenu]
+label = "Open menu for {{title}}"
+
 [automate.files]
 placeholder = "इस स्वचालन के साथ प्रोसेस करने के लिए फ़ाइलें चुनें"
+
+[automate.importModal]
+cancel = "Cancel"
+confirm = "Import"
+detectedAutomation = "Automate JSON"
+detectedFolderScan = "Folder Scanning JSON"
+dropHint = "Drop JSON here or click to choose a file"
+dropSubhint = "Both Automate and Folder Scanning configs are accepted"
+dropzoneAriaLabel = "Drop an automation JSON file here"
+intro = "Drop a JSON file or paste its contents below. The format (Automate or Folder Scanning) is detected automatically."
+opCount = "{{count}} operation(s)"
+parseError = "Could not parse: {{message}}"
+pasteLabel = "Or paste JSON"
+pastePlaceholder = "Paste your automation JSON here…"
+title = "Import automation"
+unresolved = "Unmapped: {{ops}}"
 
 [automate.run]
 title = "स्वचालन चलाएँ"
@@ -2670,6 +2694,10 @@ executing_tool_step = "{{tool}} चलाया जा रहा है ({{total
 extracting_content = "आपके दस्तावेज़ों से सामग्री निकाली जा रही है..."
 processing = "निकाली गई सामग्री संसाधित की जा रही है..."
 thinking = "सोच रहा है..."
+whole_doc_compression_round = "Consolidating notes..."
+whole_doc_read_done = "Finished reading the document..."
+whole_doc_read_started = "Reading the document..."
+whole_doc_slice_done = "Reading the document... ({{percent}}% complete)"
 
 [chat.toolsUsed]
 summary = "{{count}} उपकरण चलाए"
@@ -2712,6 +2740,7 @@ used = "उपयोग किए"
 [compare]
 addFilesHint = "चयन सक्षम करने के लिए फ़ाइलें चरण में PDF जोड़ें।"
 clearSelected = "चयनित साफ़ करें"
+clearSlot = "Remove file"
 cta = "तुलना करें"
 header = "PDF तुलना करें"
 loading = "तुलना हो रही है..."
@@ -2764,6 +2793,7 @@ title = "ये PDF काफी अलग दिखते हैं"
 [compare.edited]
 label = "संपादित PDF"
 placeholder = "Select the edited PDF"
+selectBaseFirst = "Select original PDF first"
 
 [compare.error]
 filesMissing = "चयनित फ़ाइलें नहीं मिल सकीं। कृपया उन्हें पुनः चुनें।"
@@ -2846,6 +2876,7 @@ pageLabel = "पृष्ठ"
 confirm = "बदलें और पुनः चलाएं"
 confirmBody = "यह टूल को पुनः चलाएगा। क्या आप निश्चित रूप से मूल और संपादित का क्रम बदलना चाहते हैं?"
 confirmTitle = "तुलना पुनः चलाएं?"
+label = "Swap"
 
 [compare.toasts]
 unlinkedBody = "संकेत: तीर ऊपर/नीचे दोनों पैन स्क्रॉल करते हैं; पैनिंग केवल सक्रिय पैन को हिलाती है।"
@@ -3476,6 +3507,8 @@ unlockAll = "सभी के लिए उपयोग करें ({{count}})
 unlockAllPartialFail = "इनके लिए गलत पासवर्ड: {{names}}"
 unlockAllSuccess = "{{count}} फ़ाइलें अनलॉक की गईं।"
 unlockPrompt = "जारी रखने के लिए PDF अनलॉक करें"
+viewerLocked = "This PDF is password-protected"
+viewerUnlock = "Unlock"
 
 [encryptedPdfUnlock.password]
 label = "PDF पासवर्ड"
@@ -3583,6 +3616,9 @@ or = "या"
 
 [fileEditor]
 addFiles = "फ़ाइलें जोड़ें"
+pageCount = "{{count}} pages"
+pageCount_one = "{{count}} page"
+pageCount_other = "{{count}} pages"
 
 [fileManager]
 active = "सक्रिय"
@@ -3591,6 +3627,7 @@ changesNotUploaded = "परिवर्तन अपलोड नहीं ह�
 clearAll = "सब साफ़ करें"
 clearSelection = "चयन साफ़ करें"
 clickToUpload = "फ़ाइलें अपलोड करने के लिए क्लिक करें"
+closeAllFiles = "Close all files"
 closeFile = "फ़ाइल बंद करें"
 cloudFile = "क्लाउड फ़ाइल"
 copyCreated = "कॉपी इस डिवाइस पर सहेजी गई।"
@@ -3665,6 +3702,7 @@ selectAll = "सभी चुनें"
 selectedCount = "{{count}} चयनित"
 selectedFiles = "चयनित फ़ाइलें"
 share = "शेयर करें"
+shared = "Shared"
 sharedByYou = "आपके द्वारा साझा"
 sharedEditNoticeBody = "आपके पास इस फ़ाइल के सर्वर संस्करण को संपादित करने का अधिकार नहीं है। आपके द्वारा किए गए किसी भी संपादन को एक स्थानीय प्रति के रूप में सहेजा जाएगा।"
 sharedEditNoticeConfirm = "ठीक है"
@@ -3704,6 +3742,41 @@ size = "फ़ाइल आकार"
 title = "फ़ाइलें"
 upload = "अपलोड"
 uploadFiles = "फ़ाइलें अपलोड करें"
+
+[fileSelectorPicker]
+empty = "No files available"
+placeholder = "Select file"
+search = "Filter files…"
+tabListLabel = "Saved files, workbench, upload"
+upload = "Upload from computer"
+
+[fileSelectorPicker.sort]
+dateAsc = "Oldest first"
+dateDesc = "Newest first"
+dateLabel = "Latest"
+nameAsc = "A to Z"
+nameDesc = "Z to A"
+nameLabel = "A–Z"
+
+[fileSelectorPicker.tabs]
+saved = "Saved files"
+upload = "Upload"
+workbench = "Workbench"
+
+[fileSidebar]
+addFiles = "Add files"
+collapse = "Collapse sidebar"
+dropHint = "Open files to get started"
+expand = "Expand sidebar"
+files = "Files"
+googleDrive = "Google Drive"
+googleDriveDisabled = "Google Drive is not configured"
+noFiles = "No files yet"
+openFileManager = "Open file manager"
+openFromComputer = "Open from computer"
+openSettings = "Open settings"
+search = "Search"
+searchPlaceholder = "Search files..."
 
 [fileToPDF]
 credit = "यह सेवा फ़ाइल रूपांतरण के लिए LibreOffice और Unoconv का उपयोग करती है।"
@@ -4202,6 +4275,11 @@ title = "PDF ओवरले करें"
 desc = "PDF दस्तावेज के कई पृष्ठों को एक पृष्ठ में मर्ज करें"
 tags = "लेआउट,व्यवस्थित करें,मिलाएँ"
 title = "मल्टी-पेज लेआउट"
+
+[home.pdfCommentAgent]
+desc = "Ask AI to annotate a PDF with sticky-note comments based on your prompt"
+tags = "AI,agent,comment,annotate,sticky note,review,feedback,notes"
+title = "Add AI comments"
 
 [home.pdfOrganiser]
 desc = "किसी भी क्रम में पृष्ठ निकालें/पुनर्व्यवस्थित करें"
@@ -4903,7 +4981,6 @@ fileUpload = "<strong>Files</strong> बटन से अपलोड करे�
 leftPanel = "बाएँ <strong>Tools</strong> पैनल में वे सब सूचीबद्ध है जो आप कर सकते हैं। श्रेणियाँ ब्राउज़ करें या जल्दी टूल खोजने के लिए सर्च करें।"
 pageEditorView = "पेजों को पुनःक्रमित, घुमाने या हटाने के लिए Page Editor पर स्विच करें।"
 quickAccess = "रीडर, ऑटोमेट, आपकी फ़ाइलें और सभी टूर के बीच जाने के लिए <strong>Quick Access</strong> रेल से शुरू करें।"
-rightRail = "<strong>Right Rail</strong> में त्वरित क्रियाएँ होती हैं जिनसे फ़ाइलें चुनें, थीम या भाषा बदलें, और परिणाम डाउनलोड करें।"
 topBar = "ऊपरी बार आपको <strong>Viewer</strong>, <strong>Page Editor</strong>, और <strong>Active Files</strong> के बीच स्विच करने देता है।"
 wrapUp = "V2 में नया यही है। इसे, Tools टूर या Admin टूर को फिर से देखने के लिए कभी भी <strong>Tours</strong> मेनू खोलें।"
 
@@ -5278,6 +5355,24 @@ selectMonthly = "मासिक चुनें"
 selectYearly = "वार्षिक चुनें"
 title = "अपनी बिलिंग अवधि चुनें"
 totalForSeats = "कुल ({{count}} सीटें)"
+
+[pdfCommentAgent]
+submit = "Generate comments"
+
+[pdfCommentAgent.error]
+emptyPrompt = "Please describe what the AI should comment on"
+failed = "Failed to generate comments"
+tooLong = "Prompt is too long (maximum {{max}} characters)"
+
+[pdfCommentAgent.prompt]
+label = "What should the AI comment on?"
+placeholder = "e.g. Flag any ambiguous dates and suggest clarifications"
+
+[pdfCommentAgent.results]
+title = "Commented PDF"
+
+[pdfCommentAgent.settings]
+title = "Comment instructions"
 
 [pdfOrganiser]
 header = "PDF पृष्ठ व्यवस्थापक"
@@ -6486,46 +6581,6 @@ title = "उच्च कंट्रास्ट"
 text = "PDF के सभी रंग पूरी तरह उलटें, जिससे नकारात्मक जैसा प्रभाव बने। दस्तावेज़ों का डार्क मोड संस्करण बनाने या कम रोशनी में आँखों का तनाव घटाने के लिए उपयोगी।"
 title = "सभी रंग उलटें"
 
-[rightRail]
-annotations = "एनोटेशन"
-applyRedactionsFirst = "पहले रिडैक्शन लागू करें"
-closePdf = "PDF बंद करें"
-closeSelected = "चयनित फ़ाइलें बंद करें"
-deleteSelected = "चयनित पृष्ठ हटाएँ"
-deselectAll = "सभी अचयनित करें"
-downloadAll = "सभी डाउनलोड करें"
-downloadSelected = "चयनित फ़ाइलें डाउनलोड करें"
-draw = "ड्रॉ"
-exitRedaction = "रिडैक्शन मोड से बाहर निकलें"
-exportAll = "PDF निर्यात करें"
-exportSelected = "चयनित पृष्ठ निर्यात करें"
-formFill = "फ़ॉर्म भरें"
-language = "भाषा"
-panMode = "पैन मोड"
-print = "PDF प्रिंट करें"
-readAloud = "जोर से पढ़ें"
-readAloudLanguage = "भाषा"
-readAloudSpeed = "गति"
-redact = "रिडैक्ट करें"
-rotateLeft = "बाएँ घुमाएँ"
-rotateRight = "दाएँ घुमाएँ"
-ruler = "रूलर / माप"
-save = "सहेजें"
-saveAll = "सभी सहेजें"
-saveAs = "इस रूप में सहेजें"
-saveChanges = "परिवर्तनों को सहेजें"
-search = "PDF खोजें"
-selectAll = "सभी चुनें"
-selectByNumber = "पृष्ठ संख्याओं से चयन करें"
-selectLanguage = "भाषा चुनें"
-toggleAnnotations = "एनोटेशन दृश्यता टॉगल करें"
-toggleAttachments = "संलग्नक दिखाएं/छिपाएं"
-toggleBookmarks = "बुकमार्क्स टॉगल करें"
-toggleComments = "टिप्पणियाँ"
-toggleLayers = "परतें टॉगल करें"
-toggleSidebar = "साइडबार टॉगल करें"
-toggleTheme = "थीम टॉगल करें"
-
 [rotate]
 rotateLeft = "घड़ी की विपरीत दिशा में घुमाएँ"
 rotateRight = "घड़ी की दिशा में घुमाएँ"
@@ -6766,8 +6821,14 @@ hideUnavailableConversions = "अनुपलब्ध कन्वर्ज़�
 hideUnavailableConversionsDescription = "कन्वर्ट टूल में अक्षम कन्वर्ज़न विकल्पों को ग्रेआउट दिखाने के बजाय हटा दें।"
 hideUnavailableTools = "अनुपलब्ध टूल छिपाएं"
 hideUnavailableToolsDescription = "आपके सर्वर द्वारा अक्षम टूल्स को ग्रेआउट दिखाने के बजाय हटा दें।"
+language = "Language"
+languageDescription = "Choose the display language"
 logout = "लॉग आउट"
 setAsDefault = "डिफ़ॉल्ट बनाएं"
+theme = "Theme"
+themeDark = "Dark"
+themeDescription = "Switch between light and dark mode"
+themeLight = "Light"
 title = "सामान्य"
 user = "उपयोगकर्ता"
 
@@ -6810,6 +6871,20 @@ title = "संस्करण जानकारी"
 auto = "स्वतः"
 fitPage = "पृष्ठ के अनुसार फिट"
 fitWidth = "चौड़ाई के अनुसार फिट"
+
+[settings.help]
+label = "Tours"
+title = "Help"
+
+[settings.help.adminTour]
+description = "Explore team management, system settings, and enterprise features."
+start = "Start"
+title = "Admin Tour"
+
+[settings.help.toolsTour]
+description = "Walk through uploading files, picking a tool, and reviewing results."
+start = "Start"
+title = "Tools Tour"
 
 [settings.hotkeys]
 capturing = "कुंजियाँ दबाएँ… (रद्द करने के लिए Esc)"
@@ -7780,6 +7855,8 @@ settings = "सेटिंग्स"
 [tool]
 endpointUnavailable = "यह टूल आपके सर्वर पर उपलब्ध नहीं है।"
 endpointUnavailableClickable = "इस मोड में उपलब्ध नहीं है। साइन इन करने के लिए क्लिक करें।"
+filesLoading = "Files are still loading, please wait."
+filesLoadingProgress = "{{loaded}} / {{total}} files loading..."
 invalidParams = "आवश्यक सेटिंग्स भरें।"
 noFiles = "शुरू करने के लिए एक फ़ाइल जोड़ें।"
 scopeFiles = "फ़ाइलें"
@@ -7789,10 +7866,15 @@ singleFileScope = "केवल इस पर लागू: {{fileName}}"
 viewerMode = "एकाधिक फ़ाइलें चुनने के लिए फ़ाइल संपादक पर स्विच करें।"
 
 [toolPanel]
+allTools = "All tools"
 alpha = "Alpha"
+backToTools = "Back to tools"
+collapse = "Collapse panel"
 comingSoon = "जल्द आ रहा है:"
+expand = "Expand panel"
 placeholder = "शुरू करने के लिए कोई टूल चुनें"
 premiumFeature = "प्रीमियम फीचर:"
+search = "Search tools"
 
 [toolPanel.fullscreen]
 comingSoon = "जल्द आ रहा है:"
@@ -8342,6 +8424,51 @@ bullet2 = "बेहतर परिणामों के लिए पार�
 bullet3 = "हस्ताक्षर क्षेत्र में फिट करने के लिए इमेज का आकार बदला जाएगा"
 description = "पहले से बनाई गई हस्ताक्षर इमेज अपलोड करें। यदि आपके पास स्कैन किया हुआ हस्ताक्षर या कंपनी लोगो है तो उपयुक्त।"
 title = "हस्ताक्षर इमेज अपलोड करें"
+
+[workbenchBar]
+activeFiles = "Active Files"
+annotations = "Annotations"
+applyRedactionsFirst = "Apply redactions first"
+closeAll = "Close All Files"
+closePdf = "Close PDF"
+closeSelected = "Close Selected Files"
+deleteSelected = "Delete Selected Pages"
+deselectAll = "Deselect All"
+downloadAll = "Download All"
+downloadSelected = "Download Selected Files"
+draw = "Draw"
+exitRedaction = "Exit Redaction Mode"
+exportAll = "Export PDF"
+exportSelected = "Export Selected Pages"
+formFill = "Fill Form"
+language = "Language"
+multiTool = "Multi-Tool"
+panMode = "Pan Mode"
+print = "Print PDF"
+readAloud = "Read Aloud"
+readAloudLanguage = "Language"
+readAloudSpeed = "Speed"
+redact = "Redact"
+rotateLeft = "Rotate Left"
+rotateRight = "Rotate Right"
+ruler = "Ruler / Measure"
+save = "Save"
+saveAll = "Save All"
+saveAs = "Save As"
+saveChanges = "Save Changes"
+search = "Search PDF"
+selectAll = "Select All"
+selectByNumber = "Select by Page Numbers"
+selectLanguage = "Select language"
+share = "Share"
+toggleAnnotations = "Toggle Annotations Visibility"
+toggleAttachments = "Toggle Attachments"
+toggleBookmarks = "Toggle Bookmarks"
+toggleComments = "Comments"
+toggleLayers = "Toggle Layers"
+toggleSidebar = "Toggle Sidebar"
+toggleTheme = "Toggle Theme"
+viewer = "Viewer"
 
 [workspace]
 title = "वर्कस्पेस"

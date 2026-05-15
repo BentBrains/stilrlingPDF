@@ -1806,7 +1806,11 @@ title = "Έξυπνη μετονομασία"
 [automate]
 copyToSaved = "Αντιγραφή στα Αποθηκευμένα"
 desc = "Δημιουργήστε ροές εργασίας πολλών βημάτων συνδέοντας ενέργειες PDF. Ιδανικό για επαναλαμβανόμενες εργασίες."
+export = "Export"
 exportForFolderScanning = "Εξαγωγή για σάρωση φακέλων"
+import = "Import"
+importPartialSuccess = "Imported with {{count}} unmapped operation(s): {{ops}}"
+importSuccess = "Imported automation: {{name}}"
 invalidStep = "Μη έγκυρο βήμα"
 reviewTitle = "Αποτελέσματα αυτοματοποίησης"
 title = "Αυτοματοποίηση"
@@ -1822,6 +1826,7 @@ title = "Ρύθμιση {{toolName}}"
 [automate.creation]
 createTitle = "Δημιουργία αυτοματοποίησης"
 editTitle = "Επεξεργασία αυτοματοποίησης"
+export = "Export"
 exportForFolderScanning = "Εξαγωγή για σάρωση φακέλων"
 intro = "Οι αυτοματισμοί εκτελούν εργαλεία διαδοχικά. Για να ξεκινήσετε, προσθέστε εργαλεία με τη σειρά που θέλετε να εκτελεστούν."
 save = "Αποθήκευση αυτοματοποίησης"
@@ -1852,8 +1857,27 @@ confirm = "Επιστροφή"
 message = "Έχετε μη αποθηκευμένες αλλαγές. Είστε βέβαιοι ότι θέλετε να επιστρέψετε; Όλες οι αλλαγές θα χαθούν."
 title = "Μη αποθηκευμένες αλλαγές"
 
+[automate.entryMenu]
+label = "Open menu for {{title}}"
+
 [automate.files]
 placeholder = "Επιλέξτε αρχεία για επεξεργασία με αυτήν την αυτοματοποίηση"
+
+[automate.importModal]
+cancel = "Cancel"
+confirm = "Import"
+detectedAutomation = "Automate JSON"
+detectedFolderScan = "Folder Scanning JSON"
+dropHint = "Drop JSON here or click to choose a file"
+dropSubhint = "Both Automate and Folder Scanning configs are accepted"
+dropzoneAriaLabel = "Drop an automation JSON file here"
+intro = "Drop a JSON file or paste its contents below. The format (Automate or Folder Scanning) is detected automatically."
+opCount = "{{count}} operation(s)"
+parseError = "Could not parse: {{message}}"
+pasteLabel = "Or paste JSON"
+pastePlaceholder = "Paste your automation JSON here…"
+title = "Import automation"
+unresolved = "Unmapped: {{ops}}"
 
 [automate.run]
 title = "Εκτέλεση αυτοματοποίησης"
@@ -2670,6 +2694,10 @@ executing_tool_step = "Εκτέλεση του {{tool}} (βήμα {{step}} απ�
 extracting_content = "Εξαγωγή περιεχομένου από τα έγγραφά σας..."
 processing = "Επεξεργασία του εξαγόμενου περιεχομένου..."
 thinking = "Σκέφτεται..."
+whole_doc_compression_round = "Consolidating notes..."
+whole_doc_read_done = "Finished reading the document..."
+whole_doc_read_started = "Reading the document..."
+whole_doc_slice_done = "Reading the document... ({{percent}}% complete)"
 
 [chat.toolsUsed]
 summary = "Εκτελέστηκαν {{count}} εργαλεία"
@@ -2712,6 +2740,7 @@ used = "χρησιμοποιημένα"
 [compare]
 addFilesHint = "Προσθέστε PDF στο βήμα Αρχεία για να ενεργοποιηθεί η επιλογή."
 clearSelected = "Καθαρισμός επιλεγμένων"
+clearSlot = "Remove file"
 cta = "Σύγκριση"
 header = "Σύγκριση PDF"
 loading = "Γίνεται σύγκριση..."
@@ -2764,6 +2793,7 @@ title = "Αυτά τα PDF φαίνονται πολύ διαφορετικά"
 [compare.edited]
 label = "Τροποποιημένο PDF"
 placeholder = "Select the edited PDF"
+selectBaseFirst = "Select original PDF first"
 
 [compare.error]
 filesMissing = "Δεν ήταν δυνατός ο εντοπισμός των επιλεγμένων αρχείων. Παρακαλώ επιλέξτε τα ξανά."
@@ -2846,6 +2876,7 @@ pageLabel = "Σελίδα"
 confirm = "Ανταλλαγή και επανεκτέλεση"
 confirmBody = "Αυτό θα εκτελέσει ξανά το εργαλείο. Είστε βέβαιοι ότι θέλετε να ανταλλάξετε τη σειρά Αρχικό και Τροποποιημένο;"
 confirmTitle = "Επανεκτέλεση σύγκρισης;"
+label = "Swap"
 
 [compare.toasts]
 unlinkedBody = "Συμβουλή: Arrow Up/Down κάνει κύλιση και στα δύο παράθυρα· η μετατόπιση κινεί μόνο το ενεργό παράθυρο."
@@ -3476,6 +3507,8 @@ unlockAll = "Χρήση για όλα ({{count}})"
 unlockAllPartialFail = "Λάθος κωδικός για: {{names}}"
 unlockAllSuccess = "Ξεκλειδώθηκαν {{count}} αρχεία."
 unlockPrompt = "Ξεκλειδώστε το PDF για να συνεχίσετε"
+viewerLocked = "This PDF is password-protected"
+viewerUnlock = "Unlock"
 
 [encryptedPdfUnlock.password]
 label = "Κωδικός PDF"
@@ -3583,6 +3616,9 @@ or = "ή"
 
 [fileEditor]
 addFiles = "Προσθήκη αρχείων"
+pageCount = "{{count}} pages"
+pageCount_one = "{{count}} page"
+pageCount_other = "{{count}} pages"
 
 [fileManager]
 active = "Ενεργό"
@@ -3591,6 +3627,7 @@ changesNotUploaded = "Οι αλλαγές δεν μεταφορτώθηκαν"
 clearAll = "Καθαρισμός όλων"
 clearSelection = "Καθαρισμός επιλογής"
 clickToUpload = "Κάντε κλικ για μεταφόρτωση αρχείων"
+closeAllFiles = "Close all files"
 closeFile = "Κλείσιμο αρχείου"
 cloudFile = "Αρχείο στο cloud"
 copyCreated = "Το αντίγραφο αποθηκεύτηκε σε αυτήν τη συσκευή."
@@ -3665,6 +3702,7 @@ selectAll = "Επιλογή όλων"
 selectedCount = "{{count}} επιλεγμένα"
 selectedFiles = "Επιλεγμένα αρχεία"
 share = "Κοινή χρήση"
+shared = "Shared"
 sharedByYou = "Κοινοποιήθηκε από εσάς"
 sharedEditNoticeBody = "Δεν έχετε δικαιώματα επεξεργασίας για την έκδοση διακομιστή αυτού του αρχείου. Τυχόν επεξεργασίες θα αποθηκευτούν ως τοπικό αντίγραφο."
 sharedEditNoticeConfirm = "Το κατάλαβα"
@@ -3704,6 +3742,41 @@ size = "Μέγεθος αρχείου"
 title = "Αρχεία"
 upload = "Μεταφόρτωση"
 uploadFiles = "Μεταφόρτωση αρχείων"
+
+[fileSelectorPicker]
+empty = "No files available"
+placeholder = "Select file"
+search = "Filter files…"
+tabListLabel = "Saved files, workbench, upload"
+upload = "Upload from computer"
+
+[fileSelectorPicker.sort]
+dateAsc = "Oldest first"
+dateDesc = "Newest first"
+dateLabel = "Latest"
+nameAsc = "A to Z"
+nameDesc = "Z to A"
+nameLabel = "A–Z"
+
+[fileSelectorPicker.tabs]
+saved = "Saved files"
+upload = "Upload"
+workbench = "Workbench"
+
+[fileSidebar]
+addFiles = "Add files"
+collapse = "Collapse sidebar"
+dropHint = "Open files to get started"
+expand = "Expand sidebar"
+files = "Files"
+googleDrive = "Google Drive"
+googleDriveDisabled = "Google Drive is not configured"
+noFiles = "No files yet"
+openFileManager = "Open file manager"
+openFromComputer = "Open from computer"
+openSettings = "Open settings"
+search = "Search"
+searchPlaceholder = "Search files..."
 
 [fileToPDF]
 credit = "Αυτή η υπηρεσία χρησιμοποιεί LibreOffice και Unoconv για μετατροπή αρχείων."
@@ -4202,6 +4275,11 @@ title = "Επικάλυψη PDF"
 desc = "Συγχώνευση πολλαπλών σελίδων ενός εγγράφου PDF σε μία σελίδα"
 tags = "διάταξη,τακτοποίηση,συνδυασμός"
 title = "Διάταξη πολλαπλών σελίδων"
+
+[home.pdfCommentAgent]
+desc = "Ask AI to annotate a PDF with sticky-note comments based on your prompt"
+tags = "AI,agent,comment,annotate,sticky note,review,feedback,notes"
+title = "Add AI comments"
 
 [home.pdfOrganiser]
 desc = "Αφαίρεση/Αναδιάταξη σελίδων σε οποιαδήποτε σειρά"
@@ -4903,7 +4981,6 @@ fileUpload = "Χρησιμοποιήστε το κουμπί <strong>Αρχεί�
 leftPanel = "Το αριστερό πάνελ <strong>Εργαλεία</strong> περιλαμβάνει όλα όσα μπορείτε να κάνετε. Περιηγηθείτε στις κατηγορίες ή αναζητήστε για να βρείτε γρήγορα ένα εργαλείο."
 pageEditorView = "Μεταβείτε στο Page Editor για αναδιάταξη, περιστροφή ή διαγραφή σελίδων."
 quickAccess = "Ξεκινήστε από τη γραμμή <strong>Γρήγορης πρόσβασης</strong> για να μεταπηδάτε μεταξύ Reader, Automate, των αρχείων σας και όλων των ξεναγήσεων."
-rightRail = "Η <strong>Δεξιά γραμμή</strong> περιέχει γρήγορες ενέργειες για επιλογή αρχείων, αλλαγή θέματος ή γλώσσας και λήψη αποτελεσμάτων."
 topBar = "Η επάνω γραμμή σάς επιτρέπει να εναλλάσσεστε μεταξύ <strong>Viewer</strong>, <strong>Page Editor</strong> και <strong>Active Files</strong>."
 wrapUp = "Αυτά είναι τα νέα στο V2. Ανοίξτε το μενού <strong>Ξεναγήσεις</strong> οποιαδήποτε στιγμή για να επαναλάβετε αυτήν, τη ξενάγηση Εργαλείων ή του Διαχειριστή."
 
@@ -5278,6 +5355,24 @@ selectMonthly = "Επιλογή μηνιαίου"
 selectYearly = "Επιλογή ετήσιου"
 title = "Επιλέξτε περίοδο χρέωσης"
 totalForSeats = "Σύνολο ({{count}} θέσεις)"
+
+[pdfCommentAgent]
+submit = "Generate comments"
+
+[pdfCommentAgent.error]
+emptyPrompt = "Please describe what the AI should comment on"
+failed = "Failed to generate comments"
+tooLong = "Prompt is too long (maximum {{max}} characters)"
+
+[pdfCommentAgent.prompt]
+label = "What should the AI comment on?"
+placeholder = "e.g. Flag any ambiguous dates and suggest clarifications"
+
+[pdfCommentAgent.results]
+title = "Commented PDF"
+
+[pdfCommentAgent.settings]
+title = "Comment instructions"
 
 [pdfOrganiser]
 header = "Οργάνωση σελίδων PDF"
@@ -6486,46 +6581,6 @@ title = "Υψηλή αντίθεση"
 text = "Αντιστρέψτε πλήρως όλα τα χρώματα στο PDF, δημιουργώντας ένα αποτέλεσμα παρόμοιο με αρνητικό. Χρήσιμο για δημιουργία εκδόσεων σκοτεινού θέματος ή μείωση κόπωσης ματιών σε χαμηλό φωτισμό."
 title = "Αντιστροφή όλων των χρωμάτων"
 
-[rightRail]
-annotations = "Σχολιασμοί"
-applyRedactionsFirst = "Εφαρμόστε πρώτα τις αποκρύψεις"
-closePdf = "Κλείσιμο PDF"
-closeSelected = "Κλείσιμο επιλεγμένων αρχείων"
-deleteSelected = "Διαγραφή επιλεγμένων σελίδων"
-deselectAll = "Αποεπιλογή όλων"
-downloadAll = "Λήψη όλων"
-downloadSelected = "Λήψη επιλεγμένων αρχείων"
-draw = "Σχεδίαση"
-exitRedaction = "Έξοδος από λειτουργία απόκρυψης"
-exportAll = "Εξαγωγή PDF"
-exportSelected = "Εξαγωγή επιλεγμένων σελίδων"
-formFill = "Συμπλήρωση φόρμας"
-language = "Γλώσσα"
-panMode = "Λειτουργία μετακίνησης"
-print = "Εκτύπωση PDF"
-readAloud = "Ανάγνωση φωναχτά"
-readAloudLanguage = "Γλώσσα"
-readAloudSpeed = "Ταχύτητα"
-redact = "Απόκρυψη"
-rotateLeft = "Περιστροφή αριστερά"
-rotateRight = "Περιστροφή δεξιά"
-ruler = "Χάρακας / Μέτρηση"
-save = "Αποθήκευση"
-saveAll = "Αποθήκευση όλων"
-saveAs = "Αποθήκευση ως"
-saveChanges = "Αποθήκευση αλλαγών"
-search = "Αναζήτηση PDF"
-selectAll = "Επιλογή όλων"
-selectByNumber = "Επιλογή με αριθμούς σελίδων"
-selectLanguage = "Επιλέξτε γλώσσα"
-toggleAnnotations = "Εναλλαγή ορατότητας σχολιασμών"
-toggleAttachments = "Εναλλαγή συνημμένων"
-toggleBookmarks = "Εναλλαγή σελιδοδεικτών"
-toggleComments = "Σχόλια"
-toggleLayers = "Εναλλαγή επιπέδων"
-toggleSidebar = "Εναλλαγή πλευρικής γραμμής"
-toggleTheme = "Εναλλαγή θέματος"
-
 [rotate]
 rotateLeft = "Περιστροφή αριστερόστροφα"
 rotateRight = "Περιστροφή δεξιόστροφα"
@@ -6766,8 +6821,14 @@ hideUnavailableConversions = "Απόκρυψη μη διαθέσιμων μετ�
 hideUnavailableConversionsDescription = "Κατάργηση απενεργοποιημένων επιλογών μετατροπής στο εργαλείο Convert αντί να εμφανίζονται ξεθωριασμένες."
 hideUnavailableTools = "Απόκρυψη μη διαθέσιμων εργαλείων"
 hideUnavailableToolsDescription = "Κατάργηση εργαλείων που έχουν απενεργοποιηθεί από τον διακομιστή αντί να εμφανίζονται ξεθωριασμένα."
+language = "Language"
+languageDescription = "Choose the display language"
 logout = "Αποσύνδεση"
 setAsDefault = "Ορισμός ως προεπιλογή"
+theme = "Theme"
+themeDark = "Dark"
+themeDescription = "Switch between light and dark mode"
+themeLight = "Light"
 title = "Γενικά"
 user = "Χρήστης"
 
@@ -6810,6 +6871,20 @@ title = "Πληροφορίες έκδοσης"
 auto = "Αυτόματο"
 fitPage = "Προσαρμογή στη σελίδα"
 fitWidth = "Προσαρμογή στο πλάτος"
+
+[settings.help]
+label = "Tours"
+title = "Help"
+
+[settings.help.adminTour]
+description = "Explore team management, system settings, and enterprise features."
+start = "Start"
+title = "Admin Tour"
+
+[settings.help.toolsTour]
+description = "Walk through uploading files, picking a tool, and reviewing results."
+start = "Start"
+title = "Tools Tour"
 
 [settings.hotkeys]
 capturing = "Πατήστε πλήκτρα… (Esc για ακύρωση)"
@@ -7780,6 +7855,8 @@ settings = "Ρυθμίσεις"
 [tool]
 endpointUnavailable = "Αυτό το εργαλείο δεν είναι διαθέσιμο στον διακομιστή σας."
 endpointUnavailableClickable = "Μη διαθέσιμο σε αυτήν τη λειτουργία. Κάντε κλικ για να συνδεθείτε."
+filesLoading = "Files are still loading, please wait."
+filesLoadingProgress = "{{loaded}} / {{total}} files loading..."
 invalidParams = "Συμπληρώστε τις απαιτούμενες ρυθμίσεις."
 noFiles = "Προσθέστε ένα αρχείο για να ξεκινήσετε."
 scopeFiles = "αρχεία"
@@ -7789,10 +7866,15 @@ singleFileScope = "Εφαρμογή μόνο σε: {{fileName}}"
 viewerMode = "Μεταβείτε στον επεξεργαστή αρχείων για να επιλέξετε πολλά αρχεία."
 
 [toolPanel]
+allTools = "All tools"
 alpha = "Άλφα"
+backToTools = "Back to tools"
+collapse = "Collapse panel"
 comingSoon = "Σύντομα διαθέσιμο:"
+expand = "Expand panel"
 placeholder = "Επιλέξτε ένα εργαλείο για να ξεκινήσετε"
 premiumFeature = "Premium λειτουργία:"
+search = "Search tools"
 
 [toolPanel.fullscreen]
 comingSoon = "Σύντομα διαθέσιμο:"
@@ -8342,6 +8424,51 @@ bullet2 = "Συνιστώνται διαφανή φόντα για καλύτε�
 bullet3 = "Η εικόνα θα αλλάξει μέγεθος ώστε να ταιριάζει στην περιοχή υπογραφής"
 description = "Μεταφορτώστε μια προδημιουργημένη εικόνα υπογραφής. Ιδανική αν έχετε σαρωμένη υπογραφή ή εταιρικό λογότυπο."
 title = "Μεταφόρτωση εικόνας υπογραφής"
+
+[workbenchBar]
+activeFiles = "Active Files"
+annotations = "Annotations"
+applyRedactionsFirst = "Apply redactions first"
+closeAll = "Close All Files"
+closePdf = "Close PDF"
+closeSelected = "Close Selected Files"
+deleteSelected = "Delete Selected Pages"
+deselectAll = "Deselect All"
+downloadAll = "Download All"
+downloadSelected = "Download Selected Files"
+draw = "Draw"
+exitRedaction = "Exit Redaction Mode"
+exportAll = "Export PDF"
+exportSelected = "Export Selected Pages"
+formFill = "Fill Form"
+language = "Language"
+multiTool = "Multi-Tool"
+panMode = "Pan Mode"
+print = "Print PDF"
+readAloud = "Read Aloud"
+readAloudLanguage = "Language"
+readAloudSpeed = "Speed"
+redact = "Redact"
+rotateLeft = "Rotate Left"
+rotateRight = "Rotate Right"
+ruler = "Ruler / Measure"
+save = "Save"
+saveAll = "Save All"
+saveAs = "Save As"
+saveChanges = "Save Changes"
+search = "Search PDF"
+selectAll = "Select All"
+selectByNumber = "Select by Page Numbers"
+selectLanguage = "Select language"
+share = "Share"
+toggleAnnotations = "Toggle Annotations Visibility"
+toggleAttachments = "Toggle Attachments"
+toggleBookmarks = "Toggle Bookmarks"
+toggleComments = "Comments"
+toggleLayers = "Toggle Layers"
+toggleSidebar = "Toggle Sidebar"
+toggleTheme = "Toggle Theme"
+viewer = "Viewer"
 
 [workspace]
 title = "Χώρος εργασίας"

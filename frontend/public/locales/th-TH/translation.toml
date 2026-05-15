@@ -1806,7 +1806,11 @@ title = "การตั้งชื่ออัจฉริยะ"
 [automate]
 copyToSaved = "คัดลอกไปยังที่บันทึกไว้"
 desc = "สร้างเวิร์กโฟลว์หลายขั้นตอนโดยการเชื่อมการทำงานของ PDF เข้าด้วยกัน เหมาะสำหรับงานที่ทำซ้ำ"
+export = "Export"
 exportForFolderScanning = "ส่งออกสำหรับการสแกนโฟลเดอร์"
+import = "Import"
+importPartialSuccess = "Imported with {{count}} unmapped operation(s): {{ops}}"
+importSuccess = "Imported automation: {{name}}"
 invalidStep = "ขั้นตอนไม่ถูกต้อง"
 reviewTitle = "ผลลัพธ์ของระบบอัตโนมัติ"
 title = "ทำงานอัตโนมัติ"
@@ -1822,6 +1826,7 @@ title = "กำหนดค่า {{toolName}}"
 [automate.creation]
 createTitle = "สร้างระบบอัตโนมัติ"
 editTitle = "แก้ไขระบบอัตโนมัติ"
+export = "Export"
 exportForFolderScanning = "ส่งออกสำหรับการสแกนโฟลเดอร์"
 intro = "ระบบอัตโนมัติจะเรียกใช้เครื่องมือตามลำดับ เริ่มต้นโดยเพิ่มเครื่องมือในลำดับที่คุณต้องการให้ทำงาน"
 save = "บันทึกระบบอัตโนมัติ"
@@ -1852,8 +1857,27 @@ confirm = "กลับไป"
 message = "คุณมีการเปลี่ยนแปลงที่ยังไม่บันทึก คุณแน่ใจหรือไม่ว่าต้องการกลับไป การเปลี่ยนแปลงทั้งหมดจะหายไป"
 title = "การเปลี่ยนแปลงที่ยังไม่บันทึก"
 
+[automate.entryMenu]
+label = "Open menu for {{title}}"
+
 [automate.files]
 placeholder = "เลือกไฟล์ที่จะประมวลผลด้วยระบบอัตโนมัตินี้"
+
+[automate.importModal]
+cancel = "Cancel"
+confirm = "Import"
+detectedAutomation = "Automate JSON"
+detectedFolderScan = "Folder Scanning JSON"
+dropHint = "Drop JSON here or click to choose a file"
+dropSubhint = "Both Automate and Folder Scanning configs are accepted"
+dropzoneAriaLabel = "Drop an automation JSON file here"
+intro = "Drop a JSON file or paste its contents below. The format (Automate or Folder Scanning) is detected automatically."
+opCount = "{{count}} operation(s)"
+parseError = "Could not parse: {{message}}"
+pasteLabel = "Or paste JSON"
+pastePlaceholder = "Paste your automation JSON here…"
+title = "Import automation"
+unresolved = "Unmapped: {{ops}}"
 
 [automate.run]
 title = "เรียกใช้ระบบอัตโนมัติ"
@@ -2670,6 +2694,10 @@ executing_tool_step = "กำลังเรียกใช้ {{tool}} (ขั�
 extracting_content = "กำลังแยกเนื้อหาจากเอกสารของคุณ..."
 processing = "กำลังประมวลผลเนื้อหาที่ดึงออกมา..."
 thinking = "กำลังคิด..."
+whole_doc_compression_round = "Consolidating notes..."
+whole_doc_read_done = "Finished reading the document..."
+whole_doc_read_started = "Reading the document..."
+whole_doc_slice_done = "Reading the document... ({{percent}}% complete)"
 
 [chat.toolsUsed]
 summary = "เรียกใช้เครื่องมือ {{count}} รายการ"
@@ -2712,6 +2740,7 @@ used = "ใช้ไป"
 [compare]
 addFilesHint = "เพิ่ม PDF ในขั้นตอนไฟล์เพื่อเปิดใช้งานการเลือก"
 clearSelected = "ล้างที่เลือก"
+clearSlot = "Remove file"
 cta = "เปรียบเทียบ"
 header = "เปรียบเทียบ PDF"
 loading = "กำลังเปรียบเทียบ..."
@@ -2764,6 +2793,7 @@ title = "PDF เหล่านี้ดูแตกต่างกันมา�
 [compare.edited]
 label = "PDF ที่แก้ไข"
 placeholder = "Select the edited PDF"
+selectBaseFirst = "Select original PDF first"
 
 [compare.error]
 filesMissing = "ไม่พบไฟล์ที่เลือก โปรดเลือกใหม่"
@@ -2846,6 +2876,7 @@ pageLabel = "หน้า"
 confirm = "สลับและรันใหม่"
 confirmBody = "เครื่องมือนี้จะถูกรันใหม่ คุณแน่ใจหรือไม่ว่าต้องการสลับลำดับของต้นฉบับและฉบับแก้ไข?"
 confirmTitle = "เรียกใช้การเปรียบเทียบอีกครั้งหรือไม่?"
+label = "Swap"
 
 [compare.toasts]
 unlinkedBody = "เคล็ดลับ: ลูกศร ขึ้น/ลง เลื่อนทั้งสองช่อง; การแพนจะขยับเฉพาะช่องที่ใช้งานอยู่"
@@ -3476,6 +3507,8 @@ unlockAll = "ใช้กับทั้งหมด ({{count}})"
 unlockAllPartialFail = "รหัสผ่านไม่ถูกต้องสำหรับ: {{names}}"
 unlockAllSuccess = "ปลดล็อกไฟล์ {{count}} ไฟล์แล้ว"
 unlockPrompt = "ปลดล็อก PDF เพื่อดำเนินการต่อ"
+viewerLocked = "This PDF is password-protected"
+viewerUnlock = "Unlock"
 
 [encryptedPdfUnlock.password]
 label = "รหัสผ่าน PDF"
@@ -3583,6 +3616,9 @@ or = "หรือ"
 
 [fileEditor]
 addFiles = "เพิ่มไฟล์"
+pageCount = "{{count}} pages"
+pageCount_one = "{{count}} page"
+pageCount_other = "{{count}} pages"
 
 [fileManager]
 active = "ใช้งานอยู่"
@@ -3591,6 +3627,7 @@ changesNotUploaded = "ยังไม่ได้อัปโหลดการ�
 clearAll = "ล้างทั้งหมด"
 clearSelection = "ล้างการเลือก"
 clickToUpload = "คลิกเพื่ออัปโหลดไฟล์"
+closeAllFiles = "Close all files"
 closeFile = "ปิดไฟล์"
 cloudFile = "ไฟล์คลาวด์"
 copyCreated = "บันทึกสำเนาลงในอุปกรณ์นี้แล้ว"
@@ -3665,6 +3702,7 @@ selectAll = "เลือกทั้งหมด"
 selectedCount = "เลือกแล้ว {{count}} รายการ"
 selectedFiles = "ไฟล์ที่เลือก"
 share = "แชร์"
+shared = "Shared"
 sharedByYou = "คุณเป็นผู้แชร์"
 sharedEditNoticeBody = "คุณไม่มีสิทธิ์แก้ไขเวอร์ชันบนเซิร์ฟเวอร์ของไฟล์นี้ การแก้ไขใดๆ ที่คุณทำจะถูกบันทึกเป็นสำเนาภายในเครื่อง"
 sharedEditNoticeConfirm = "รับทราบ"
@@ -3704,6 +3742,41 @@ size = "ขนาดไฟล์"
 title = "ไฟล์"
 upload = "อัปโหลด"
 uploadFiles = "อัปโหลดไฟล์"
+
+[fileSelectorPicker]
+empty = "No files available"
+placeholder = "Select file"
+search = "Filter files…"
+tabListLabel = "Saved files, workbench, upload"
+upload = "Upload from computer"
+
+[fileSelectorPicker.sort]
+dateAsc = "Oldest first"
+dateDesc = "Newest first"
+dateLabel = "Latest"
+nameAsc = "A to Z"
+nameDesc = "Z to A"
+nameLabel = "A–Z"
+
+[fileSelectorPicker.tabs]
+saved = "Saved files"
+upload = "Upload"
+workbench = "Workbench"
+
+[fileSidebar]
+addFiles = "Add files"
+collapse = "Collapse sidebar"
+dropHint = "Open files to get started"
+expand = "Expand sidebar"
+files = "Files"
+googleDrive = "Google Drive"
+googleDriveDisabled = "Google Drive is not configured"
+noFiles = "No files yet"
+openFileManager = "Open file manager"
+openFromComputer = "Open from computer"
+openSettings = "Open settings"
+search = "Search"
+searchPlaceholder = "Search files..."
 
 [fileToPDF]
 credit = "บริการนี้ใช้ LibreOffice และ Unoconv สำหรับการแปลงไฟล์"
@@ -4202,6 +4275,11 @@ title = "ซ้อนทับ PDF"
 desc = "รวมหน้าหลายหน้าของเอกสาร PDF เข้าด้วยกันในหน้าเดียว"
 tags = "เลย์เอาต์,จัดเรียง,รวม"
 title = "เลย์เอาต์หลายหน้า"
+
+[home.pdfCommentAgent]
+desc = "Ask AI to annotate a PDF with sticky-note comments based on your prompt"
+tags = "AI,agent,comment,annotate,sticky note,review,feedback,notes"
+title = "Add AI comments"
 
 [home.pdfOrganiser]
 desc = "ลบ/จัดเรียงหน้าต่างๆ ในลำดับที่ต้องการ"
@@ -4903,7 +4981,6 @@ fileUpload = "ใช้ปุ่ม <strong>Files</strong> เพื่ออั
 leftPanel = "แผง <strong>Tools</strong> ทางซ้ายแสดงทุกสิ่งที่คุณทำได้ เรียกดูหมวดหมู่หรือค้นหาเพื่อหาเครื่องมืออย่างรวดเร็ว"
 pageEditorView = "สลับไปที่ Page Editor เพื่อจัดเรียง หมุน หรือ ลบหน้า"
 quickAccess = "เริ่มที่ราง <strong>Quick Access</strong> เพื่อสลับระหว่าง Reader, Automate, ไฟล์ของคุณ และทุกทัวร์"
-rightRail = "ส่วน <strong>Right Rail</strong> มีการกระทำด่วนสำหรับเลือกไฟล์ เปลี่ยนธีมหรือภาษา และดาวน์โหลดผลลัพธ์"
 topBar = "แถบด้านบนช่วยให้คุณสลับระหว่าง <strong>Viewer</strong>, <strong>Page Editor</strong> และ <strong>Active Files</strong>"
 wrapUp = "นี่คือสิ่งใหม่ใน V2 เปิดเมนู <strong>Tours</strong> ได้ทุกเวลาเพื่อดูสิ่งนี้อีกครั้ง ทัวร์ Tools หรือทัวร์ Admin"
 
@@ -5278,6 +5355,24 @@ selectMonthly = "เลือกแบบรายเดือน"
 selectYearly = "เลือกแบบรายปี"
 title = "เลือกรอบบิล"
 totalForSeats = "รวม ({{count}} ที่นั่ง)"
+
+[pdfCommentAgent]
+submit = "Generate comments"
+
+[pdfCommentAgent.error]
+emptyPrompt = "Please describe what the AI should comment on"
+failed = "Failed to generate comments"
+tooLong = "Prompt is too long (maximum {{max}} characters)"
+
+[pdfCommentAgent.prompt]
+label = "What should the AI comment on?"
+placeholder = "e.g. Flag any ambiguous dates and suggest clarifications"
+
+[pdfCommentAgent.results]
+title = "Commented PDF"
+
+[pdfCommentAgent.settings]
+title = "Comment instructions"
 
 [pdfOrganiser]
 header = "ตัวจัดระเบียบหน้า PDF"
@@ -6486,46 +6581,6 @@ title = "คอนทราสต์สูง"
 text = "กลับสีทั้งหมดใน PDF ให้กลายเป็นภาพเชิงลบ มีประโยชน์สำหรับสร้างเวอร์ชันโหมดมืดของเอกสารหรือช่วยลดอาการล้าตาในที่แสงน้อย"
 title = "กลับสีทั้งหมด"
 
-[rightRail]
-annotations = "คำอธิบายประกอบ"
-applyRedactionsFirst = "ใช้การปกปิดก่อน"
-closePdf = "ปิด PDF"
-closeSelected = "ปิดไฟล์ที่เลือก"
-deleteSelected = "ลบหน้าที่เลือก"
-deselectAll = "ยกเลิกการเลือกทั้งหมด"
-downloadAll = "ดาวน์โหลดทั้งหมด"
-downloadSelected = "ดาวน์โหลดไฟล์ที่เลือก"
-draw = "วาด"
-exitRedaction = "ออกจากโหมดการปกปิด"
-exportAll = "ส่งออก PDF"
-exportSelected = "ส่งออกหน้าที่เลือก"
-formFill = "กรอกแบบฟอร์ม"
-language = "ภาษา"
-panMode = "โหมดเลื่อนดู"
-print = "พิมพ์ PDF"
-readAloud = "อ่านออกเสียง"
-readAloudLanguage = "ภาษา"
-readAloudSpeed = "ความเร็ว"
-redact = "ปกปิด"
-rotateLeft = "หมุนซ้าย"
-rotateRight = "หมุนขวา"
-ruler = "ไม้บรรทัด / วัด"
-save = "บันทึก"
-saveAll = "บันทึกทั้งหมด"
-saveAs = "บันทึกเป็น"
-saveChanges = "บันทึกการเปลี่ยนแปลง"
-search = "ค้นหาใน PDF"
-selectAll = "เลือกทั้งหมด"
-selectByNumber = "เลือกตามหมายเลขหน้า"
-selectLanguage = "เลือกภาษา"
-toggleAnnotations = "สลับการแสดงคำอธิบายประกอบ"
-toggleAttachments = "สลับไฟล์แนบ"
-toggleBookmarks = "สลับที่คั่นหน้า"
-toggleComments = "ความคิดเห็น"
-toggleLayers = "สลับเลเยอร์"
-toggleSidebar = "สลับแถบข้าง"
-toggleTheme = "สลับธีม"
-
 [rotate]
 rotateLeft = "หมุนทวนเข็มนาฬิกา"
 rotateRight = "หมุนตามเข็มนาฬิกา"
@@ -6766,8 +6821,14 @@ hideUnavailableConversions = "ซ่อนการแปลงที่ใช�
 hideUnavailableConversionsDescription = "ลบตัวเลือกการแปลงที่ถูกปิดใช้งานในเครื่องมือ Convert แทนการแสดงเป็นจาง"
 hideUnavailableTools = "ซ่อนเครื่องมือที่ใช้ไม่ได้"
 hideUnavailableToolsDescription = "ลบเครื่องมือที่ถูกปิดใช้งานโดยเซิร์ฟเวอร์ของคุณแทนการแสดงเป็นจาง"
+language = "Language"
+languageDescription = "Choose the display language"
 logout = "ออกจากระบบ"
 setAsDefault = "ตั้งเป็นค่าเริ่มต้น"
+theme = "Theme"
+themeDark = "Dark"
+themeDescription = "Switch between light and dark mode"
+themeLight = "Light"
 title = "ทั่วไป"
 user = "ผู้ใช้"
 
@@ -6810,6 +6871,20 @@ title = "ข้อมูลเวอร์ชัน"
 auto = "อัตโนมัติ"
 fitPage = "พอดีหน้า"
 fitWidth = "พอดีกับความกว้าง"
+
+[settings.help]
+label = "Tours"
+title = "Help"
+
+[settings.help.adminTour]
+description = "Explore team management, system settings, and enterprise features."
+start = "Start"
+title = "Admin Tour"
+
+[settings.help.toolsTour]
+description = "Walk through uploading files, picking a tool, and reviewing results."
+start = "Start"
+title = "Tools Tour"
 
 [settings.hotkeys]
 capturing = "กดแป้น… (Esc เพื่อยกเลิก)"
@@ -7780,6 +7855,8 @@ settings = "การตั้งค่า"
 [tool]
 endpointUnavailable = "เครื่องมือนี้ไม่พร้อมใช้งานบนเซิร์ฟเวอร์ของคุณ"
 endpointUnavailableClickable = "ไม่พร้อมใช้งานในโหมดนี้ คลิกเพื่อลงชื่อเข้าใช้"
+filesLoading = "Files are still loading, please wait."
+filesLoadingProgress = "{{loaded}} / {{total}} files loading..."
 invalidParams = "กรอกการตั้งค่าที่จำเป็นให้ครบถ้วน"
 noFiles = "เพิ่มไฟล์เพื่อเริ่มต้น"
 scopeFiles = "ไฟล์"
@@ -7789,10 +7866,15 @@ singleFileScope = "ใช้เฉพาะกับ: {{fileName}}"
 viewerMode = "สลับไปที่ตัวแก้ไขไฟล์เพื่อเลือกหลายไฟล์"
 
 [toolPanel]
+allTools = "All tools"
 alpha = "อัลฟา"
+backToTools = "Back to tools"
+collapse = "Collapse panel"
 comingSoon = "เร็วๆ นี้:"
+expand = "Expand panel"
 placeholder = "เลือกเครื่องมือเพื่อเริ่มต้น"
 premiumFeature = "ฟีเจอร์พรีเมียม:"
+search = "Search tools"
 
 [toolPanel.fullscreen]
 comingSoon = "เร็วๆ นี้:"
@@ -8342,6 +8424,51 @@ bullet2 = "แนะนำให้ใช้ภาพพื้นหลังโ
 bullet3 = "รูปภาพจะถูกปรับขนาดให้พอดีกับพื้นที่ลายเซ็น"
 description = "อัปโหลดรูปภาพลายเซ็นที่สร้างไว้แล้ว เหมาะอย่างยิ่งหากคุณมีลายเซ็นที่สแกนไว้หรือโลโก้บริษัท"
 title = "อัปโหลดรูปภาพลายเซ็น"
+
+[workbenchBar]
+activeFiles = "Active Files"
+annotations = "Annotations"
+applyRedactionsFirst = "Apply redactions first"
+closeAll = "Close All Files"
+closePdf = "Close PDF"
+closeSelected = "Close Selected Files"
+deleteSelected = "Delete Selected Pages"
+deselectAll = "Deselect All"
+downloadAll = "Download All"
+downloadSelected = "Download Selected Files"
+draw = "Draw"
+exitRedaction = "Exit Redaction Mode"
+exportAll = "Export PDF"
+exportSelected = "Export Selected Pages"
+formFill = "Fill Form"
+language = "Language"
+multiTool = "Multi-Tool"
+panMode = "Pan Mode"
+print = "Print PDF"
+readAloud = "Read Aloud"
+readAloudLanguage = "Language"
+readAloudSpeed = "Speed"
+redact = "Redact"
+rotateLeft = "Rotate Left"
+rotateRight = "Rotate Right"
+ruler = "Ruler / Measure"
+save = "Save"
+saveAll = "Save All"
+saveAs = "Save As"
+saveChanges = "Save Changes"
+search = "Search PDF"
+selectAll = "Select All"
+selectByNumber = "Select by Page Numbers"
+selectLanguage = "Select language"
+share = "Share"
+toggleAnnotations = "Toggle Annotations Visibility"
+toggleAttachments = "Toggle Attachments"
+toggleBookmarks = "Toggle Bookmarks"
+toggleComments = "Comments"
+toggleLayers = "Toggle Layers"
+toggleSidebar = "Toggle Sidebar"
+toggleTheme = "Toggle Theme"
+viewer = "Viewer"
 
 [workspace]
 title = "พื้นที่ทำงาน"

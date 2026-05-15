@@ -1806,7 +1806,11 @@ title = "Smart navngivning"
 [automate]
 copyToSaved = "Kopier til Lagrede"
 desc = "Bygg flertrinns arbeidsflyter ved å kjede sammen PDF-handlinger. Ideelt for gjentakende oppgaver."
+export = "Export"
 exportForFolderScanning = "Eksporter for mappeskanning"
+import = "Import"
+importPartialSuccess = "Imported with {{count}} unmapped operation(s): {{ops}}"
+importSuccess = "Imported automation: {{name}}"
 invalidStep = "Ugyldig trinn"
 reviewTitle = "Resultater av automatisering"
 title = "Automatiser"
@@ -1822,6 +1826,7 @@ title = "Konfigurer {{toolName}}"
 [automate.creation]
 createTitle = "Opprett automatisering"
 editTitle = "Rediger automatisering"
+export = "Export"
 exportForFolderScanning = "Eksporter for mappeskanning"
 intro = "Automatiseringer kjører verktøy sekvensielt. For å komme i gang, legg til verktøy i den rekkefølgen du vil at de skal kjøres."
 save = "Lagre automatisering"
@@ -1852,8 +1857,27 @@ confirm = "Gå tilbake"
 message = "Du har ulagrede endringer. Er du sikker på at du vil gå tilbake? Alle endringer vil gå tapt."
 title = "Ulagrede endringer"
 
+[automate.entryMenu]
+label = "Open menu for {{title}}"
+
 [automate.files]
 placeholder = "Velg filer som skal behandles med denne automatiseringen"
+
+[automate.importModal]
+cancel = "Cancel"
+confirm = "Import"
+detectedAutomation = "Automate JSON"
+detectedFolderScan = "Folder Scanning JSON"
+dropHint = "Drop JSON here or click to choose a file"
+dropSubhint = "Both Automate and Folder Scanning configs are accepted"
+dropzoneAriaLabel = "Drop an automation JSON file here"
+intro = "Drop a JSON file or paste its contents below. The format (Automate or Folder Scanning) is detected automatically."
+opCount = "{{count}} operation(s)"
+parseError = "Could not parse: {{message}}"
+pasteLabel = "Or paste JSON"
+pastePlaceholder = "Paste your automation JSON here…"
+title = "Import automation"
+unresolved = "Unmapped: {{ops}}"
 
 [automate.run]
 title = "Kjør automatisering"
@@ -2670,6 +2694,10 @@ executing_tool_step = "Kjører {{tool}} (steg {{step}} av {{total}})..."
 extracting_content = "Henter ut innhold fra dokumentene dine..."
 processing = "Behandler hentet innhold..."
 thinking = "Tenker..."
+whole_doc_compression_round = "Consolidating notes..."
+whole_doc_read_done = "Finished reading the document..."
+whole_doc_read_started = "Reading the document..."
+whole_doc_slice_done = "Reading the document... ({{percent}}% complete)"
 
 [chat.toolsUsed]
 summary = "Kjørte {{count}} verktøy"
@@ -2712,6 +2740,7 @@ used = "brukt"
 [compare]
 addFilesHint = "Legg til PDF-er i Filer-trinnet for å aktivere valg."
 clearSelected = "Tøm valgte"
+clearSlot = "Remove file"
 cta = "Sammenlign"
 header = "Sammenlign PDF-er"
 loading = "Sammenligner..."
@@ -2764,6 +2793,7 @@ title = "Disse PDF-ene ser svært forskjellige ut"
 [compare.edited]
 label = "Redigert PDF"
 placeholder = "Select the edited PDF"
+selectBaseFirst = "Select original PDF first"
 
 [compare.error]
 filesMissing = "Kan ikke finne de valgte filene. Velg dem på nytt."
@@ -2846,6 +2876,7 @@ pageLabel = "Side"
 confirm = "Bytt og kjør på nytt"
 confirmBody = "Dette vil kjøre verktøyet på nytt. Er du sikker på at du vil bytte rekkefølgen på Original og Redigert?"
 confirmTitle = "Kjøre sammenligning på nytt?"
+label = "Swap"
 
 [compare.toasts]
 unlinkedBody = "Tips: Pil opp/ned ruller begge ruter; panorering flytter bare den aktive ruten."
@@ -3476,6 +3507,8 @@ unlockAll = "Bruk for alle ({{count}})"
 unlockAllPartialFail = "Feil passord for: {{names}}"
 unlockAllSuccess = "Låste opp {{count}} fil(er)."
 unlockPrompt = "Lås opp PDF for å fortsette"
+viewerLocked = "This PDF is password-protected"
+viewerUnlock = "Unlock"
 
 [encryptedPdfUnlock.password]
 label = "PDF-passord"
@@ -3583,6 +3616,9 @@ or = "eller"
 
 [fileEditor]
 addFiles = "Legg til filer"
+pageCount = "{{count}} pages"
+pageCount_one = "{{count}} page"
+pageCount_other = "{{count}} pages"
 
 [fileManager]
 active = "Aktiv"
@@ -3591,6 +3627,7 @@ changesNotUploaded = "Endringer ikke lastet opp"
 clearAll = "Tøm alt"
 clearSelection = "Fjern markering"
 clickToUpload = "Klikk for å laste opp filer"
+closeAllFiles = "Close all files"
 closeFile = "Lukk fil"
 cloudFile = "Skyfil"
 copyCreated = "Kopi lagret på denne enheten."
@@ -3665,6 +3702,7 @@ selectAll = "Velg alle"
 selectedCount = "{{count}} valgt"
 selectedFiles = "Valgte filer"
 share = "Del"
+shared = "Shared"
 sharedByYou = "Delt av deg"
 sharedEditNoticeBody = "Du har ikke redigeringsrettigheter til serverversjonen av denne filen. Eventuelle endringer du gjør, lagres som en lokal kopi."
 sharedEditNoticeConfirm = "Forstått"
@@ -3704,6 +3742,41 @@ size = "Filstørrelse"
 title = "Filer"
 upload = "Last opp"
 uploadFiles = "Last opp filer"
+
+[fileSelectorPicker]
+empty = "No files available"
+placeholder = "Select file"
+search = "Filter files…"
+tabListLabel = "Saved files, workbench, upload"
+upload = "Upload from computer"
+
+[fileSelectorPicker.sort]
+dateAsc = "Oldest first"
+dateDesc = "Newest first"
+dateLabel = "Latest"
+nameAsc = "A to Z"
+nameDesc = "Z to A"
+nameLabel = "A–Z"
+
+[fileSelectorPicker.tabs]
+saved = "Saved files"
+upload = "Upload"
+workbench = "Workbench"
+
+[fileSidebar]
+addFiles = "Add files"
+collapse = "Collapse sidebar"
+dropHint = "Open files to get started"
+expand = "Expand sidebar"
+files = "Files"
+googleDrive = "Google Drive"
+googleDriveDisabled = "Google Drive is not configured"
+noFiles = "No files yet"
+openFileManager = "Open file manager"
+openFromComputer = "Open from computer"
+openSettings = "Open settings"
+search = "Search"
+searchPlaceholder = "Search files..."
 
 [fileToPDF]
 credit = "Denne tjenesten bruker LibreOffice og Unoconv for filkonvertering."
@@ -4202,6 +4275,11 @@ title = "Overlay PDF-er"
 desc = "Slå sammen flere sider av en PDF-dokument til en enkelt side"
 tags = "oppsett,arranger,kombiner"
 title = "Flersidig Layout"
+
+[home.pdfCommentAgent]
+desc = "Ask AI to annotate a PDF with sticky-note comments based on your prompt"
+tags = "AI,agent,comment,annotate,sticky note,review,feedback,notes"
+title = "Add AI comments"
 
 [home.pdfOrganiser]
 desc = "Fjern/omorganiser sider i hvilken som helst rekkefølge"
@@ -4903,7 +4981,6 @@ fileUpload = "Bruk <strong>Filer</strong>-knappen for å laste opp eller velge e
 leftPanel = "Det venstre <strong>Verktøy</strong>-panelet viser alt du kan gjøre. Bla i kategorier eller søk for å finne et verktøy raskt."
 pageEditorView = "Bytt til sideeditoren for å endre rekkefølge, rotere eller slette sider."
 quickAccess = "Start i <strong>Hurtigtilgang</strong>-panelet for å hoppe mellom Leser, Automatiser, filene dine og alle omvisningene."
-rightRail = "I <strong>Høyre panel</strong> finner du hurtighandlinger for å velge filer, endre tema eller språk, og laste ned resultater."
 topBar = "Toppfeltet lar deg bytte mellom <strong>Viser</strong>, <strong>Sideeditor</strong> og <strong>Aktive filer</strong>."
 wrapUp = "Det er det som er nytt i V2. Åpne <strong>Omvisninger</strong>-menyen når som helst for å spille av denne, verktøyomvisningen eller admin-omvisningen."
 
@@ -5278,6 +5355,24 @@ selectMonthly = "Velg månedlig"
 selectYearly = "Velg årlig"
 title = "Velg faktureringsperiode"
 totalForSeats = "Totalt ({{count}} plasser)"
+
+[pdfCommentAgent]
+submit = "Generate comments"
+
+[pdfCommentAgent.error]
+emptyPrompt = "Please describe what the AI should comment on"
+failed = "Failed to generate comments"
+tooLong = "Prompt is too long (maximum {{max}} characters)"
+
+[pdfCommentAgent.prompt]
+label = "What should the AI comment on?"
+placeholder = "e.g. Flag any ambiguous dates and suggest clarifications"
+
+[pdfCommentAgent.results]
+title = "Commented PDF"
+
+[pdfCommentAgent.settings]
+title = "Comment instructions"
 
 [pdfOrganiser]
 header = "PDF-sideorganisering"
@@ -6486,46 +6581,6 @@ title = "Høy kontrast"
 text = "Inverterer alle farger i PDF-en fullstendig og skaper en negativ-effekt. Nyttig for å lage mørk-modus-versjoner av dokumenter eller redusere øyebelastning i lite lys."
 title = "Inverter alle farger"
 
-[rightRail]
-annotations = "Merknader"
-applyRedactionsFirst = "Bruk sladding først"
-closePdf = "Lukk PDF"
-closeSelected = "Lukk valgte filer"
-deleteSelected = "Slett valgte sider"
-deselectAll = "Fjern all markering"
-downloadAll = "Last ned alle"
-downloadSelected = "Last ned valgte filer"
-draw = "Tegn"
-exitRedaction = "Avslutt sladdemodus"
-exportAll = "Eksporter PDF"
-exportSelected = "Eksporter valgte sider"
-formFill = "Fyll ut skjema"
-language = "Språk"
-panMode = "Panoreringsmodus"
-print = "Skriv ut PDF"
-readAloud = "Opplesing"
-readAloudLanguage = "Språk"
-readAloudSpeed = "Hastighet"
-redact = "Sladd"
-rotateLeft = "Roter til venstre"
-rotateRight = "Roter til høyre"
-ruler = "Linjal / Måling"
-save = "Lagre"
-saveAll = "Lagre alle"
-saveAs = "Lagre som"
-saveChanges = "Lagre endringer"
-search = "Søk i PDF"
-selectAll = "Velg alle"
-selectByNumber = "Velg etter sidenummer"
-selectLanguage = "Velg språk"
-toggleAnnotations = "Vis/skjul merknader"
-toggleAttachments = "Vis/skjul vedlegg"
-toggleBookmarks = "Veksle bokmerker"
-toggleComments = "Kommentarer"
-toggleLayers = "Veksle lag"
-toggleSidebar = "Vis/skjul sidepanel"
-toggleTheme = "Bytt tema"
-
 [rotate]
 rotateLeft = "Roter mot klokken"
 rotateRight = "Roter med klokken"
@@ -6766,8 +6821,14 @@ hideUnavailableConversions = "Skjul utilgjengelige konverteringer"
 hideUnavailableConversionsDescription = "Fjern deaktiverte konverteringsvalg i Konverter-verktøyet i stedet for å vise dem nedtonet."
 hideUnavailableTools = "Skjul utilgjengelige verktøy"
 hideUnavailableToolsDescription = "Fjern verktøy som er deaktivert av serveren i stedet for å vise dem nedtonet."
+language = "Language"
+languageDescription = "Choose the display language"
 logout = "Logg ut"
 setAsDefault = "Sett som standard"
+theme = "Theme"
+themeDark = "Dark"
+themeDescription = "Switch between light and dark mode"
+themeLight = "Light"
 title = "Generelt"
 user = "Bruker"
 
@@ -6810,6 +6871,20 @@ title = "Versjonsinformasjon"
 auto = "Auto"
 fitPage = "Tilpass side"
 fitWidth = "Tilpass bredde"
+
+[settings.help]
+label = "Tours"
+title = "Help"
+
+[settings.help.adminTour]
+description = "Explore team management, system settings, and enterprise features."
+start = "Start"
+title = "Admin Tour"
+
+[settings.help.toolsTour]
+description = "Walk through uploading files, picking a tool, and reviewing results."
+start = "Start"
+title = "Tools Tour"
 
 [settings.hotkeys]
 capturing = "Trykk taster… (Esc for å avbryte)"
@@ -7780,6 +7855,8 @@ settings = "Innstillinger"
 [tool]
 endpointUnavailable = "Dette verktøyet er ikke tilgjengelig på serveren din."
 endpointUnavailableClickable = "Ikke tilgjengelig i denne modusen. Klikk for å logge inn."
+filesLoading = "Files are still loading, please wait."
+filesLoadingProgress = "{{loaded}} / {{total}} files loading..."
 invalidParams = "Fyll inn de nødvendige innstillingene."
 noFiles = "Legg til en fil for å komme i gang."
 scopeFiles = "filer"
@@ -7789,10 +7866,15 @@ singleFileScope = "Gjelder kun: {{fileName}}"
 viewerMode = "Bytt til filredigereren for å velge flere filer."
 
 [toolPanel]
+allTools = "All tools"
 alpha = "Alpha"
+backToTools = "Back to tools"
+collapse = "Collapse panel"
 comingSoon = "Kommer snart:"
+expand = "Expand panel"
 placeholder = "Velg et verktøy for å komme i gang"
 premiumFeature = "Premium-funksjon:"
+search = "Search tools"
 
 [toolPanel.fullscreen]
 comingSoon = "Kommer snart:"
@@ -8342,6 +8424,51 @@ bullet2 = "Gjennomsiktige bakgrunner anbefales for best resultat"
 bullet3 = "Bildet vil størrelsestilpasses for å passe signaturområdet"
 description = "Last opp et forhåndslaget signaturbilde. Ideelt hvis du har en skannet signatur eller firmalogo."
 title = "Last opp signaturbilde"
+
+[workbenchBar]
+activeFiles = "Active Files"
+annotations = "Annotations"
+applyRedactionsFirst = "Apply redactions first"
+closeAll = "Close All Files"
+closePdf = "Close PDF"
+closeSelected = "Close Selected Files"
+deleteSelected = "Delete Selected Pages"
+deselectAll = "Deselect All"
+downloadAll = "Download All"
+downloadSelected = "Download Selected Files"
+draw = "Draw"
+exitRedaction = "Exit Redaction Mode"
+exportAll = "Export PDF"
+exportSelected = "Export Selected Pages"
+formFill = "Fill Form"
+language = "Language"
+multiTool = "Multi-Tool"
+panMode = "Pan Mode"
+print = "Print PDF"
+readAloud = "Read Aloud"
+readAloudLanguage = "Language"
+readAloudSpeed = "Speed"
+redact = "Redact"
+rotateLeft = "Rotate Left"
+rotateRight = "Rotate Right"
+ruler = "Ruler / Measure"
+save = "Save"
+saveAll = "Save All"
+saveAs = "Save As"
+saveChanges = "Save Changes"
+search = "Search PDF"
+selectAll = "Select All"
+selectByNumber = "Select by Page Numbers"
+selectLanguage = "Select language"
+share = "Share"
+toggleAnnotations = "Toggle Annotations Visibility"
+toggleAttachments = "Toggle Attachments"
+toggleBookmarks = "Toggle Bookmarks"
+toggleComments = "Comments"
+toggleLayers = "Toggle Layers"
+toggleSidebar = "Toggle Sidebar"
+toggleTheme = "Toggle Theme"
+viewer = "Viewer"
 
 [workspace]
 title = "Arbeidsområde"

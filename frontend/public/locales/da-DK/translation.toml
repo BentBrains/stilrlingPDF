@@ -1806,7 +1806,11 @@ title = "Smart omdøbning"
 [automate]
 copyToSaved = "Kopiér til gemte"
 desc = "Byg flertrins arbejdsgange ved at kæde PDF-handlinger sammen. Ideelt til tilbagevendende opgaver."
+export = "Export"
 exportForFolderScanning = "Eksporter til mappeovervågning"
+import = "Import"
+importPartialSuccess = "Imported with {{count}} unmapped operation(s): {{ops}}"
+importSuccess = "Imported automation: {{name}}"
 invalidStep = "Ugyldigt trin"
 reviewTitle = "Resultater af automatisering"
 title = "Automatiser"
@@ -1822,6 +1826,7 @@ title = "Konfigurér {{toolName}}"
 [automate.creation]
 createTitle = "Opret automatisering"
 editTitle = "Rediger automatisering"
+export = "Export"
 exportForFolderScanning = "Eksporter til mappeovervågning"
 intro = "Automatiseringer kører værktøjer sekventielt. For at komme i gang skal du tilføje værktøjer i den rækkefølge, du vil have dem til at køre."
 save = "Gem automatisering"
@@ -1852,8 +1857,27 @@ confirm = "Gå tilbage"
 message = "Du har ikke-gemte ændringer. Er du sikker på, at du vil gå tilbage? Alle ændringer går tabt."
 title = "Ikke-gemte ændringer"
 
+[automate.entryMenu]
+label = "Open menu for {{title}}"
+
 [automate.files]
 placeholder = "Vælg filer, der skal behandles med denne automatisering"
+
+[automate.importModal]
+cancel = "Cancel"
+confirm = "Import"
+detectedAutomation = "Automate JSON"
+detectedFolderScan = "Folder Scanning JSON"
+dropHint = "Drop JSON here or click to choose a file"
+dropSubhint = "Both Automate and Folder Scanning configs are accepted"
+dropzoneAriaLabel = "Drop an automation JSON file here"
+intro = "Drop a JSON file or paste its contents below. The format (Automate or Folder Scanning) is detected automatically."
+opCount = "{{count}} operation(s)"
+parseError = "Could not parse: {{message}}"
+pasteLabel = "Or paste JSON"
+pastePlaceholder = "Paste your automation JSON here…"
+title = "Import automation"
+unresolved = "Unmapped: {{ops}}"
 
 [automate.run]
 title = "Kør automatisering"
@@ -2670,6 +2694,10 @@ executing_tool_step = "Kører {{tool}} (trin {{step}} af {{total}})..."
 extracting_content = "Udtrækker indhold fra dine dokumenter..."
 processing = "Behandler udtrukket indhold..."
 thinking = "Tænker..."
+whole_doc_compression_round = "Consolidating notes..."
+whole_doc_read_done = "Finished reading the document..."
+whole_doc_read_started = "Reading the document..."
+whole_doc_slice_done = "Reading the document... ({{percent}}% complete)"
 
 [chat.toolsUsed]
 summary = "Kørte {{count}} værktøjer"
@@ -2712,6 +2740,7 @@ used = "brugt"
 [compare]
 addFilesHint = "Tilføj PDF'er i Filer-trinnet for at aktivere valg."
 clearSelected = "Ryd valgte"
+clearSlot = "Remove file"
 cta = "Sammenlign"
 header = "Sammenlign PDF'er"
 loading = "Sammenligner..."
@@ -2764,6 +2793,7 @@ title = "Disse PDF'er ser meget forskellige ud"
 [compare.edited]
 label = "Redigeret PDF"
 placeholder = "Select the edited PDF"
+selectBaseFirst = "Select original PDF first"
 
 [compare.error]
 filesMissing = "Kan ikke finde de valgte filer. Vælg dem igen."
@@ -2846,6 +2876,7 @@ pageLabel = "Side"
 confirm = "Byt om og kør igen"
 confirmBody = "Dette vil køre værktøjet igen. Er du sikker på, at du vil bytte rækkefølgen af Original og Redigeret?"
 confirmTitle = "Kør sammenligningen igen?"
+label = "Swap"
 
 [compare.toasts]
 unlinkedBody = "Tip: Piletaster op/ned ruller begge ruder; panorering flytter kun den aktive rude."
@@ -3476,6 +3507,8 @@ unlockAll = "Brug for alle ({{count}})"
 unlockAllPartialFail = "Forkert adgangskode for: {{names}}"
 unlockAllSuccess = "Låste {{count}} fil(er) op."
 unlockPrompt = "Lås PDF op for at fortsætte"
+viewerLocked = "This PDF is password-protected"
+viewerUnlock = "Unlock"
 
 [encryptedPdfUnlock.password]
 label = "PDF-adgangskode"
@@ -3583,6 +3616,9 @@ or = "eller"
 
 [fileEditor]
 addFiles = "Tilføj filer"
+pageCount = "{{count}} pages"
+pageCount_one = "{{count}} page"
+pageCount_other = "{{count}} pages"
 
 [fileManager]
 active = "Aktiv"
@@ -3591,6 +3627,7 @@ changesNotUploaded = "Ændringer ikke uploadet"
 clearAll = "Ryd alle"
 clearSelection = "Ryd markering"
 clickToUpload = "Klik for at uploade filer"
+closeAllFiles = "Close all files"
 closeFile = "Luk fil"
 cloudFile = "Cloud-fil"
 copyCreated = "Kopi gemt på denne enhed."
@@ -3665,6 +3702,7 @@ selectAll = "Vælg alle"
 selectedCount = "{{count}} valgt"
 selectedFiles = "Valgte filer"
 share = "Del"
+shared = "Shared"
 sharedByYou = "Delt af dig"
 sharedEditNoticeBody = "Du har ikke redigeringsrettigheder til serverversionen af denne fil. Eventuelle ændringer, du laver, gemmes som en lokal kopi."
 sharedEditNoticeConfirm = "Forstået"
@@ -3704,6 +3742,41 @@ size = "Filstørrelse"
 title = "Filer"
 upload = "Upload"
 uploadFiles = "Upload filer"
+
+[fileSelectorPicker]
+empty = "No files available"
+placeholder = "Select file"
+search = "Filter files…"
+tabListLabel = "Saved files, workbench, upload"
+upload = "Upload from computer"
+
+[fileSelectorPicker.sort]
+dateAsc = "Oldest first"
+dateDesc = "Newest first"
+dateLabel = "Latest"
+nameAsc = "A to Z"
+nameDesc = "Z to A"
+nameLabel = "A–Z"
+
+[fileSelectorPicker.tabs]
+saved = "Saved files"
+upload = "Upload"
+workbench = "Workbench"
+
+[fileSidebar]
+addFiles = "Add files"
+collapse = "Collapse sidebar"
+dropHint = "Open files to get started"
+expand = "Expand sidebar"
+files = "Files"
+googleDrive = "Google Drive"
+googleDriveDisabled = "Google Drive is not configured"
+noFiles = "No files yet"
+openFileManager = "Open file manager"
+openFromComputer = "Open from computer"
+openSettings = "Open settings"
+search = "Search"
+searchPlaceholder = "Search files..."
 
 [fileToPDF]
 credit = "Denne tjeneste bruger LibreOffice og Unoconv til filkonvertering."
@@ -4202,6 +4275,11 @@ title = "Overlejr PDF'er"
 desc = "Flet flere sider af et PDF-dokument til en enkelt side"
 tags = "layout,arrangér,kombinér"
 title = "Multi-Side Layout"
+
+[home.pdfCommentAgent]
+desc = "Ask AI to annotate a PDF with sticky-note comments based on your prompt"
+tags = "AI,agent,comment,annotate,sticky note,review,feedback,notes"
+title = "Add AI comments"
 
 [home.pdfOrganiser]
 desc = "Fjern/Omarrangér sider i vilkårlig rækkefølge"
@@ -4903,7 +4981,6 @@ fileUpload = "Brug <strong>Filer</strong>-knappen til at uploade eller vælge en
 leftPanel = "Det venstre <strong>Værktøjer</strong>-panel viser alt, du kan gøre. Gennemse kategorier eller søg for hurtigt at finde et værktøj."
 pageEditorView = "Skift til Sideeditor for at omarrangere, rotere eller slette sider."
 quickAccess = "Start i <strong>Hurtig adgang</strong>-panelet for at hoppe mellem Reader, Automate, dine filer og alle rundvisningerne."
-rightRail = "Det <strong>højre sidepanel</strong> rummer hurtige handlinger til at vælge filer, ændre tema eller sprog og downloade resultater."
 topBar = "Topbjælken lader dig skifte mellem <strong>Fremviser</strong>, <strong>Sideeditor</strong> og <strong>Aktive filer</strong>."
 wrapUp = "Det var det nye i V2. Åbn menuen <strong>Rundvisninger</strong> når som helst for at afspille dette, værktøjsrundvisningen eller admin-rundvisningen."
 
@@ -5278,6 +5355,24 @@ selectMonthly = "Vælg månedlig"
 selectYearly = "Vælg årlig"
 title = "Vælg din faktureringsperiode"
 totalForSeats = "I alt ({{count}} pladser)"
+
+[pdfCommentAgent]
+submit = "Generate comments"
+
+[pdfCommentAgent.error]
+emptyPrompt = "Please describe what the AI should comment on"
+failed = "Failed to generate comments"
+tooLong = "Prompt is too long (maximum {{max}} characters)"
+
+[pdfCommentAgent.prompt]
+label = "What should the AI comment on?"
+placeholder = "e.g. Flag any ambiguous dates and suggest clarifications"
+
+[pdfCommentAgent.results]
+title = "Commented PDF"
+
+[pdfCommentAgent.settings]
+title = "Comment instructions"
 
 [pdfOrganiser]
 header = "PDF Side Organisator"
@@ -6486,46 +6581,6 @@ title = "Høj kontrast"
 text = "Invertér alle farver i PDF'en fuldstændigt, hvilket skaber en negativ-lignende effekt. Nyttigt til at lave dark mode-versioner af dokumenter eller reducere øjenbelastning i svag belysning."
 title = "Invertér alle farver"
 
-[rightRail]
-annotations = "Anmærkninger"
-applyRedactionsFirst = "Anvend maskeringer først"
-closePdf = "Luk PDF"
-closeSelected = "Luk valgte filer"
-deleteSelected = "Slet valgte sider"
-deselectAll = "Fravælg alle"
-downloadAll = "Download alle"
-downloadSelected = "Download valgte filer"
-draw = "Tegn"
-exitRedaction = "Afslut maskeringstilstand"
-exportAll = "Eksporter PDF"
-exportSelected = "Eksporter valgte sider"
-formFill = "Udfyld formular"
-language = "Sprog"
-panMode = "Pan-tilstand"
-print = "Udskriv PDF"
-readAloud = "Læs højt"
-readAloudLanguage = "Sprog"
-readAloudSpeed = "Hastighed"
-redact = "Maskér"
-rotateLeft = "Rotér venstre"
-rotateRight = "Rotér højre"
-ruler = "Lineal / Måling"
-save = "Gem"
-saveAll = "Gem alle"
-saveAs = "Gem som"
-saveChanges = "Gem ændringer"
-search = "Søg i PDF"
-selectAll = "Vælg alle"
-selectByNumber = "Vælg efter sidetal"
-selectLanguage = "Vælg sprog"
-toggleAnnotations = "Skift visning af annoteringer"
-toggleAttachments = "Vis/skjul vedhæftninger"
-toggleBookmarks = "Skift bogmærker"
-toggleComments = "Kommentarer"
-toggleLayers = "Skift lag"
-toggleSidebar = "Skift sidepanel"
-toggleTheme = "Skift tema"
-
 [rotate]
 rotateLeft = "Rotér mod uret"
 rotateRight = "Rotér med uret"
@@ -6766,8 +6821,14 @@ hideUnavailableConversions = "Skjul utilgængelige konverteringer"
 hideUnavailableConversionsDescription = "Fjern deaktiverede konverteringsmuligheder i Konverter-værktøjet i stedet for at vise dem nedtonet."
 hideUnavailableTools = "Skjul utilgængelige værktøjer"
 hideUnavailableToolsDescription = "Fjern værktøjer, som din server har deaktiveret, i stedet for at vise dem nedtonet."
+language = "Language"
+languageDescription = "Choose the display language"
 logout = "Log ud"
 setAsDefault = "Sæt som standard"
+theme = "Theme"
+themeDark = "Dark"
+themeDescription = "Switch between light and dark mode"
+themeLight = "Light"
 title = "Generelt"
 user = "Bruger"
 
@@ -6810,6 +6871,20 @@ title = "Versionsoplysninger"
 auto = "Automatisk"
 fitPage = "Tilpas til side"
 fitWidth = "Tilpas til bredde"
+
+[settings.help]
+label = "Tours"
+title = "Help"
+
+[settings.help.adminTour]
+description = "Explore team management, system settings, and enterprise features."
+start = "Start"
+title = "Admin Tour"
+
+[settings.help.toolsTour]
+description = "Walk through uploading files, picking a tool, and reviewing results."
+start = "Start"
+title = "Tools Tour"
 
 [settings.hotkeys]
 capturing = "Tryk på taster… (Esc for at annullere)"
@@ -7780,6 +7855,8 @@ settings = "Indstillinger"
 [tool]
 endpointUnavailable = "Dette værktøj er ikke tilgængeligt på din server."
 endpointUnavailableClickable = "Ikke tilgængelig i denne tilstand. Klik for at logge ind."
+filesLoading = "Files are still loading, please wait."
+filesLoadingProgress = "{{loaded}} / {{total}} files loading..."
 invalidParams = "Udfyld de påkrævede indstillinger."
 noFiles = "Tilføj en fil for at komme i gang."
 scopeFiles = "filer"
@@ -7789,10 +7866,15 @@ singleFileScope = "Anvendes kun på: {{fileName}}"
 viewerMode = "Skift til filredigeringsværktøjet for at vælge flere filer."
 
 [toolPanel]
+allTools = "All tools"
 alpha = "Alpha"
+backToTools = "Back to tools"
+collapse = "Collapse panel"
 comingSoon = "Kommer snart:"
+expand = "Expand panel"
 placeholder = "Vælg et værktøj for at komme i gang"
 premiumFeature = "Premium-funktion:"
+search = "Search tools"
 
 [toolPanel.fullscreen]
 comingSoon = "Kommer snart:"
@@ -8342,6 +8424,51 @@ bullet2 = "Gennemsigtige baggrunde anbefales for bedste resultat"
 bullet3 = "Billedet ændres i størrelse, så det passer til underskriftsområdet"
 description = "Upload et på forhånd oprettet underskriftsbillede. Ideelt, hvis du har en scannet underskrift eller firmalogo."
 title = "Upload underskriftsbillede"
+
+[workbenchBar]
+activeFiles = "Active Files"
+annotations = "Annotations"
+applyRedactionsFirst = "Apply redactions first"
+closeAll = "Close All Files"
+closePdf = "Close PDF"
+closeSelected = "Close Selected Files"
+deleteSelected = "Delete Selected Pages"
+deselectAll = "Deselect All"
+downloadAll = "Download All"
+downloadSelected = "Download Selected Files"
+draw = "Draw"
+exitRedaction = "Exit Redaction Mode"
+exportAll = "Export PDF"
+exportSelected = "Export Selected Pages"
+formFill = "Fill Form"
+language = "Language"
+multiTool = "Multi-Tool"
+panMode = "Pan Mode"
+print = "Print PDF"
+readAloud = "Read Aloud"
+readAloudLanguage = "Language"
+readAloudSpeed = "Speed"
+redact = "Redact"
+rotateLeft = "Rotate Left"
+rotateRight = "Rotate Right"
+ruler = "Ruler / Measure"
+save = "Save"
+saveAll = "Save All"
+saveAs = "Save As"
+saveChanges = "Save Changes"
+search = "Search PDF"
+selectAll = "Select All"
+selectByNumber = "Select by Page Numbers"
+selectLanguage = "Select language"
+share = "Share"
+toggleAnnotations = "Toggle Annotations Visibility"
+toggleAttachments = "Toggle Attachments"
+toggleBookmarks = "Toggle Bookmarks"
+toggleComments = "Comments"
+toggleLayers = "Toggle Layers"
+toggleSidebar = "Toggle Sidebar"
+toggleTheme = "Toggle Theme"
+viewer = "Viewer"
 
 [workspace]
 title = "Arbejdsområde"

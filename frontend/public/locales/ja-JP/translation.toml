@@ -1806,7 +1806,11 @@ title = "スマートリネーム"
 [automate]
 copyToSaved = "保存済みにコピー"
 desc = "PDF アクションを連結して複数ステップのワークフローを構築します。繰り返し作業に最適です。"
+export = "Export"
 exportForFolderScanning = "フォルダー監視用にエクスポート"
+import = "Import"
+importPartialSuccess = "Imported with {{count}} unmapped operation(s): {{ops}}"
+importSuccess = "Imported automation: {{name}}"
 invalidStep = "無効なステップ"
 reviewTitle = "自動処理の結果"
 title = "自動化"
@@ -1822,6 +1826,7 @@ title = "{{toolName}} を構成"
 [automate.creation]
 createTitle = "自動処理を作成"
 editTitle = "自動処理を編集"
+export = "Export"
 exportForFolderScanning = "フォルダー監視用にエクスポート"
 intro = "自動処理はツールを順番に実行します。まずは実行したい順にツールを追加してください。"
 save = "自動処理を保存"
@@ -1852,8 +1857,27 @@ confirm = "戻る"
 message = "未保存の変更があります。本当に戻りますか？すべての変更は失われます。"
 title = "未保存の変更"
 
+[automate.entryMenu]
+label = "Open menu for {{title}}"
+
 [automate.files]
 placeholder = "この自動処理で処理するファイルを選択"
+
+[automate.importModal]
+cancel = "Cancel"
+confirm = "Import"
+detectedAutomation = "Automate JSON"
+detectedFolderScan = "Folder Scanning JSON"
+dropHint = "Drop JSON here or click to choose a file"
+dropSubhint = "Both Automate and Folder Scanning configs are accepted"
+dropzoneAriaLabel = "Drop an automation JSON file here"
+intro = "Drop a JSON file or paste its contents below. The format (Automate or Folder Scanning) is detected automatically."
+opCount = "{{count}} operation(s)"
+parseError = "Could not parse: {{message}}"
+pasteLabel = "Or paste JSON"
+pastePlaceholder = "Paste your automation JSON here…"
+title = "Import automation"
+unresolved = "Unmapped: {{ops}}"
 
 [automate.run]
 title = "自動処理を実行"
@@ -2670,6 +2694,10 @@ executing_tool_step = "{{tool}} を実行しています（{{total}} ステッ�
 extracting_content = "ドキュメントからコンテンツを抽出しています..."
 processing = "抽出したコンテンツを処理しています..."
 thinking = "考え中..."
+whole_doc_compression_round = "Consolidating notes..."
+whole_doc_read_done = "Finished reading the document..."
+whole_doc_read_started = "Reading the document..."
+whole_doc_slice_done = "Reading the document... ({{percent}}% complete)"
 
 [chat.toolsUsed]
 summary = "ツールを{{count}}件実行しました"
@@ -2712,6 +2740,7 @@ used = "使用済み"
 [compare]
 addFilesHint = "選択を有効にするには「ファイル」ステップで PDF を追加してください。"
 clearSelected = "選択をクリア"
+clearSlot = "Remove file"
 cta = "比較"
 header = "PDFの比較"
 loading = "比較中..."
@@ -2764,6 +2793,7 @@ title = "PDF の違いが非常に大きいようです"
 [compare.edited]
 label = "編集済み PDF"
 placeholder = "Select the edited PDF"
+selectBaseFirst = "Select original PDF first"
 
 [compare.error]
 filesMissing = "選択したファイルを見つけられません。再選択してください。"
@@ -2846,6 +2876,7 @@ pageLabel = "ページ"
 confirm = "入れ替えて再実行"
 confirmBody = "ツールを再実行します。元と編集済みの順序を入れ替えてもよろしいですか？"
 confirmTitle = "比較を再実行しますか？"
+label = "Swap"
 
 [compare.toasts]
 unlinkedBody = "ヒント: 矢印の上下キーで両ペインをスクロール。パンはアクティブなペインのみ移動します。"
@@ -3476,6 +3507,8 @@ unlockAll = "すべてに適用（{{count}}）"
 unlockAllPartialFail = "パスワードが違います: {{names}}"
 unlockAllSuccess = "{{count}} 件のファイルのロックを解除しました。"
 unlockPrompt = "続行するにはPDFを解除"
+viewerLocked = "This PDF is password-protected"
+viewerUnlock = "Unlock"
 
 [encryptedPdfUnlock.password]
 label = "PDF のパスワード"
@@ -3583,6 +3616,9 @@ or = "または"
 
 [fileEditor]
 addFiles = "ファイルを追加"
+pageCount = "{{count}} pages"
+pageCount_one = "{{count}} page"
+pageCount_other = "{{count}} pages"
 
 [fileManager]
 active = "アクティブ"
@@ -3591,6 +3627,7 @@ changesNotUploaded = "変更はアップロードされていません"
 clearAll = "すべてクリア"
 clearSelection = "選択をクリア"
 clickToUpload = "クリックしてファイルをアップロード"
+closeAllFiles = "Close all files"
 closeFile = "ファイルを閉じる"
 cloudFile = "クラウドファイル"
 copyCreated = "このデバイスにコピーを保存しました。"
@@ -3665,6 +3702,7 @@ selectAll = "すべて選択"
 selectedCount = "{{count}} 件選択"
 selectedFiles = "選択したファイル"
 share = "共有"
+shared = "Shared"
 sharedByYou = "あなたが共有"
 sharedEditNoticeBody = "このファイルのサーバー上のバージョンに編集権限はありません。行った編集はローカルコピーとして保存されます。"
 sharedEditNoticeConfirm = "了解"
@@ -3704,6 +3742,41 @@ size = "ファイルサイズ"
 title = "ファイル"
 upload = "アップロード"
 uploadFiles = "ファイルをアップロード"
+
+[fileSelectorPicker]
+empty = "No files available"
+placeholder = "Select file"
+search = "Filter files…"
+tabListLabel = "Saved files, workbench, upload"
+upload = "Upload from computer"
+
+[fileSelectorPicker.sort]
+dateAsc = "Oldest first"
+dateDesc = "Newest first"
+dateLabel = "Latest"
+nameAsc = "A to Z"
+nameDesc = "Z to A"
+nameLabel = "A–Z"
+
+[fileSelectorPicker.tabs]
+saved = "Saved files"
+upload = "Upload"
+workbench = "Workbench"
+
+[fileSidebar]
+addFiles = "Add files"
+collapse = "Collapse sidebar"
+dropHint = "Open files to get started"
+expand = "Expand sidebar"
+files = "Files"
+googleDrive = "Google Drive"
+googleDriveDisabled = "Google Drive is not configured"
+noFiles = "No files yet"
+openFileManager = "Open file manager"
+openFromComputer = "Open from computer"
+openSettings = "Open settings"
+search = "Search"
+searchPlaceholder = "Search files..."
 
 [fileToPDF]
 credit = "本サービスはファイル変換にLibreOfficeとUnoconvを使用しています。"
@@ -4202,6 +4275,11 @@ title = "PDFを重ね合わせ"
 desc = "PDFの複数のページを1ページに結合します。"
 tags = "レイアウト,配置,結合"
 title = "マルチページレイアウト"
+
+[home.pdfCommentAgent]
+desc = "Ask AI to annotate a PDF with sticky-note comments based on your prompt"
+tags = "AI,agent,comment,annotate,sticky note,review,feedback,notes"
+title = "Add AI comments"
 
 [home.pdfOrganiser]
 desc = "ページの削除/並べ替えします。"
@@ -4903,7 +4981,6 @@ fileUpload = "<strong>ファイル</strong> ボタンでアップロードする
 leftPanel = "左側の <strong>ツール</strong> パネルにできることが一覧表示されています。カテゴリを閲覧するか、検索してツールを素早く見つけましょう。"
 pageEditorView = "ページエディターに切り替えて、ページの並べ替え、回転、削除を行います。"
 quickAccess = "最初は <strong>Quick Access</strong> レールから始め、Reader、Automate、ファイル、各ツアーへ素早く移動できます。"
-rightRail = "<strong>右レール</strong>では、ファイル選択、テーマや言語の変更、結果のダウンロードなどのクイックアクションができます。"
 topBar = "上部バーで <strong>ビューアー</strong>、<strong>ページエディター</strong>、<strong>アクティブファイル</strong> を切り替えられます。"
 wrapUp = "V2 の新機能は以上です。いつでも <strong>ツアー</strong> メニューを開いて、これやツールのツアー、管理者ツアーを再生できます。"
 
@@ -5278,6 +5355,24 @@ selectMonthly = "月額を選択"
 selectYearly = "年額を選択"
 title = "請求期間を選択"
 totalForSeats = "合計（{{count}} 席）"
+
+[pdfCommentAgent]
+submit = "Generate comments"
+
+[pdfCommentAgent.error]
+emptyPrompt = "Please describe what the AI should comment on"
+failed = "Failed to generate comments"
+tooLong = "Prompt is too long (maximum {{max}} characters)"
+
+[pdfCommentAgent.prompt]
+label = "What should the AI comment on?"
+placeholder = "e.g. Flag any ambiguous dates and suggest clarifications"
+
+[pdfCommentAgent.results]
+title = "Commented PDF"
+
+[pdfCommentAgent.settings]
+title = "Comment instructions"
 
 [pdfOrganiser]
 header = "PDFページの整理"
@@ -6486,46 +6581,6 @@ title = "高コントラスト"
 text = "PDF 内のすべての色を完全に反転し、ネガのような効果を作ります。ダークモード版の作成や暗所での眼精疲労の軽減に有用です。"
 title = "全色反転"
 
-[rightRail]
-annotations = "注釈"
-applyRedactionsFirst = "先に墨消しを適用"
-closePdf = "PDF を閉じる"
-closeSelected = "選択したファイルを閉じる"
-deleteSelected = "選択したページを削除"
-deselectAll = "選択を解除"
-downloadAll = "すべてをダウンロード"
-downloadSelected = "選択したファイルをダウンロード"
-draw = "描画"
-exitRedaction = "墨消しモードを終了"
-exportAll = "PDF を書き出し"
-exportSelected = "選択したページを書き出し"
-formFill = "フォーム入力"
-language = "言語"
-panMode = "パンモード"
-print = "PDFを印刷"
-readAloud = "読み上げ"
-readAloudLanguage = "言語"
-readAloudSpeed = "速度"
-redact = "墨消し"
-rotateLeft = "左に回転"
-rotateRight = "右に回転"
-ruler = "定規 / 測定"
-save = "保存"
-saveAll = "すべて保存"
-saveAs = "名前を付けて保存"
-saveChanges = "変更を保存"
-search = "PDF を検索"
-selectAll = "すべて選択"
-selectByNumber = "ページ番号で選択"
-selectLanguage = "言語を選択"
-toggleAnnotations = "注釈の表示を切り替え"
-toggleAttachments = "添付ファイルの表示切替"
-toggleBookmarks = "ブックマークを切り替え"
-toggleComments = "コメント"
-toggleLayers = "レイヤーの切り替え"
-toggleSidebar = "サイドバーを切り替え"
-toggleTheme = "テーマを切り替え"
-
 [rotate]
 rotateLeft = "反時計回りに回転"
 rotateRight = "時計回りに回転"
@@ -6766,8 +6821,14 @@ hideUnavailableConversions = "利用不可の変換を非表示"
 hideUnavailableConversionsDescription = "グレー表示の代わりに、Convert ツールで無効な変換オプションを非表示にします。"
 hideUnavailableTools = "利用不可のツールを非表示"
 hideUnavailableToolsDescription = "グレー表示の代わりに、サーバーで無効化されたツールを非表示にします。"
+language = "Language"
+languageDescription = "Choose the display language"
 logout = "ログアウト"
 setAsDefault = "既定に設定"
+theme = "Theme"
+themeDark = "Dark"
+themeDescription = "Switch between light and dark mode"
+themeLight = "Light"
 title = "一般"
 user = "ユーザー"
 
@@ -6810,6 +6871,20 @@ title = "バージョン情報"
 auto = "自動"
 fitPage = "ページに合わせる"
 fitWidth = "幅に合わせる"
+
+[settings.help]
+label = "Tours"
+title = "Help"
+
+[settings.help.adminTour]
+description = "Explore team management, system settings, and enterprise features."
+start = "Start"
+title = "Admin Tour"
+
+[settings.help.toolsTour]
+description = "Walk through uploading files, picking a tool, and reviewing results."
+start = "Start"
+title = "Tools Tour"
 
 [settings.hotkeys]
 capturing = "キーを押してください…（Escでキャンセル）"
@@ -7780,6 +7855,8 @@ settings = "設定"
 [tool]
 endpointUnavailable = "このツールはサーバーで利用できません。"
 endpointUnavailableClickable = "このモードでは利用できません。クリックしてサインイン。"
+filesLoading = "Files are still loading, please wait."
+filesLoadingProgress = "{{loaded}} / {{total}} files loading..."
 invalidParams = "必須の設定を入力してください。"
 noFiles = "開始するにはファイルを追加してください。"
 scopeFiles = "ファイル"
@@ -7789,10 +7866,15 @@ singleFileScope = "適用対象: {{fileName}} のみ"
 viewerMode = "複数ファイルを選択するにはファイルエディタに切り替えてください。"
 
 [toolPanel]
+allTools = "All tools"
 alpha = "アルファ"
+backToTools = "Back to tools"
+collapse = "Collapse panel"
 comingSoon = "近日公開:"
+expand = "Expand panel"
 placeholder = "ツールを選択して開始"
 premiumFeature = "プレミアム機能:"
+search = "Search tools"
 
 [toolPanel.fullscreen]
 comingSoon = "近日公開:"
@@ -8342,6 +8424,51 @@ bullet2 = "最良の結果のため透明背景を推奨"
 bullet3 = "署名領域に合わせて画像をリサイズ"
 description = "作成済みの署名画像をアップロードします。スキャンした署名や会社ロゴがある場合に最適です。"
 title = "署名画像をアップロード"
+
+[workbenchBar]
+activeFiles = "Active Files"
+annotations = "Annotations"
+applyRedactionsFirst = "Apply redactions first"
+closeAll = "Close All Files"
+closePdf = "Close PDF"
+closeSelected = "Close Selected Files"
+deleteSelected = "Delete Selected Pages"
+deselectAll = "Deselect All"
+downloadAll = "Download All"
+downloadSelected = "Download Selected Files"
+draw = "Draw"
+exitRedaction = "Exit Redaction Mode"
+exportAll = "Export PDF"
+exportSelected = "Export Selected Pages"
+formFill = "Fill Form"
+language = "Language"
+multiTool = "Multi-Tool"
+panMode = "Pan Mode"
+print = "Print PDF"
+readAloud = "Read Aloud"
+readAloudLanguage = "Language"
+readAloudSpeed = "Speed"
+redact = "Redact"
+rotateLeft = "Rotate Left"
+rotateRight = "Rotate Right"
+ruler = "Ruler / Measure"
+save = "Save"
+saveAll = "Save All"
+saveAs = "Save As"
+saveChanges = "Save Changes"
+search = "Search PDF"
+selectAll = "Select All"
+selectByNumber = "Select by Page Numbers"
+selectLanguage = "Select language"
+share = "Share"
+toggleAnnotations = "Toggle Annotations Visibility"
+toggleAttachments = "Toggle Attachments"
+toggleBookmarks = "Toggle Bookmarks"
+toggleComments = "Comments"
+toggleLayers = "Toggle Layers"
+toggleSidebar = "Toggle Sidebar"
+toggleTheme = "Toggle Theme"
+viewer = "Viewer"
 
 [workspace]
 title = "ワークスペース"

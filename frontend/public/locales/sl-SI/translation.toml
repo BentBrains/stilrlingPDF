@@ -1806,7 +1806,11 @@ title = "Pametno preimenovanje"
 [automate]
 copyToSaved = "Kopiraj v shranjene"
 desc = "Sestavite večkorakovne poteke dela z veriženjem dejanj PDF. Idealno za ponavljajoče se naloge."
+export = "Export"
 exportForFolderScanning = "Izvozi za skeniranje map"
+import = "Import"
+importPartialSuccess = "Imported with {{count}} unmapped operation(s): {{ops}}"
+importSuccess = "Imported automation: {{name}}"
 invalidStep = "Neveljaven korak"
 reviewTitle = "Rezultati avtomatizacije"
 title = "Avtomatizacija"
@@ -1822,6 +1826,7 @@ title = "Konfiguriraj {{toolName}}"
 [automate.creation]
 createTitle = "Ustvari avtomatizacijo"
 editTitle = "Uredi avtomatizacijo"
+export = "Export"
 exportForFolderScanning = "Izvozi za skeniranje map"
 intro = "Avtomatizacije poganjajo orodja zaporedno. Za začetek dodajte orodja v vrstnem redu, v katerem jih želite zagnati."
 save = "Shrani avtomatizacijo"
@@ -1852,8 +1857,27 @@ confirm = "Nazaj"
 message = "Imate neshranjene spremembe. Ste prepričani, da želite iti nazaj? Vse spremembe bodo izgubljene."
 title = "Neshranjene spremembe"
 
+[automate.entryMenu]
+label = "Open menu for {{title}}"
+
 [automate.files]
 placeholder = "Izberite datoteke za obdelavo s to avtomatizacijo"
+
+[automate.importModal]
+cancel = "Cancel"
+confirm = "Import"
+detectedAutomation = "Automate JSON"
+detectedFolderScan = "Folder Scanning JSON"
+dropHint = "Drop JSON here or click to choose a file"
+dropSubhint = "Both Automate and Folder Scanning configs are accepted"
+dropzoneAriaLabel = "Drop an automation JSON file here"
+intro = "Drop a JSON file or paste its contents below. The format (Automate or Folder Scanning) is detected automatically."
+opCount = "{{count}} operation(s)"
+parseError = "Could not parse: {{message}}"
+pasteLabel = "Or paste JSON"
+pastePlaceholder = "Paste your automation JSON here…"
+title = "Import automation"
+unresolved = "Unmapped: {{ops}}"
 
 [automate.run]
 title = "Zaženi avtomatizacijo"
@@ -2670,6 +2694,10 @@ executing_tool_step = "Izvajam {{tool}} (korak {{step}} od {{total}})..."
 extracting_content = "Pridobivam vsebino iz vaših dokumentov..."
 processing = "Obdelujem izvlečeno vsebino..."
 thinking = "Razmišljam..."
+whole_doc_compression_round = "Consolidating notes..."
+whole_doc_read_done = "Finished reading the document..."
+whole_doc_read_started = "Reading the document..."
+whole_doc_slice_done = "Reading the document... ({{percent}}% complete)"
 
 [chat.toolsUsed]
 summary = "Zagnanih {{count}} orodij"
@@ -2712,6 +2740,7 @@ used = "porabljeno"
 [compare]
 addFilesHint = "Dodajte PDF-je v koraku Datoteke, da omogočite izbor."
 clearSelected = "Počisti izbrano"
+clearSlot = "Remove file"
 cta = "Primerjaj"
 header = "Primerjaj PDF-je"
 loading = "Primerjanje ..."
@@ -2764,6 +2793,7 @@ title = "Ti PDF-ji so videti zelo različni"
 [compare.edited]
 label = "Urejeni PDF"
 placeholder = "Select the edited PDF"
+selectBaseFirst = "Select original PDF first"
 
 [compare.error]
 filesMissing = "Izbranih datotek ni mogoče najti. Prosimo, ponovno jih izberite."
@@ -2846,6 +2876,7 @@ pageLabel = "Stran"
 confirm = "Zamenjaj in ponovno zaženi"
 confirmBody = "To bo orodje znova zagnalo. Ali ste prepričani, da želite zamenjati vrstni red izvirnega in urejenega?"
 confirmTitle = "Ponovno zagnati primerjavo?"
+label = "Swap"
 
 [compare.toasts]
 unlinkedBody = "Namig: puščici gor/dol drsita po obeh podoknih; premikanje pogleda premakne le aktivno podokno."
@@ -3476,6 +3507,8 @@ unlockAll = "Uporabi za vse ({{count}})"
 unlockAllPartialFail = "Napačno geslo za: {{names}}"
 unlockAllSuccess = "Odklenjenih {{count}} datotek."
 unlockPrompt = "Odklenite PDF za nadaljevanje"
+viewerLocked = "This PDF is password-protected"
+viewerUnlock = "Unlock"
 
 [encryptedPdfUnlock.password]
 label = "Geslo PDF"
@@ -3583,6 +3616,9 @@ or = "ali"
 
 [fileEditor]
 addFiles = "Dodaj datoteke"
+pageCount = "{{count}} pages"
+pageCount_one = "{{count}} page"
+pageCount_other = "{{count}} pages"
 
 [fileManager]
 active = "Aktivno"
@@ -3591,6 +3627,7 @@ changesNotUploaded = "Spremembe niso naložene"
 clearAll = "Počisti vse"
 clearSelection = "Počisti izbor"
 clickToUpload = "Kliknite za nalaganje datotek"
+closeAllFiles = "Close all files"
 closeFile = "Zapri datoteko"
 cloudFile = "Datoteka v oblaku"
 copyCreated = "Kopija je shranjena v to napravo."
@@ -3665,6 +3702,7 @@ selectAll = "Izberi vse"
 selectedCount = "{{count}} izbranih"
 selectedFiles = "Izbrane datoteke"
 share = "Skupna raba"
+shared = "Shared"
 sharedByYou = "V skupni rabi z moje strani"
 sharedEditNoticeBody = "Nimate pravic za urejanje strežniške različice te datoteke. Vse spremembe bodo shranjene kot krajevna kopija."
 sharedEditNoticeConfirm = "Razumem"
@@ -3704,6 +3742,41 @@ size = "Velikost datoteke"
 title = "Datoteke"
 upload = "Naloži"
 uploadFiles = "Naloži datoteke"
+
+[fileSelectorPicker]
+empty = "No files available"
+placeholder = "Select file"
+search = "Filter files…"
+tabListLabel = "Saved files, workbench, upload"
+upload = "Upload from computer"
+
+[fileSelectorPicker.sort]
+dateAsc = "Oldest first"
+dateDesc = "Newest first"
+dateLabel = "Latest"
+nameAsc = "A to Z"
+nameDesc = "Z to A"
+nameLabel = "A–Z"
+
+[fileSelectorPicker.tabs]
+saved = "Saved files"
+upload = "Upload"
+workbench = "Workbench"
+
+[fileSidebar]
+addFiles = "Add files"
+collapse = "Collapse sidebar"
+dropHint = "Open files to get started"
+expand = "Expand sidebar"
+files = "Files"
+googleDrive = "Google Drive"
+googleDriveDisabled = "Google Drive is not configured"
+noFiles = "No files yet"
+openFileManager = "Open file manager"
+openFromComputer = "Open from computer"
+openSettings = "Open settings"
+search = "Search"
+searchPlaceholder = "Search files..."
 
 [fileToPDF]
 credit = "Ta storitev uporablja LibreOffice in Unoconv za pretvorbo datotek."
@@ -4202,6 +4275,11 @@ title = "Prekrivanje PDF-jev"
 desc = "Združi več strani dokumenta PDF v eno stran"
 tags = "postavitev,razporedi,združi"
 title = "Večstranska postavitev"
+
+[home.pdfCommentAgent]
+desc = "Ask AI to annotate a PDF with sticky-note comments based on your prompt"
+tags = "AI,agent,comment,annotate,sticky note,review,feedback,notes"
+title = "Add AI comments"
 
 [home.pdfOrganiser]
 desc = "Odstrani/Prerazporedi strani v poljubnem vrstnem redu"
@@ -4903,7 +4981,6 @@ fileUpload = "Uporabite gumb <strong>Datoteke</strong> za nalaganje ali izbiro n
 leftPanel = "Levi panel <strong>Orodja</strong> navaja vse, kar lahko storite. Brskajte po kategorijah ali poiščite orodje."
 pageEditorView = "Preklopite na Urejevalnik strani za preurejanje, vrtenje ali brisanje strani."
 quickAccess = "Začnite na stranskem traku <strong>Hiter dostop</strong> za preklapljanje med Bralnikom, Avtomatizacijo, vašimi datotekami in vsemi ogledi."
-rightRail = "<strong>Desni trak</strong> vsebuje hitra dejanja za izbiro datotek, spremembo teme ali jezika ter prenos rezultatov."
 topBar = "Zgornja vrstica omogoča preklapljanje med <strong>Pregledovalnik</strong>, <strong>Urejevalnik strani</strong> in <strong>Aktivne datoteke</strong>."
 wrapUp = "To je novo v V2. Kadar koli odprite meni <strong>Ogledi</strong> za ponoven ogled tega, ogleda orodij ali skrbniškega ogleda."
 
@@ -5278,6 +5355,24 @@ selectMonthly = "Izberi mesečno"
 selectYearly = "Izberi letno"
 title = "Izberite obračunsko obdobje"
 totalForSeats = "Skupaj ({{count}} mest)"
+
+[pdfCommentAgent]
+submit = "Generate comments"
+
+[pdfCommentAgent.error]
+emptyPrompt = "Please describe what the AI should comment on"
+failed = "Failed to generate comments"
+tooLong = "Prompt is too long (maximum {{max}} characters)"
+
+[pdfCommentAgent.prompt]
+label = "What should the AI comment on?"
+placeholder = "e.g. Flag any ambiguous dates and suggest clarifications"
+
+[pdfCommentAgent.results]
+title = "Commented PDF"
+
+[pdfCommentAgent.settings]
+title = "Comment instructions"
 
 [pdfOrganiser]
 header = "Organizator strani PDF"
@@ -6486,46 +6581,6 @@ title = "Visok kontrast"
 text = "Popolnoma preobrne vse barve v PDF-ju in ustvari učinek negativa. Uporabno za »temni način« dokumentov ali zmanjšanje utrujenosti oči v slabih svetlobnih pogojih."
 title = "Preobrni vse barve"
 
-[rightRail]
-annotations = "Opombe"
-applyRedactionsFirst = "Najprej uveljavi prekrivanja"
-closePdf = "Zapri PDF"
-closeSelected = "Zapri izbrane datoteke"
-deleteSelected = "Izbriši izbrane strani"
-deselectAll = "Prekliči izbor vseh"
-downloadAll = "Prenesi vse"
-downloadSelected = "Prenesi izbrane datoteke"
-draw = "Riši"
-exitRedaction = "Izhod iz načina prekrivanja"
-exportAll = "Izvozi PDF"
-exportSelected = "Izvozi izbrane strani"
-formFill = "Izpolni obrazec"
-language = "Jezik"
-panMode = "Način premikanja"
-print = "Natisni PDF"
-readAloud = "Branje na glas"
-readAloudLanguage = "Jezik"
-readAloudSpeed = "Hitrost"
-redact = "Prekrij"
-rotateLeft = "Zavrti levo"
-rotateRight = "Zavrti desno"
-ruler = "Ravnilo / merjenje"
-save = "Shrani"
-saveAll = "Shrani vse"
-saveAs = "Shrani kot"
-saveChanges = "Shrani spremembe"
-search = "Išči v PDF"
-selectAll = "Izberi vse"
-selectByNumber = "Izberi po številkah strani"
-selectLanguage = "Izberite jezik"
-toggleAnnotations = "Preklopi vidnost opomb"
-toggleAttachments = "Preklopi priloge"
-toggleBookmarks = "Preklopi zaznamke"
-toggleComments = "Komentarji"
-toggleLayers = "Preklopi plasti"
-toggleSidebar = "Preklopi stransko vrstico"
-toggleTheme = "Preklopi temo"
-
 [rotate]
 rotateLeft = "Zavrti v nasprotni smeri urinega kazalca"
 rotateRight = "Zavrti v smeri urinega kazalca"
@@ -6766,8 +6821,14 @@ hideUnavailableConversions = "Skrij nedosegljive pretvorbe"
 hideUnavailableConversionsDescription = "Odstrani onemogočene možnosti pretvorbe v orodju Pretvori, namesto da so zasivljene."
 hideUnavailableTools = "Skrij nedosegljiva orodja"
 hideUnavailableToolsDescription = "Odstrani orodja, ki jih je strežnik onemogočil, namesto da so zasivljena."
+language = "Language"
+languageDescription = "Choose the display language"
 logout = "Odjava"
 setAsDefault = "Nastavi kot privzeto"
+theme = "Theme"
+themeDark = "Dark"
+themeDescription = "Switch between light and dark mode"
+themeLight = "Light"
 title = "Splošno"
 user = "Uporabnik"
 
@@ -6810,6 +6871,20 @@ title = "Informacije o različici"
 auto = "Samodejno"
 fitPage = "Prilagodi strani"
 fitWidth = "Prilagodi širini"
+
+[settings.help]
+label = "Tours"
+title = "Help"
+
+[settings.help.adminTour]
+description = "Explore team management, system settings, and enterprise features."
+start = "Start"
+title = "Admin Tour"
+
+[settings.help.toolsTour]
+description = "Walk through uploading files, picking a tool, and reviewing results."
+start = "Start"
+title = "Tools Tour"
 
 [settings.hotkeys]
 capturing = "Pritisnite tipke… (Esc za preklic)"
@@ -7780,6 +7855,8 @@ settings = "Nastavitve"
 [tool]
 endpointUnavailable = "To orodje na vašem strežniku ni na voljo."
 endpointUnavailableClickable = "V tem načinu ni na voljo. Kliknite za prijavo."
+filesLoading = "Files are still loading, please wait."
+filesLoadingProgress = "{{loaded}} / {{total}} files loading..."
 invalidParams = "Izpolnite zahtevane nastavitve."
 noFiles = "Za začetek dodajte datoteko."
 scopeFiles = "datoteke"
@@ -7789,10 +7866,15 @@ singleFileScope = "Se uporablja samo za: {{fileName}}"
 viewerMode = "Preklopite v urejevalnik datotek, da izberete več datotek."
 
 [toolPanel]
+allTools = "All tools"
 alpha = "Alfa"
+backToTools = "Back to tools"
+collapse = "Collapse panel"
 comingSoon = "Kmalu na voljo:"
+expand = "Expand panel"
 placeholder = "Izberite orodje za začetek"
 premiumFeature = "Premium funkcija:"
+search = "Search tools"
 
 [toolPanel.fullscreen]
 comingSoon = "Kmalu na voljo:"
@@ -8342,6 +8424,51 @@ bullet2 = "Za najboljše rezultate so priporočena prosojna ozadja"
 bullet3 = "Velikost slike bo prilagojena območju podpisa"
 description = "Naložite vnaprej ustvarjeno sliko podpisa. Idealno, če imate skeniran podpis ali logotip podjetja."
 title = "Naloži sliko podpisa"
+
+[workbenchBar]
+activeFiles = "Active Files"
+annotations = "Annotations"
+applyRedactionsFirst = "Apply redactions first"
+closeAll = "Close All Files"
+closePdf = "Close PDF"
+closeSelected = "Close Selected Files"
+deleteSelected = "Delete Selected Pages"
+deselectAll = "Deselect All"
+downloadAll = "Download All"
+downloadSelected = "Download Selected Files"
+draw = "Draw"
+exitRedaction = "Exit Redaction Mode"
+exportAll = "Export PDF"
+exportSelected = "Export Selected Pages"
+formFill = "Fill Form"
+language = "Language"
+multiTool = "Multi-Tool"
+panMode = "Pan Mode"
+print = "Print PDF"
+readAloud = "Read Aloud"
+readAloudLanguage = "Language"
+readAloudSpeed = "Speed"
+redact = "Redact"
+rotateLeft = "Rotate Left"
+rotateRight = "Rotate Right"
+ruler = "Ruler / Measure"
+save = "Save"
+saveAll = "Save All"
+saveAs = "Save As"
+saveChanges = "Save Changes"
+search = "Search PDF"
+selectAll = "Select All"
+selectByNumber = "Select by Page Numbers"
+selectLanguage = "Select language"
+share = "Share"
+toggleAnnotations = "Toggle Annotations Visibility"
+toggleAttachments = "Toggle Attachments"
+toggleBookmarks = "Toggle Bookmarks"
+toggleComments = "Comments"
+toggleLayers = "Toggle Layers"
+toggleSidebar = "Toggle Sidebar"
+toggleTheme = "Toggle Theme"
+viewer = "Viewer"
 
 [workspace]
 title = "Delovni prostor"
