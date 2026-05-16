@@ -39,7 +39,21 @@ class PdfEditPlanSelection(ApiModel):
     summary: str
 
 
-type PdfEditPlanOutput = PdfEditPlanSelection | EditClarificationRequest | EditCannotDoResponse | NeedContentResponse
+class PdfEditNeedContentSelection(ApiModel):
+    """LLM-facing variant of need_content: the model signals it needs document content and gives
+    a reason; the file list is filled in by Python from the authoritative request.files so the
+    LLM can't fabricate file ids.
+    """
+
+    outcome: Literal["need_content"] = "need_content"
+    reason: str
+    max_pages: int | None = None
+    max_characters: int | None = None
+
+
+type PdfEditPlanOutput = (
+    PdfEditPlanSelection | EditClarificationRequest | EditCannotDoResponse | PdfEditNeedContentSelection
+)
 
 
 class PdfEditSelectionAgent:
@@ -52,7 +66,7 @@ class PdfEditSelectionAgent:
         ]
         system_prompt = base_system_prompt
         if allow_need_content:
-            output_types.append(NeedContentResponse)
+            output_types.append(PdfEditNeedContentSelection)
             system_prompt += (
                 " Return need_content when planning a correct answer requires inspecting the actual PDF "
                 "page text (e.g. 'split after every page that says NEW PAGE', "
@@ -173,8 +187,7 @@ class PdfEditAgent:
             request.enabled_endpoints,
             request.user_message,
         )
-        supported_operations = self._get_supported_operations(request)
-        unavailable_operations = self._get_unavailable_operations(supported_operations)
+        supported_operations, unavailable_operations = self._classify_operations(request)
         if not supported_operations:
             return EditCannotDoResponse(reason="No PDF edit operations are available on this server.")
         selection = await self._select_plan(
@@ -183,9 +196,9 @@ class PdfEditAgent:
         if isinstance(selection, EditClarificationRequest | EditCannotDoResponse):
             logger.info("[pdf-edit] selection -> %s: %s", selection.outcome, Pretty(selection))
             return selection
-        if isinstance(selection, NeedContentResponse):
+        if isinstance(selection, PdfEditNeedContentSelection):
             logger.info("[pdf-edit] selection -> need_content: %s", selection.reason)
-            return self._fill_need_content_defaults(selection, request)
+            return self._build_need_content_response(selection, request)
         enabled = set(supported_operations)
         unsupported = [op for op in selection.operations if op not in enabled]
         if unsupported:
@@ -291,13 +304,26 @@ class PdfEditAgent:
             f"Extracted page text:\n{format_page_text(request.page_text)}"
         )
 
-    def _get_supported_operations(self, request: PdfEditRequest) -> Iterable[ToolEndpoint]:
-        return request.enabled_endpoints
+    # Endpoints whose capability is fully subsumed by another endpoint when both are available.
+    # Hiding the superseded ones from the agent gives a single deterministic route for that
+    # capability, avoiding non-deterministic LLM choice between equivalents.
+    _SUPERSEDED_WHEN_AVAILABLE: dict[ToolEndpoint, frozenset[ToolEndpoint]] = {
+        ToolEndpoint.REDACT_EXECUTE: frozenset({ToolEndpoint.AUTO_REDACT, ToolEndpoint.REDACT}),
+    }
 
-    @staticmethod
-    def _get_unavailable_operations(supported_operations: Iterable[ToolEndpoint]) -> Iterable[ToolEndpoint]:
-        supported_set = set(supported_operations)
-        return [op for op in OPERATIONS if op not in supported_set]
+    def _classify_operations(self, request: PdfEditRequest) -> tuple[list[ToolEndpoint], list[ToolEndpoint]]:
+        """Split the universe of operations into (supported, unavailable) from the agent's
+        point of view. Superseded endpoints are never mentioned to the AI,
+        whether the admin has them enabled or disabled on this server.
+        """
+        enabled_set = set(request.enabled_endpoints)
+        superseded: set[ToolEndpoint] = set()
+        for superset, hidden in self._SUPERSEDED_WHEN_AVAILABLE.items():
+            if superset in enabled_set:
+                superseded.update(hidden)
+        supported = [op for op in request.enabled_endpoints if op not in superseded]
+        unavailable = [op for op in OPERATIONS if op not in enabled_set and op not in superseded]
+        return supported, unavailable
 
     @staticmethod
     def _get_operations_prompt(operations: Iterable[ToolEndpoint]) -> str:
@@ -328,16 +354,17 @@ class PdfEditAgent:
 
     def _fill_need_content_defaults(
         self,
-        selection: NeedContentResponse,
+        selection: PdfEditNeedContentSelection,
         request: PdfEditRequest,
     ) -> NeedContentResponse:
-        files = selection.files or [
-            NeedContentFileRequest(file=file, content_types=[PdfContentType.PAGE_TEXT]) for file in request.files
-        ]
+        # The file list is filled in here from request.files so the selection LLM never gets to
+        # invent file ids (it only sees file names in the prompt and would slugify them).
         return NeedContentResponse(
             resume_with=SupportedCapability.PDF_EDIT,
             reason=selection.reason,
-            files=files,
+            files=[
+                NeedContentFileRequest(file=file, content_types=[PdfContentType.PAGE_TEXT]) for file in request.files
+            ],
             max_pages=selection.max_pages or self.runtime.settings.max_pages,
             max_characters=selection.max_characters or self.runtime.settings.max_characters,
         )
