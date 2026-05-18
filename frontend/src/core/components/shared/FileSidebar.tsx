@@ -7,8 +7,8 @@ import React, {
 } from "react";
 import { Loader } from "@mantine/core";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { useFileState, useFileActions } from "@app/contexts/file/fileHooks";
-import { useFilesModalContext } from "@app/contexts/FilesModalContext";
 import { useAppConfig } from "@app/contexts/AppConfigContext";
 import { useGoogleDrivePicker } from "@app/hooks/useGoogleDrivePicker";
 import {
@@ -41,11 +41,18 @@ export interface FileSidebarProps {
   collapsed?: boolean;
   onToggleCollapse?: () => void;
   onOpenSettings?: () => void;
+  /**
+   * Override for the toggle/burger button's accessible name. When the parent
+   * routes the burger to something other than collapse/expand (e.g. "leave
+   * My Files"), it should pass an explicit label so screen readers don't
+   * announce a stale action.
+   */
+  toggleAriaLabel?: string;
 }
 
 const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
   function FileSidebar(
-    { collapsed = false, onToggleCollapse, onOpenSettings },
+    { collapsed = false, onToggleCollapse, onOpenSettings, toggleAriaLabel },
     ref,
   ) {
     const { t } = useTranslation();
@@ -53,12 +60,12 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
     const [searchQuery, setSearchQuery] = useState("");
     const searchInputRef = useRef<HTMLInputElement>(null);
     const nativeFileInputRef = useRef<HTMLInputElement>(null);
-    // State (not ref) so setting it triggers a re-render — avoids racing addFiles state updates.
+    // State (not ref) so setting it triggers a re-render - avoids racing addFiles state updates.
     const [pendingViewFileId, setPendingViewFileId] = useState<string | null>(
       null,
     );
 
-    const { openFilesModal } = useFilesModalContext();
+    const navigate = useNavigate();
     const { config } = useAppConfig();
     const {
       isEnabled: isGoogleDriveEnabled,
@@ -93,7 +100,7 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
     const [stubsLoaded, setStubsLoaded] = useState(false);
 
     const refreshStubs = useCallback(async () => {
-      // Leaf files from IDB — same source as the file selection modal.
+      // Leaf files from IDB - same source as the file selection modal.
       const stubs = await indexedDB.loadLeafMetadata();
       const idbIds = new Set(stubs.map((s) => s.id as string));
 
@@ -195,7 +202,7 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
           }
           await fileActions.removeFiles([workbenchFileId], false);
         } else {
-          // Re-add by stub to preserve its ID — addFiles() would create a new UUID + IDB entry.
+          // Re-add by stub to preserve its ID - addFiles() would create a new UUID + IDB entry.
           const workbenchCount = state.files.ids.length;
 
           if (workbenchCount > 0 && currentWorkbench === "viewer") {
@@ -231,7 +238,7 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
       ],
     );
 
-    // Which file is currently open in the viewer — stable ID, never index-derived.
+    // Which file is currently open in the viewer - stable ID, never index-derived.
     const viewedWorkbenchId =
       currentWorkbench === "viewer" ? activeFileId : null;
 
@@ -246,12 +253,12 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
         );
 
         if (isCurrentlyViewed) {
-          // Closing the currently-viewed file — guard against unsaved changes.
+          // Closing the currently-viewed file - guard against unsaved changes.
           navActions.setWorkbench("fileEditor");
           return;
         }
 
-        // Switching to a different file while viewer is open — guard against unsaved changes.
+        // Switching to a different file while viewer is open - guard against unsaved changes.
         const performSwitch = async () => {
           const alreadyInWorkbench = state.files.ids.some(
             (id) => (id as string) === (stub.id as string),
@@ -291,6 +298,10 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
 
     const handleNativeFilePick = useCallback(
       async (e: React.ChangeEvent<HTMLInputElement>) => {
+        // Accept whatever the user picked - per-tool validation (e.g. the
+        // convert tool's PNG -> PDF flow) happens downstream against each
+        // tool's `supportedFormats`. The earlier PDF-only filter here was
+        // too aggressive and silently dropped legitimate non-PDF inputs.
         const files = Array.from(e.target.files ?? []);
         if (files.length > 0) {
           await addFiles(files);
@@ -326,11 +337,17 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
             onClick={() => onToggleCollapse?.()}
             role="button"
             tabIndex={0}
-            onKeyDown={(e) => e.key === "Enter" && onToggleCollapse?.()}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onToggleCollapse?.();
+              }
+            }}
             aria-label={
-              collapsed
+              toggleAriaLabel ??
+              (collapsed
                 ? t("fileSidebar.expand", "Expand sidebar")
-                : t("fileSidebar.collapse", "Collapse sidebar")
+                : t("fileSidebar.collapse", "Collapse sidebar"))
             }
           >
             <MenuIcon className="file-sidebar-menu-icon" />
@@ -389,66 +406,116 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
 
           {/* Scrollable content */}
           <div className="file-sidebar-scroll">
-            {/* Open from Computer + Google Drive */}
-            {
-              <>
-                <div
-                  className="file-sidebar-action-row"
-                  data-testid="files-button"
-                  data-tour="files-button"
-                  onClick={() => {
-                    if (collapsed && onToggleCollapse) onToggleCollapse();
-                    openFilesModal();
-                  }}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => e.key === "Enter" && openFilesModal()}
-                >
-                  <FolderOpenIcon className="file-sidebar-action-icon" />
-                  {!collapsed && (
-                    <span className="file-sidebar-action-label sidebar-content-fade">
-                      {t("fileSidebar.openFromComputer", "Open from computer")}
-                    </span>
+            {/* Hidden native file input - kept outside the !collapsed gate so
+                the "Open from computer" row below (always rendered) can fire
+                it in either sidebar state without a silent no-op. */}
+            <input
+              ref={nativeFileInputRef}
+              type="file"
+              multiple
+              // No `accept` filter - this picker feeds the global workspace,
+              // not a specific tool, so users may legitimately upload PNGs,
+              // ZIPs, etc. for the convert/merge/extract tools to handle.
+              style={{ display: "none" }}
+              onChange={handleNativeFilePick}
+              data-testid="file-input"
+            />
+            {/* Open from Computer + My Files + Google Drive */}
+            <div
+              className="file-sidebar-action-row"
+              // `files-button` is the long-standing upload entry-point
+              // testid: click + setInputFiles on `file-input` above. Tour
+              // anchor lives here too - the tour now spotlights the native
+              // picker shortcut rather than the old modal.
+              data-testid="files-button"
+              data-tour="files-button"
+              onClick={() => {
+                // "Open from computer" goes straight to the native OS file
+                // picker. The full file manager (recent + drives + folders)
+                // is reachable via "My Files" below.
+                nativeFileInputRef.current?.click();
+              }}
+              role="button"
+              tabIndex={0}
+              aria-label={t(
+                "fileSidebar.openFromComputer",
+                "Open from computer",
+              )}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  nativeFileInputRef.current?.click();
+                }
+              }}
+            >
+              <FolderOpenIcon className="file-sidebar-action-icon" />
+              {!collapsed && (
+                <span className="file-sidebar-action-label sidebar-content-fade">
+                  {t("fileSidebar.openFromComputer", "Open from computer")}
+                </span>
+              )}
+            </div>
+
+            <div
+              className="file-sidebar-action-row"
+              data-testid="my-files-button"
+              onClick={() => {
+                if (collapsed && onToggleCollapse) onToggleCollapse();
+                navigate("/files");
+              }}
+              role="button"
+              tabIndex={0}
+              aria-label={t("fileSidebar.myFiles", "My Files")}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  navigate("/files");
+                }
+              }}
+            >
+              <FolderOpenIcon className="file-sidebar-action-icon" />
+              {!collapsed && (
+                <span className="file-sidebar-action-label sidebar-content-fade">
+                  {t("fileSidebar.myFiles", "My Files")}
+                </span>
+              )}
+            </div>
+
+            {!shouldHideGoogleDrive && (
+              <div
+                className={`file-sidebar-cloud-row${!isGoogleDriveEnabled ? " disabled" : ""}`}
+                onClick={handleGoogleDriveClick}
+                role="button"
+                tabIndex={isGoogleDriveEnabled ? 0 : -1}
+                aria-disabled={!isGoogleDriveEnabled}
+                title={
+                  !isGoogleDriveEnabled
+                    ? t(
+                        "fileSidebar.googleDriveDisabled",
+                        "Google Drive is not configured",
+                      )
+                    : t("fileSidebar.googleDrive", "Open from Google Drive")
+                }
+              >
+                <div className="file-sidebar-cloud-icon-wrapper">
+                  <GoogleDriveIcon
+                    className="file-sidebar-cloud-icon-gray"
+                    style={{ color: "var(--text-secondary)" }}
+                  />
+                  {isGoogleDriveEnabled && (
+                    <GoogleDriveIcon
+                      colored
+                      className="file-sidebar-cloud-icon-color"
+                    />
                   )}
                 </div>
-
-                {!shouldHideGoogleDrive && (
-                  <div
-                    className={`file-sidebar-cloud-row${!isGoogleDriveEnabled ? " disabled" : ""}`}
-                    onClick={handleGoogleDriveClick}
-                    role="button"
-                    tabIndex={isGoogleDriveEnabled ? 0 : -1}
-                    aria-disabled={!isGoogleDriveEnabled}
-                    title={
-                      !isGoogleDriveEnabled
-                        ? t(
-                            "fileSidebar.googleDriveDisabled",
-                            "Google Drive is not configured",
-                          )
-                        : t("fileSidebar.googleDrive", "Open from Google Drive")
-                    }
-                  >
-                    <div className="file-sidebar-cloud-icon-wrapper">
-                      <GoogleDriveIcon
-                        className="file-sidebar-cloud-icon-gray"
-                        style={{ color: "var(--text-secondary)" }}
-                      />
-                      {isGoogleDriveEnabled && (
-                        <GoogleDriveIcon
-                          colored
-                          className="file-sidebar-cloud-icon-color"
-                        />
-                      )}
-                    </div>
-                    {!collapsed && (
-                      <span className="file-sidebar-action-label sidebar-content-fade">
-                        {t("fileSidebar.googleDrive", "Google Drive")}
-                      </span>
-                    )}
-                  </div>
+                {!collapsed && (
+                  <span className="file-sidebar-action-label sidebar-content-fade">
+                    {t("fileSidebar.googleDrive", "Google Drive")}
+                  </span>
                 )}
-              </>
-            }
+              </div>
+            )}
 
             {/* Files section - always visible when expanded */}
             {!collapsed && (
@@ -459,12 +526,13 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
                   </span>
                   <button
                     className="file-sidebar-section-btn file-sidebar-section-btn-external"
-                    onClick={() => openFilesModal()}
+                    onClick={() => navigate("/files")}
                     title={t(
                       "fileSidebar.openFileManager",
-                      "Open file manager",
+                      "Browse all files & folders",
                     )}
                     type="button"
+                    data-testid="open-files-page"
                   >
                     <OpenInNewIcon sx={{ fontSize: "1rem" }} />
                   </button>
@@ -476,14 +544,6 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
                   >
                     <AddIcon sx={{ fontSize: "1rem" }} />
                   </button>
-                  <input
-                    ref={nativeFileInputRef}
-                    type="file"
-                    multiple
-                    accept=".pdf"
-                    style={{ display: "none" }}
-                    onChange={handleNativeFilePick}
-                  />
                 </div>
 
                 {!stubsLoaded ? (
@@ -497,14 +557,14 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
                         (id) => (id as string) === (stub.id as string),
                       );
                       const isInWorkbench = !!workbenchFileId;
-                      // Both active and viewed-in-viewer are ID-based — never index-based.
+                      // Both active and viewed-in-viewer are ID-based - never index-based.
                       const isViewedInViewer = !!(
                         viewedWorkbenchId &&
                         viewedWorkbenchId === (stub.id as string)
                       );
                       const isActive = isViewedInViewer;
                       // In-memory thumbnail may be fresher than the IndexedDB stub.
-                      // Encrypted files never get a raster thumbnail — use undefined
+                      // Encrypted files never get a raster thumbnail - use undefined
                       // so the sidebar icon is shown instead of a stale canvas thumbnail.
                       const isEncryptedFile =
                         stub.processedFile?.isEncrypted === true;

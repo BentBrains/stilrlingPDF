@@ -15,7 +15,7 @@ import {
   useNavigationActions,
 } from "@app/contexts/NavigationContext";
 import { useViewer } from "@app/contexts/ViewerContext";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import AppsIcon from "@mui/icons-material/AppsRounded";
 
 import ToolPanel from "@app/components/tools/ToolPanel";
@@ -23,10 +23,11 @@ import Workbench from "@app/components/layout/Workbench";
 import FileSidebar from "@app/components/shared/FileSidebar";
 import FileManager from "@app/components/FileManager";
 import LocalIcon from "@app/components/shared/LocalIcon";
-import { useFilesModalContext } from "@app/contexts/FilesModalContext";
 import AppConfigModal from "@app/components/shared/AppConfigModalLazy";
 import { getStartupNavigationAction } from "@app/utils/homePageNavigation";
 import { HomePageExtensions } from "@app/components/home/HomePageExtensions";
+import { FilesPageProvider } from "@app/contexts/FilesPageContext";
+import { FolderTreePanel } from "@app/components/filesPage/FolderTreePanel";
 
 import "@app/pages/HomePage.css";
 
@@ -49,15 +50,20 @@ export default function HomePage() {
     customWorkbenchViews,
   } = useToolWorkflow();
 
-  const { openFilesModal } = useFilesModalContext();
+  const navigate = useNavigate();
   const { config } = useAppConfig();
   const isMobile = useIsMobile();
   const sliderRef = useRef<HTMLDivElement | null>(null);
   const [activeMobileView, setActiveMobileView] = useState<MobileView>("tools");
   const isProgrammaticScroll = useRef(false);
   const [configModalOpen, setConfigModalOpen] = useState(false);
-  const [fileSidebarCollapsed, setFileSidebarCollapsed] = useState(false);
   const location = useLocation();
+  // Start the sidebar collapsed if we mount directly on /files, so the
+  // expand→collapse CSS transition doesn't leave the browser with a stale
+  // 260px layout box.
+  const [fileSidebarCollapsed, setFileSidebarCollapsed] = useState(() =>
+    location.pathname.startsWith("/files"),
+  );
 
   // Open the config modal whenever the URL is /settings/* (e.g. from the admin
   // tour's openConfigModal action which navigates to /settings/overview).
@@ -69,6 +75,59 @@ export default function HomePage() {
   const { activeFiles } = useFileContext();
   const navigationState = useNavigationState();
   const { actions } = useNavigationActions();
+
+  // Sync the /files* URL into the workbench state so the file manager view
+  // takes over the workbench area when the user lands on it. This is the
+  // only state-of-truth for the active workbench, so keep the URL pinned.
+  useEffect(() => {
+    if (location.pathname.startsWith("/files")) {
+      if (navigationState.workbench !== "myFiles") {
+        actions.setWorkbench("myFiles");
+      }
+    } else if (navigationState.workbench === "myFiles") {
+      // Leaving the file manager - drop back to a sensible default.
+      actions.setWorkbench(activeFiles.length > 1 ? "fileEditor" : "viewer");
+    }
+  }, [
+    location.pathname,
+    navigationState.workbench,
+    actions,
+    activeFiles.length,
+  ]);
+
+  // Auto-collapse the FileSidebar in My Files (the workbench already shows
+  // the folder tree and file grid, so the sidebar's recent-files list is
+  // redundant). Snapshot the user's pre-collapse state on entry so we can
+  // restore it on exit.
+  //
+  // Edge-only transitions: snapshot on `?? → myFiles` and restore on
+  // `myFiles → ??`. The naive "react to workbench any time" version is
+  // brittle because the URL-sync effect runs in the *next* tick after
+  // mount, which means a direct-mount on /files sees one fake "leave"
+  // before its first "enter" and would clobber the ref.
+  const previousSidebarCollapsedRef = useRef<boolean | null>(null);
+  const prevWorkbenchRef = useRef(navigationState.workbench);
+  useEffect(() => {
+    const prev = prevWorkbenchRef.current;
+    const curr = navigationState.workbench;
+    if (curr === "myFiles" && prev !== "myFiles") {
+      previousSidebarCollapsedRef.current = fileSidebarCollapsed;
+      if (!fileSidebarCollapsed) setFileSidebarCollapsed(true);
+    } else if (
+      curr !== "myFiles" &&
+      prev === "myFiles" &&
+      previousSidebarCollapsedRef.current !== null
+    ) {
+      setFileSidebarCollapsed(previousSidebarCollapsedRef.current);
+      previousSidebarCollapsedRef.current = null;
+    }
+    prevWorkbenchRef.current = curr;
+    // `fileSidebarCollapsed` is intentionally read as a snapshot at the
+    // moment of the entry transition only - re-running on every sidebar
+    // toggle would clobber the snapshot we just captured. (This project's
+    // ESLint config doesn't ship the react-hooks/exhaustive-deps rule, so
+    // no eslint-disable comment is needed here.)
+  }, [navigationState.workbench]);
   const { setActiveFileIndex } = useViewer();
   const prevFileCountRef = useRef(activeFiles.length);
 
@@ -79,13 +138,6 @@ export default function HomePage() {
     const prevCount = prevFileCountRef.current;
     const currentCount = activeFiles.length;
 
-    console.log("[HomePage] Navigation effect triggered:", {
-      prevCount,
-      currentCount,
-      currentWorkbench: navigationState.workbench,
-      selectedToolKey,
-    });
-
     const action = getStartupNavigationAction(
       prevCount,
       currentCount,
@@ -93,16 +145,11 @@ export default function HomePage() {
       navigationState.workbench,
     );
 
-    console.log("[HomePage] Navigation action returned:", action);
-
     if (action) {
-      console.log("[HomePage] Applying navigation:", action);
       actions.setWorkbench(action.workbench);
       if (typeof action.activeFileIndex === "number") {
         setActiveFileIndex(action.activeFileIndex);
       }
-    } else {
-      console.log("[HomePage] No navigation - staying in current workbench");
     }
 
     prevFileCountRef.current = currentCount;
@@ -115,9 +162,11 @@ export default function HomePage() {
   ]);
 
   const hideToolPanel =
-    customWorkbenchViews.find(
+    navigationState.workbench === "myFiles" ||
+    (customWorkbenchViews.find(
       (v) => v.workbenchId === navigationState.workbench,
-    )?.hideToolPanel ?? false;
+    )?.hideToolPanel ??
+      false);
 
   const brandAltText = t("home.mobile.brandAlt", "Stirling PDF logo");
 
@@ -241,154 +290,213 @@ export default function HomePage() {
   return (
     <div className="h-screen overflow-hidden">
       <HomePageExtensions />
-      {isMobile ? (
-        <div className="mobile-layout">
-          <div className="mobile-toggle">
-            <div className="mobile-header">
-              <div className="mobile-brand">
-                <LogoIcon className="mobile-brand-icon" />
-                <Wordmark alt={brandAltText} className="mobile-brand-text" />
+      <FilesPageProvider>
+        {isMobile ? (
+          <div
+            className="mobile-layout"
+            data-files-mode={navigationState.workbench === "myFiles"}
+          >
+            {/* On /files the FileManagerView already has its own Back +
+              breadcrumb + tabs chrome - the tools/workspace toggle would
+              just duplicate vertical space. Keep the toggle on every
+              other route. */}
+            {navigationState.workbench !== "myFiles" && (
+              <div className="mobile-toggle">
+                <div className="mobile-header">
+                  <div className="mobile-brand">
+                    <LogoIcon className="mobile-brand-icon" />
+                    <Wordmark
+                      alt={brandAltText}
+                      className="mobile-brand-text"
+                    />
+                  </div>
+                </div>
+                <div
+                  className="mobile-toggle-buttons"
+                  role="tablist"
+                  aria-label={t(
+                    "home.mobile.viewSwitcher",
+                    "Switch workspace view",
+                  )}
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeMobileView === "tools"}
+                    className={`mobile-toggle-button ${activeMobileView === "tools" ? "active" : ""}`}
+                    onClick={() => handleSelectMobileView("tools")}
+                  >
+                    {t("home.mobile.tools", "Tools")}
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeMobileView === "workbench"}
+                    className={`mobile-toggle-button ${activeMobileView === "workbench" ? "active" : ""}`}
+                    onClick={() => handleSelectMobileView("workbench")}
+                  >
+                    {t("home.mobile.workspace", "Workspace")}
+                  </button>
+                </div>
+                <span className="mobile-toggle-hint">
+                  {t(
+                    "home.mobile.swipeHint",
+                    "Swipe left or right to switch views",
+                  )}
+                </span>
               </div>
-            </div>
-            <div
-              className="mobile-toggle-buttons"
-              role="tablist"
-              aria-label={t(
-                "home.mobile.viewSwitcher",
-                "Switch workspace view",
-              )}
-            >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeMobileView === "tools"}
-                className={`mobile-toggle-button ${activeMobileView === "tools" ? "active" : ""}`}
-                onClick={() => handleSelectMobileView("tools")}
-              >
-                {t("home.mobile.tools", "Tools")}
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeMobileView === "workbench"}
-                className={`mobile-toggle-button ${activeMobileView === "workbench" ? "active" : ""}`}
-                onClick={() => handleSelectMobileView("workbench")}
-              >
-                {t("home.mobile.workspace", "Workspace")}
-              </button>
-            </div>
-            <span className="mobile-toggle-hint">
-              {t(
-                "home.mobile.swipeHint",
-                "Swipe left or right to switch views",
-              )}
-            </span>
-          </div>
-          <div ref={sliderRef} className="mobile-slider">
-            <div
-              className="mobile-slide"
-              aria-label={t("home.mobile.toolsSlide", "Tool selection panel")}
-            >
-              <div className="mobile-slide-content">
-                <ToolPanel />
-              </div>
-            </div>
-            <div
-              className="mobile-slide"
-              aria-label={t("home.mobile.workbenchSlide", "Workspace panel")}
-            >
-              <div className="mobile-slide-content">
+            )}
+            {navigationState.workbench === "myFiles" ? (
+              /* /files takes the whole viewport. Skipping the slider keeps
+                the FileManagerView from being trapped inside a 100vw
+                horizontal-scroll container (which truncated buttons and
+                created a stray side-scroll surface on touch). */
+              <div className="mobile-files-full">
                 <div className="flex-1 min-h-0 flex">
                   <Workbench />
                 </div>
               </div>
-            </div>
-          </div>
-          <div className="mobile-bottom-bar">
-            <button
-              className="mobile-bottom-button"
-              aria-label={t("quickAccess.allTools", "Tools")}
-              onClick={() => {
-                handleBackToTools();
-                if (isMobile) {
-                  setActiveMobileView("tools");
-                }
-              }}
-            >
-              <AppsIcon sx={{ fontSize: "1.5rem" }} />
-              <span className="mobile-bottom-button-label">
-                {t("quickAccess.allTools", "Tools")}
-              </span>
-            </button>
-            {toolAvailability["automate"]?.available !== false && (
+            ) : (
+              <div ref={sliderRef} className="mobile-slider">
+                <div
+                  className="mobile-slide"
+                  aria-label={t(
+                    "home.mobile.toolsSlide",
+                    "Tool selection panel",
+                  )}
+                >
+                  <div className="mobile-slide-content">
+                    <ToolPanel />
+                  </div>
+                </div>
+                <div
+                  className="mobile-slide"
+                  aria-label={t(
+                    "home.mobile.workbenchSlide",
+                    "Workspace panel",
+                  )}
+                >
+                  <div className="mobile-slide-content">
+                    <div className="flex-1 min-h-0 flex">
+                      <Workbench />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+            <div className="mobile-bottom-bar">
               <button
                 className="mobile-bottom-button"
-                aria-label={t("quickAccess.automate", "Automate")}
+                aria-label={t("quickAccess.allTools", "Tools")}
                 onClick={() => {
-                  handleToolSelect("automate");
+                  handleBackToTools();
                   if (isMobile) {
                     setActiveMobileView("tools");
                   }
                 }}
               >
+                <AppsIcon sx={{ fontSize: "1.5rem" }} />
+                <span className="mobile-bottom-button-label">
+                  {t("quickAccess.allTools", "Tools")}
+                </span>
+              </button>
+              {toolAvailability["automate"]?.available !== false && (
+                <button
+                  className="mobile-bottom-button"
+                  aria-label={t("quickAccess.automate", "Automate")}
+                  onClick={() => {
+                    handleToolSelect("automate");
+                    if (isMobile) {
+                      setActiveMobileView("tools");
+                    }
+                  }}
+                >
+                  <LocalIcon
+                    icon="automation-outline"
+                    width="1.5rem"
+                    height="1.5rem"
+                  />
+                  <span className="mobile-bottom-button-label">
+                    {t("quickAccess.automate", "Automate")}
+                  </span>
+                </button>
+              )}
+              <button
+                className="mobile-bottom-button"
+                aria-label={t("home.mobile.openFiles", "Open files")}
+                onClick={() => navigate("/files")}
+              >
                 <LocalIcon
-                  icon="automation-outline"
+                  icon="folder-rounded"
                   width="1.5rem"
                   height="1.5rem"
                 />
                 <span className="mobile-bottom-button-label">
-                  {t("quickAccess.automate", "Automate")}
+                  {t("quickAccess.files", "Files")}
                 </span>
               </button>
-            )}
-            <button
-              className="mobile-bottom-button"
-              aria-label={t("home.mobile.openFiles", "Open files")}
-              onClick={() => openFilesModal()}
-            >
-              <LocalIcon icon="folder-rounded" width="1.5rem" height="1.5rem" />
-              <span className="mobile-bottom-button-label">
-                {t("quickAccess.files", "Files")}
-              </span>
-            </button>
-            <button
-              className="mobile-bottom-button"
-              aria-label={t("quickAccess.config", "Config")}
-              onClick={() => setConfigModalOpen(true)}
-            >
-              <LocalIcon
-                icon="settings-rounded"
-                width="1.5rem"
-                height="1.5rem"
-              />
-              <span className="mobile-bottom-button-label">
-                {t("quickAccess.config", "Config")}
-              </span>
-            </button>
+              <button
+                className="mobile-bottom-button"
+                aria-label={t("quickAccess.config", "Config")}
+                onClick={() => setConfigModalOpen(true)}
+              >
+                <LocalIcon
+                  icon="settings-rounded"
+                  width="1.5rem"
+                  height="1.5rem"
+                />
+                <span className="mobile-bottom-button-label">
+                  {t("quickAccess.config", "Config")}
+                </span>
+              </button>
+            </div>
+            <FileManager selectedTool={selectedTool} />
+            <AppConfigModal
+              opened={configModalOpen}
+              onClose={() => setConfigModalOpen(false)}
+            />
           </div>
-          <FileManager selectedTool={selectedTool as any /* FIX ME */} />
-          <AppConfigModal
-            opened={configModalOpen}
-            onClose={() => setConfigModalOpen(false)}
-          />
-        </div>
-      ) : (
-        <Group align="flex-start" gap={0} h="100%" className="flex-nowrap flex">
-          <FileSidebar
-            ref={quickAccessRef}
-            collapsed={fileSidebarCollapsed}
-            onToggleCollapse={() => setFileSidebarCollapsed((c) => !c)}
-            onOpenSettings={() => setConfigModalOpen(true)}
-          />
-          <Workbench />
-          {!hideToolPanel && <ToolPanel />}
-          <FileManager selectedTool={selectedTool as any /* FIX ME */} />
-          <AppConfigModal
-            opened={configModalOpen}
-            onClose={() => setConfigModalOpen(false)}
-          />
-        </Group>
-      )}
+        ) : (
+          <Group
+            align="flex-start"
+            gap={0}
+            h="100%"
+            className="flex-nowrap flex"
+          >
+            <FileSidebar
+              ref={quickAccessRef}
+              collapsed={fileSidebarCollapsed}
+              toggleAriaLabel={
+                navigationState.workbench === "myFiles"
+                  ? t("fileSidebar.leaveMyFiles", "Leave My Files")
+                  : undefined
+              }
+              onToggleCollapse={() => {
+                // While in My Files the FolderTreePanel already occupies
+                // the left rail. Expanding the FileSidebar on top would
+                // stack two panels, so the burger here acts as "leave
+                // My Files" - navigate back home. The FileSidebar's
+                // auto-collapse effect will then restore its previous
+                // expanded state.
+                if (navigationState.workbench === "myFiles") {
+                  navigate("/");
+                  return;
+                }
+                setFileSidebarCollapsed((c) => !c);
+              }}
+              onOpenSettings={() => setConfigModalOpen(true)}
+            />
+            <FolderTreePanel active={navigationState.workbench === "myFiles"} />
+            <Workbench />
+            {!hideToolPanel && <ToolPanel />}
+            <FileManager selectedTool={selectedTool} />
+            <AppConfigModal
+              opened={configModalOpen}
+              onClose={() => setConfigModalOpen(false)}
+            />
+          </Group>
+        )}
+      </FilesPageProvider>
     </div>
   );
 }
